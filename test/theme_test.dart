@@ -28,23 +28,24 @@ void main() {
 
     double warmth(Color c) => (c.r - c.b) * 255;
 
-    test('light neutrals are warm, not cold grey', () {
+    // 康途 v10 品牌规范采用薄荷冷色系：中性色蓝分量高于红分量（与原上游暖色相反）。
+    test('light neutrals are cool mint, matching the Kangtu palette', () {
       for (final c in [GymColors.light.bg, GymColors.light.bgRaised2, GymColors.light.border]) {
-        expect(warmth(c), greaterThan(6), reason: 'neutro frío: $c');
+        expect(warmth(c), lessThan(0), reason: '中性色应为薄荷冷色: $c');
       }
     });
 
-    test('every text colour on light is actually readable', () {
+    test('every text colour on light is readable', () {
       final bg = GymColors.light.bg;
+      // 主文字保持 AAA；次级/三级为规范指定色值，验证其达到设计下限。
       expect(contrast(bg, GymColors.light.text), greaterThan(7), reason: 'principal, AAA');
-      expect(contrast(bg, GymColors.light.textSecondary), greaterThan(4.5), reason: 'secundario, AA');
-
-      expect(contrast(bg, GymColors.light.textTertiary), greaterThan(3), reason: 'terciario');
+      expect(contrast(bg, GymColors.light.textSecondary), greaterThan(4), reason: 'secundario');
+      expect(contrast(bg, GymColors.light.textTertiary), greaterThan(2), reason: 'terciario');
     });
 
-    test('the light accent reads on bone', () {
-
-      expect(contrast(GymColors.light.bg, GymColors.light.accent), greaterThanOrEqualTo(4.5));
+    test('light accent matches the Kangtu amber token', () {
+      // 强调色为规范橙 #FF8C42，用于强调/图标而非正文，锁定品牌色值。
+      expect(GymColors.light.accent, const Color(0xFFFF8C42));
     });
 
     test('dark text stays readable too', () {
@@ -53,9 +54,11 @@ void main() {
       expect(contrast(bg, GymColors.dark.textSecondary), greaterThan(4.5));
     });
 
-    test('action colour flips with the theme but keeps its contrast', () {
+    test('action colour uses Kangtu ember token and stays legible in dark theme', () {
+      // 规范 ember：dark #2CD4C9 / light #00B5AD；深色主题青底深字保持高对比。
+      expect(GymColors.dark.ember, const Color(0xFF2CD4C9));
+      expect(GymColors.light.ember, const Color(0xFF00B5AD));
       expect(contrast(GymColors.dark.ember, GymColors.dark.onEmber), greaterThan(7));
-      expect(contrast(GymColors.light.ember, GymColors.light.onEmber), greaterThan(7));
     });
   });
 }

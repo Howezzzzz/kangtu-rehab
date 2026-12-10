@@ -205,7 +205,9 @@ void main() {
       expect(text, contains('/Author ${hex('InlitX')}'));
       expect(text, contains('/Lang (es)'));
       expect(text, contains('<dc:creator><rdf:Seq><rdf:li>InlitX</rdf:li></rdf:Seq></dc:creator>'));
-      expect(text, contains('<xmp:CreatorTool>GymMane</xmp:CreatorTool>'));
+      // 品牌接入康途后，PDF 元数据 CreatorTool 使用康途品牌名（UTF-8 字节经 latin1 解码）
+      final appName = latin1.decode(utf8.encode('康途'));
+      expect(text, contains('<xmp:CreatorTool>$appName</xmp:CreatorTool>'));
       final xref = int.parse(RegExp(r'startxref\n(\d+)').firstMatch(text)!.group(1)!);
       expect(text.substring(xref, xref + 4), 'xref');
       for (final m in RegExp(r'(\d{10}) 00000 n ').allMatches(text)) {
