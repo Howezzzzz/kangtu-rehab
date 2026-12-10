@@ -1000,7 +1000,14 @@ class _NavBarState extends State<_NavBar> {
     return LayoutBuilder(
         builder: (context, c) {
           _slotW = c.maxWidth - 28;
-          _gap = ((_slotW - 4 * _iw - _fabW) / 4).clamp(0.0, 40.0);
+          // spaceBetween 的真实间隙不能加 40 上限：宽屏下真实间隙更大，
+          // 若把 _gap 夹到 40，_slotX 算出的气泡位置会落后于标签实际排布，
+          // 越靠右的标签偏移越大。此处只保留防负极窄屏的下限。
+          _gap = math.max(0.0, (_slotW - 4 * _iw - _fabW) / 4);
+          // 气泡视觉宽度单独封顶，避免宽屏时被真实间隙拉得过宽而盖住相邻标签；
+          // 常规手机宽度下 pillGap == _gap，气泡外观与修复前完全一致。
+          final pillGap = math.min(_gap, 40.0);
+          final pillW = _iw + pillGap * 0.4;
           final drag = _dragX;
 
           return Stack(
@@ -1028,9 +1035,11 @@ class _NavBarState extends State<_NavBar> {
                 top: 0,
                 bottom: 0,
                 child: _LiquidPill(
-                  left: _slotX(_selectedIndex) - _gap * 0.2,
-                  dragLeft: drag == null ? null : drag - _iw / 2 - _gap * 0.2,
-                  width: _iw + _gap * 0.4,
+                  // 气泡宽度用封顶后的 pillW，但中心严格对齐标签中心 _slotX(i) + _iw/2，
+                  // 与 _gap 是否触顶无关，保证任意屏宽下都不偏移。
+                  left: _slotX(_selectedIndex) + (_iw - pillW) / 2,
+                  dragLeft: drag == null ? null : drag - pillW / 2,
+                  width: pillW,
                   color: gc.text.withValues(alpha: fit.dark ? 0.13 : 0.08),
                 ),
               ),
