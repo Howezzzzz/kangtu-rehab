@@ -454,7 +454,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
           child: AnnotatedRegion<SystemUiOverlayStyle>(
             value: fit.dark ? _overlayDark : _overlayLight,
             child: ColoredBox(
-              color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E),
+              color: fit.dark ? const Color(0xFF0B2321) : const Color(0xFFEEF9F7),
               child: ValueListenableBuilder<double>(
               valueListenable: sheetRecede,
               child: RepaintBoundary(
@@ -597,7 +597,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
                       painter: _Corners(
                         scale: 1 - 0.08 * p,
                         radius: 32 * p,
-                        color: fit.dark ? const Color(0xFF16161A) : const Color(0xFF3A3A3E),
+                        color: fit.dark ? const Color(0xFF0B2321) : const Color(0xFFEEF9F7),
                       ),
                     ),
                   ),
@@ -1017,7 +1017,7 @@ class _NavBarState extends State<_NavBar> {
                   child: GlassSurface(
                     radius: h / 2,
                     blur: 30,
-                    tint: fit.dark ? const Color(0xFF131313).withValues(alpha: 0.72) : null,
+                    tint: fit.dark ? const Color(0xFF0B2321).withValues(alpha: 0.72) : null,
                     child: const SizedBox.expand(),
                   ),
                 ),

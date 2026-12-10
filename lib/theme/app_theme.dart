@@ -22,7 +22,7 @@ class AppTheme {
         primary: gc.accent,
         onPrimary: gc.onEmber,
         onSurface: gc.text,
-        error: const Color(0xFFE5563B),
+        error: gc.danger,
       ),
       textTheme: base.textTheme.apply(
         fontFamily: sans,

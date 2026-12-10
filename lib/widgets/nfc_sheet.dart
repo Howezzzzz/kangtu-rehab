@@ -86,9 +86,9 @@ class _Sticker extends StatelessWidget {
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFFF0C4A6), Color(0xFFD9A184), Color(0xFFB07A5C)],
+                colors: [Color(0xFF9ADBD1), Color(0xFF00B5AD), Color(0xFF007C76)],
               ),
-              border: Border.all(color: const Color(0xFFFFE6D4).withValues(alpha: 0.7), width: 1.2),
+              border: Border.all(color: const Color(0xFFCBD5D0).withValues(alpha: 0.7), width: 1.2),
               boxShadow: [
                 BoxShadow(color: Colors.black.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 10)),
               ],

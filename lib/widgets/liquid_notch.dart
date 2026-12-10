@@ -306,7 +306,7 @@ Future<void> showNotchToast(
   String title, {
   String? subtitle,
   IconData? icon,
-  Color accent = const Color(0xFF8FA377),
+  Color accent = const Color(0xFF00B5AD),
   String? action,
   VoidCallback? onTap,
   Duration? duration,
