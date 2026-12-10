@@ -70,7 +70,7 @@ Future<void> main() async {
   AutoBackup.instance.init();
   unawaited(WatchPhone.init());
   unawaited(QuickTiles.init());
-  runApp(const 康途App());
+  runApp(const GymManeApp());
 
   GraphicsMode.watchFirstFrame();
   WidgetsBinding.instance.addPostFrameCallback((_) => Timer(const Duration(seconds: 4), HomeWidgetBridge.update));
