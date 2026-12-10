@@ -123,8 +123,7 @@ class _AwardsScreenState extends State<AwardsScreen> {
                 Container(
                   width: box.maxWidth * v.clamp(0.02, 1.0),
                   decoration: BoxDecoration(
-                    // 规范 v1.5：No teal-on-orange → 橙系（momentum）内渐变
-                    gradient: LinearGradient(colors: [gc.brass, gc.accentInk]),
+                    gradient: LinearGradient(colors: [gc.accent, gc.brass]),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -153,8 +152,8 @@ class _AwardsScreenState extends State<AwardsScreen> {
   Widget _grid(BuildContext context, List<AwardId> ids, int rise) {
     return SliverGrid.builder(
       itemCount: ids.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 200,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
         childAspectRatio: 1.02,

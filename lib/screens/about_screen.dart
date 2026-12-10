@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,27 +8,26 @@ import '../l10n/l10n.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import '../widgets/brand_mark.dart';
 import '../widgets/entrance.dart';
 import '../widgets/ui_kit.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
-import '../services/update_service.dart';
-
-import '../widgets/update_flow.dart';
-
-/// 兜底用（PackageInfo 取不到时，例如极早期启动）；正常显示的是系统里的真实版本+构建号。
-const kAppVersion = '2.1.0';
+const kAppVersion = '2.7.0';
 const _kAuthor = 'InlitX';
 const _kAuthorUrl = 'https://github.com/InlitX';
-const _kRepoUrl = 'https://github.com/Howezzzzz/kangtu-rehab';
+const _kRepoUrl = 'https://github.com/InlitX/GymMane';
+const _kKofiUrl = 'https://ko-fi.com/inlitx';
 
 class AboutScreen extends StatelessWidget {
-  const AboutScreen({super.key});
+  const AboutScreen({super.key, this.embedded = false});
+
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
+    if (embedded) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: riseAll(_content(gc)));
+    }
     return RiseScope(
       id: 'about',
       once: false,
@@ -46,11 +46,22 @@ class AboutScreen extends StatelessWidget {
               titleSpacing: 1,
             ),
             const SizedBox(height: 18),
-            _hero(context, gc),
+            ..._content(gc),
+          ]),
+        ),
+      ),
+      ),
+    );
+  }
+
+  List<Widget> _content(GymColors gc) => [
+            _hero(gc),
             const SizedBox(height: 20),
             _group(gc, [
               (PhosphorIconsRegular.gift, t.freeForever, t.freeForeverWhy),
-              (PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
+              kIsWeb
+                  ? (PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
+                  : (PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
               (PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
             ]),
             const SizedBox(height: 18),
@@ -68,17 +79,12 @@ class AboutScreen extends StatelessWidget {
                 style: AppTheme.f(12.5, weight: FontWeight.w500, color: gc.textTertiary, height: 1.6)),
             const SizedBox(height: 20),
             _credits(gc),
-          ]),
-        ),
-      ),
-      ),
-    );
-  }
+          ];
 
   Widget _sectionLabel(GymColors gc, String label) => Text(label.toUpperCase(),
       style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4));
 
-  Widget _hero(BuildContext context, GymColors gc) {
+  Widget _hero(GymColors gc) {
     return Container(
       height: 178,
       clipBehavior: Clip.antiAlias,
@@ -112,7 +118,7 @@ class AboutScreen extends StatelessWidget {
             bottom: 14,
             child: Opacity(
               opacity: 0.6,
-              child: BrandMark(fit: BoxFit.fitHeight),
+              child: Image.asset('assets/img/runner.png', fit: BoxFit.fitHeight),
             ),
           ),
           Padding(
@@ -121,51 +127,17 @@ class AboutScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(t.appName,
+                Text('康途',
                     style: AppTheme.f(33, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5)),
                 const SizedBox(height: 10),
-                // 版本徽标 = 检查更新入口（版本号旁边最自然）；有新版时带一个小圆点。
-                // 版本号**动态取**（PackageInfo）：CI 每次发版都会自增构建号，写死常量会与真实版本脱节。
-                InkWell(
-                  onTap: () => checkForUpdates(context),
-                  borderRadius: BorderRadius.circular(100),
-                  child: ValueListenableBuilder<int?>(
-                    valueListenable: updateFoundBuild,
-                    builder: (_, build, _) => Row(mainAxisSize: MainAxisSize.min, children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: gc.bgRaised2,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: FutureBuilder<PackageInfo>(
-                          future: PackageInfo.fromPlatform(),
-                          builder: (_, snap) {
-                            // 构建号要**归一化**：ABI 拆包给 versionCode 加了 ×10+ABI 码
-                            // （见 build.gradle.kts 的 versionCodeOverride），
-                            // 直接显示会变成 2.0.0 (372) —— 应该显示 2.0.0 (37)。
-                            final v = snap.hasData
-                                ? '${snap.data!.version} '
-                                    '(${UpdateService.buildNumberFromVersionCode(int.tryParse(snap.data!.buildNumber) ?? 0)})'
-                                : kAppVersion;
-                            return Text(t.version(v),
-                                style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary));
-                          },
-                        ),
-                      ),
-                      if (build != null) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(color: gc.ember, shape: BoxShape.circle),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(t.updateAvailableShort,
-                            style: AppTheme.f(11.5, weight: FontWeight.w700, color: gc.ember)),
-                      ],
-                    ]),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: gc.bgRaised2,
+                    borderRadius: BorderRadius.circular(100),
                   ),
+                  child: Text(t.version(kAppVersion),
+                      style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
                 ),
               ],
             ),
@@ -225,7 +197,8 @@ class AboutScreen extends StatelessWidget {
   Widget _credits(GymColors gc) {
     final rows = <(IconData, String, String, String, Color?)>[
       (PhosphorIconsFill.heart, t.madeWithLoveBy, _kAuthor, _kAuthorUrl, gc.accent),
-      (PhosphorIconsRegular.githubLogo, t.sourceCode, 'Howezzzzz/kangtu-rehab', _kRepoUrl, null),
+      (PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl, null),
+      (PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl, null),
     ];
     return Container(
       clipBehavior: Clip.antiAlias,

@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../widgets/route_view.dart';
 import '../widgets/entrance.dart';
 import '../widgets/sheet_page.dart';
 import '../widgets/set_kind.dart';
@@ -40,7 +42,27 @@ class HistoryScreen extends StatelessWidget {
           title: sentenceCase(t.historyTitle),
           eyebrow: t.profile,
           onBack: fit.popRoute,
-          children: [
+          children: DesktopScope.of(context)
+              ? [
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    SizedBox(width: 420, child: Rise(index: 0, child: _MonthCard(key: ValueKey(month), month: month))),
+                    const SizedBox(width: 24),
+                    Expanded(
+                      child: list.isEmpty
+                          ? _empty(gc)
+                          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                              Text(t.historyWorkouts(list.length),
+                                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.4)),
+                              const SizedBox(height: 10),
+                              CardFlow(minColumn: 300, maxColumns: 2, gap: 12, children: [
+                                for (var i = 0; i < list.length; i++)
+                                  Rise(index: i + 1, child: WorkoutHistoryCard(session: list[i], records: records[list[i]] ?? 0)),
+                              ]),
+                            ]),
+                    ),
+                  ]),
+                ]
+              : [
             Rise(index: 0, child: _MonthCard(key: ValueKey(month), month: month)),
             const SizedBox(height: 22),
             if (list.isEmpty)
@@ -154,10 +176,10 @@ class _MonthCard extends StatelessWidget {
             const SizedBox(height: 3),
             Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(delta > 0 ? PhosphorIconsBold.arrowUp : PhosphorIconsBold.arrowDown,
-                  size: 10, color: delta > 0 ? gc.successInk : gc.textTertiary),
+                  size: 10, color: delta > 0 ? gc.sage : gc.textTertiary),
               const SizedBox(width: 2),
               Text('${delta.abs()}',
-                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: delta > 0 ? gc.successInk : gc.textTertiary)),
+                  style: AppTheme.f(10.5, weight: FontWeight.w700, color: delta > 0 ? gc.sage : gc.textTertiary)),
             ]),
           ],
         ]),
@@ -246,7 +268,7 @@ class WorkoutHistoryCard extends StatelessWidget {
     final shown = s.exercises.take(4).toList();
     return Pressable(
       scale: 0.98,
-      onTap: () => showDaySheet(context, s.day),
+      onTap: () => fit.openWorkout(s),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
         decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(20)),
@@ -293,10 +315,16 @@ class WorkoutHistoryCard extends StatelessWidget {
               ),
             ],
           ]),
-          const SizedBox(height: 12),
-          Container(height: 1, color: gc.border),
-          const SizedBox(height: 10),
-          for (final e in shown) _line(gc, e),
+          if (fit.routesOn && s.route != null) ...[
+            const SizedBox(height: 12),
+            RouteThumb(session: s),
+          ],
+          if (!fit.routesOn || s.route == null || shown.length > 1) ...[
+            const SizedBox(height: 12),
+            Container(height: 1, color: gc.border),
+            const SizedBox(height: 10),
+            for (final e in shown) _line(gc, e),
+          ],
           if (s.exercises.length > shown.length)
             Padding(
               padding: const EdgeInsets.only(top: 2),

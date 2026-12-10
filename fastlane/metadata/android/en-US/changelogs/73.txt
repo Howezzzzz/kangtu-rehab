@@ -1,4 +1,4 @@
-Kangtu 1.6.0
+GymMane 1.6.0
 
 • Workout history by month with records
 • List view for the workout, with your previous sets

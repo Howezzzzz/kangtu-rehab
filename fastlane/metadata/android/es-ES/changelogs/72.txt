@@ -1,4 +1,4 @@
-Kangtu 1.6.0
+GymMane 1.6.0
 
 • Historial de entrenos por mes con tus récords
 • Vista en lista del entreno, con tus series anteriores

@@ -23,6 +23,7 @@ import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
 import '../models/progress_shot.dart';
+import '../models/recovery.dart';
 import '../models/workout.dart';
 import '../services/alarm_store.dart';
 import '../services/beeper.dart';
@@ -54,6 +55,7 @@ part 'moments_state.dart';
 part 'notes_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
+part 'recovery_state.dart';
 part 'report_state.dart';
 part 'routines_state.dart';
 part 'settings_state.dart';
@@ -64,7 +66,11 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+  FitState() {
+    setLoad = loadOf;
+  }
+
   final Map<SoundGroup, String> notifSoundNames = {};
 
   void _loadNotifSounds(Object? raw) {
@@ -123,10 +129,13 @@ class FitState extends FitCore
 
       themePref = _themeFrom(data, fallback: 'dark');
       units = data['units'] as String? ?? 'kg';
+      lengthUnits = FitCore._lengthFrom(data['lengthUnits']);
 
       _applyLanguage(data['language'] as String? ?? language);
       restSeconds = (data['rest'] as num?)?.toInt() ?? 90;
       miniRestSeconds = (data['miniRest'] as num?)?.toInt() ?? 20;
+      changeRestSeconds = (data['changeRest'] as num?)?.toInt() ?? 0;
+      sideRestSeconds = (data['sideRest'] as num?)?.toInt() ?? 0;
       alarmSound = data['alarmSound'] as String?;
       alarmSoundName = data['alarmSoundName'] as String?;
       RestAlarm.instance.customSoundPath = alarmSoundPath;
@@ -195,6 +204,7 @@ class FitState extends FitCore
       bodyTimeline = data['bodyTl'] as bool? ?? false;
       loadNutrition((data['nutrition'] as Map?)?.cast<String, dynamic>());
       loadSteps((data['steps'] as Map?)?.cast<String, dynamic>());
+      loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
       _restoreLiveSession(data);
@@ -258,6 +268,16 @@ class FitState extends FitCore
         return MapEntry(k as String,
             (target: (g['t'] as num).toDouble(), due: due == null ? null : DateTime.fromMillisecondsSinceEpoch(due)));
       }));
+    muscleGoalAll = ((data['muscleGoal'] as num?)?.toInt() ?? 12).clamp(1, StatsState.muscleGoalMax);
+    recoverySpeed = ((data['recoverySpeed'] as num?)?.toInt() ?? 1).clamp(0, 2);
+    routeStyle = ((data['routeStyle'] as num?)?.toInt() ?? 0).clamp(0, 2);
+    routeColor = (data['routeColor'] as num?)?.toInt();
+    muscleGoals
+      ..clear()
+      ..addAll({
+        for (final MapEntry(:key, :value) in ((data['muscleGoals'] as Map?) ?? const {}).entries)
+          if (key is String && value is num) key: value.toInt().clamp(0, StatsState.muscleGoalMax),
+      });
     levelShown
       ..clear()
       ..addAll(((data['levelShown'] as Map?) ?? const {})
@@ -296,6 +316,8 @@ class FitState extends FitCore
     customGear = [...((data['customGear'] as List?) ?? const []).whereType<String>()];
     levelHints = data['levelHints'] as bool? ?? true;
     toastSound = data['toastSound'] as bool? ?? true;
+    restGlow = data['restGlow'] == true;
+    streakByGoal = data['streakGoal'] == true;
     final auto = data['autoProgress'] as String? ?? 'off';
     autoProgress = SettingsState.autoProgressModes.contains(auto) ? auto : 'off';
     Beeper.instance.chimeOn = toastSound;
@@ -311,6 +333,7 @@ class FitState extends FitCore
     final weekStart = data['weekStart'];
     weekStartDay = SettingsState.weekStarts.contains(weekStart) ? weekStart as int : DateTime.monday;
     autoAdvance = data['autoAdvance'] as bool? ?? true;
+    autoHold = data['autoHold'] as bool? ?? false;
     keepScreenOn = data['keepAwake'] as bool? ?? true;
     blurOn = data['blur'] as bool? ?? true;
     final size = data['textSize'];
@@ -318,12 +341,18 @@ class FitState extends FitCore
     calmMotion = data['calm'] as bool? ?? false;
     fineOn = data['fine'] as bool? ?? false;
     fineEffects = fineOn;
-    highRefresh = data['hz'] as bool? ?? false;
+    highRefresh = data['hz'] as bool? ?? !(calmMotion && !blurOn);
     if (highRefresh) DeviceKind.setHighRefresh(true);
     showMiniBody = data['miniBody'] as bool? ?? true;
     askCheckIn = data['checkIn'] as bool? ?? true;
+    typeNumbers = data['typeNum'] as bool? ?? false;
+    aiOn = data['ai'] as bool? ?? true;
+    routesOn = data['routes'] as bool? ?? true;
+    widgetGlass = data['wGlass'] as bool? ?? false;
+    widgetOpacity = ((data['wOpacity'] as num?) ?? 35).toInt().clamp(0, 100);
     muscleTune = data['mTune'] as bool? ?? true;
     voiceCoach = data['voice'] as bool? ?? false;
+    nfcTag = data['nfc'] as bool? ?? false;
     final every = (data['deload'] as num?)?.toInt() ?? 0;
     deloadEvery = SettingsState.deloadChoices.contains(every) ? every : 0;
     deloadFrom = deloadEvery > 0 ? DateTime.tryParse((data['deloadFrom'] as String?) ?? '') ?? DateTime.now() : null;
@@ -384,10 +413,18 @@ class FitState extends FitCore
     _elapsedBefore = (data['liveElapsed'] as num?)?.toInt() ?? 0;
     sessionPaused = data['livePaused'] as bool? ?? false;
     final started = data['liveStart'] as String?;
-    if (sessionPaused || started == null) {
+    final since = started == null ? null : DateTime.tryParse(started);
+    if (!sessionPaused && since != null && DateTime.now().difference(since) > const Duration(hours: 6)) {
+      _elapsedBefore += const Duration(hours: 3).inSeconds;
+      sessionPaused = true;
+      _runningSince = null;
+      resetRoute('home');
+      return;
+    }
+    if (sessionPaused || since == null) {
       _runningSince = null;
     } else {
-      _runningSince = DateTime.tryParse(started);
+      _runningSince = since;
       _startTicking(from: _runningSince);
     }
     if (!sessionPaused) syncRest();
@@ -424,9 +461,16 @@ class FitState extends FitCore
     collapsedGroups
       ..clear()
       ..addAll(((data['collapsedGroups'] as List?) ?? const []).whereType<String>());
+    groupNames
+      ..clear()
+      ..addAll(((data['groupNames'] as List?) ?? const []).whereType<String>().where((g) => g.trim().isNotEmpty));
     exerciseUnits.clear();
     ((data['exUnits'] as Map?) ?? const {}).forEach((k, v) {
       if (k is String && (v == 'kg' || v == 'lb')) exerciseUnits[k] = v as String;
+    });
+    exerciseDistance.clear();
+    ((data['exDist'] as Map?) ?? const {}).forEach((k, v) {
+      if (k is String && (v == 'km' || v == 'mi')) exerciseDistance[k] = v as String;
     });
   }
 
@@ -443,12 +487,32 @@ class FitState extends FitCore
     eachSideOff
       ..clear()
       ..addAll(((data['eachSideOff'] as List?) ?? const []).cast<String>());
+    keepCounting
+      ..clear()
+      ..addAll(((data['keepCounting'] as List?) ?? const []).cast<String>());
+    pairOn
+      ..clear()
+      ..addAll(((data['pairOn'] as List?) ?? const []).cast<String>());
     assistedOn
       ..clear()
       ..addAll(((data['assisted'] as List?) ?? const []).cast<String>());
     assistedOff
       ..clear()
       ..addAll(((data['assistedOff'] as List?) ?? const []).cast<String>());
+    bodyOn
+      ..clear()
+      ..addAll(((data['bodyOn'] as List?) ?? const []).cast<String>());
+    bodyOff
+      ..clear()
+      ..addAll(((data['bodyOff'] as List?) ?? const []).cast<String>());
+    bodyShare.clear();
+    final share = data['bodyShare'];
+    if (share is Map) {
+      for (final e in share.entries) {
+        final v = e.value;
+        if (e.key is String && v is num && v >= 1 && v <= 100) bodyShare[e.key as String] = v.round();
+      }
+    }
   }
 
   void _loadShots(Map<String, dynamic> data, {Map<String, String>? restored}) {
@@ -537,9 +601,12 @@ class FitState extends FitCore
         'dark': dark,
         'theme': themePref,
         'units': units,
+        if (lengthUnits.isNotEmpty) 'lengthUnits': lengthUnits,
         'language': language,
         'rest': restSeconds,
         'miniRest': miniRestSeconds,
+        'changeRest': changeRestSeconds,
+        'sideRest': sideRestSeconds,
         'alarmSound': alarmSound,
         'alarmSoundName': alarmSoundName,
         if (NotifSound.uris.isNotEmpty)
@@ -557,21 +624,30 @@ class FitState extends FitCore
         if (customGear.isNotEmpty) 'customGear': customGear,
         'levelHints': levelHints,
         'toastSound': toastSound,
+        if (restGlow) 'restGlow': true,
+        if (streakByGoal) 'streakGoal': true,
         if (autoProgress != 'off') 'autoProgress': autoProgress,
         'heatLabels': heatmapLabels,
         if (hideShots) 'hideShots': true,
         'weekStart': weekStartDay,
         'autoAdvance': autoAdvance,
+        if (autoHold) 'autoHold': true,
         'keepAwake': keepScreenOn,
         if (!blurOn) 'blur': false,
         if (textSize != 'normal') 'textSize': textSize,
         if (calmMotion) 'calm': true,
         if (fineOn) 'fine': true,
-        if (highRefresh) 'hz': true,
+        'hz': highRefresh,
         if (!showMiniBody) 'miniBody': false,
         if (!askCheckIn) 'checkIn': false,
+        if (typeNumbers) 'typeNum': true,
+        if (!aiOn) 'ai': false,
+        if (!routesOn) 'routes': false,
+        if (widgetGlass) 'wGlass': true,
+        if (widgetOpacity != 35) 'wOpacity': widgetOpacity,
         if (!muscleTune) 'mTune': false,
         if (voiceCoach) 'voice': true,
+        if (nfcTag) 'nfc': true,
         if (deloadEvery > 0) 'deload': deloadEvery,
         if (deloadFrom != null) 'deloadFrom': deloadFrom!.toIso8601String(),
         if (lowEndAsked) 'lowEndAsked': true,
@@ -593,6 +669,11 @@ class FitState extends FitCore
         'levelSeen': Map.of(levelSeen),
         'levelShown': Map.of(levelShown),
         'goals': exerciseGoals.map((k, g) => MapEntry(k, {'t': g.target, if (g.due != null) 'd': g.due!.millisecondsSinceEpoch})),
+        if (muscleGoalAll != 12) 'muscleGoal': muscleGoalAll,
+        if (recoverySpeed != 1) 'recoverySpeed': recoverySpeed,
+        if (routeStyle != 0) 'routeStyle': routeStyle,
+        if (routeColor != null) 'routeColor': routeColor,
+        if (muscleGoals.isNotEmpty) 'muscleGoals': Map.of(muscleGoals),
         'barKg': exerciseBar,
         if (weightStacks.isNotEmpty) 'stacks': weightStacks,
         if (plateBar != null) 'plateBar': plateBar,
@@ -611,6 +692,7 @@ class FitState extends FitCore
         'place': activePlaceId,
         if (gymPasses.isNotEmpty) 'passes': gymPasses.map((p) => p.toJson()).toList(),
         if (lastPassId.isNotEmpty) 'lastPass': lastPassId,
+        if (quickPassId.isNotEmpty) 'quickPass': quickPassId,
         'checkins': checkins.toList(),
         if (daysOff.isNotEmpty) 'daysOff': daysOff,
         'routines': routines.map((r) => r.toJson()).toList(),
@@ -628,7 +710,9 @@ class FitState extends FitCore
         'media': exerciseMedia,
         'exRest': exerciseRest,
         if (exerciseUnits.isNotEmpty) 'exUnits': exerciseUnits,
+        if (exerciseDistance.isNotEmpty) 'exDist': exerciseDistance,
         if (collapsedGroups.isNotEmpty) 'collapsedGroups': collapsedGroups.toList(),
+        if (groupNames.isNotEmpty) 'groupNames': groupNames,
         'progress': progressStep,
         if (holdStep.isNotEmpty) 'holdStep': holdStep,
         if (progressRules.isNotEmpty)
@@ -638,8 +722,13 @@ class FitState extends FitCore
         'repsOnlyOff': repsOnlyOff.toList(),
         'eachSide': eachSide.toList(),
         'eachSideOff': eachSideOff.toList(),
+        if (keepCounting.isNotEmpty) 'keepCounting': keepCounting.toList(),
+        if (pairOn.isNotEmpty) 'pairOn': pairOn.toList(),
         if (assistedOn.isNotEmpty) 'assisted': assistedOn.toList(),
         if (assistedOff.isNotEmpty) 'assistedOff': assistedOff.toList(),
+        if (bodyOn.isNotEmpty) 'bodyOn': bodyOn.toList(),
+        if (bodyOff.isNotEmpty) 'bodyOff': bodyOff.toList(),
+        if (bodyShare.isNotEmpty) 'bodyShare': Map.of(bodyShare),
         'sessions': _stored('sessions', sessions, (s) => s.toJson(), parts: _sessionParts),
         'bodyweight': bodyweight.map((b) => b.toJson()).toList(),
         'measures': measures.map((m) => m.toJson()).toList(),
@@ -652,6 +741,7 @@ class FitState extends FitCore
         'bodyTl': bodyTimeline,
         'nutrition': nutritionJson(),
         'steps': stepsJson(),
+        'recovery': recoveryJson(),
         'health': healthJson(),
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
         if (session != null && !session!.complete) ...{
@@ -667,6 +757,11 @@ class FitState extends FitCore
         s.durationSec,
         s.routineId,
         s.name,
+        s.hrAvg,
+        s.hrMax,
+        s.sleep,
+        s.energy,
+        s.deload,
         for (final e in s.exercises) ...[e, e.incline, e.kcal, e.sets.length, ...e.sets],
       ];
 
@@ -712,6 +807,7 @@ class FitState extends FitCore
     moments.clear();
     loadNutrition(null);
     loadSteps(null);
+    loadRecovery(null);
     loadHealth(null);
     circuits.clear();
     healthGranted = {};
@@ -722,6 +818,7 @@ class FitState extends FitCore
     activePlaceId = '';
     gymPasses.clear();
     lastPassId = '';
+    quickPassId = '';
     checkins.clear();
     daysOff.clear();
     routines.clear();
@@ -741,11 +838,18 @@ class FitState extends FitCore
     repsOnlyOff.clear();
     eachSide.clear();
     eachSideOff.clear();
+    keepCounting.clear();
+    pairOn.clear();
     assistedOn.clear();
     assistedOff.clear();
+    bodyOn.clear();
+    bodyOff.clear();
+    bodyShare.clear();
     exerciseRest.clear();
     exerciseUnits.clear();
+    exerciseDistance.clear();
     collapsedGroups.clear();
+    groupNames.clear();
     progressStep.clear();
     holdStep.clear();
     progressRules.clear();
@@ -756,6 +860,11 @@ class FitState extends FitCore
     levelSeen.clear();
     levelShown.clear();
     exerciseGoals.clear();
+    muscleGoals.clear();
+    muscleGoalAll = 12;
+    recoverySpeed = 1;
+    routeStyle = 0;
+    routeColor = null;
     videoMarks.clear();
     exerciseBar.clear();
     weightStacks.clear();
@@ -778,20 +887,23 @@ class FitState extends FitCore
     calmMotion = false;
     fineOn = false;
     fineEffects = false;
-    if (highRefresh) DeviceKind.setHighRefresh(false);
-    highRefresh = false;
+    if (!highRefresh) DeviceKind.setHighRefresh(true);
+    highRefresh = true;
     showWeekStats = true;
     showRoutineRow = true;
     homeOrder = List.of(kHomeBlocks);
     customGear = [];
     levelHints = true;
     toastSound = true;
+    restGlow = false;
+    streakByGoal = false;
     autoProgress = 'off';
     Beeper.instance.chimeOn = true;
     heatmapLabels = true;
     hideShots = false;
     weekStartDay = DateTime.monday;
     autoAdvance = true;
+    autoHold = false;
     startCountdown = true;
     gamification = true;
     passOn = true;
@@ -864,9 +976,12 @@ class FitState extends FitCore
     profile = Profile.fromJson((map['profile'] as Map?)?.cast<String, dynamic>() ?? {});
     themePref = _themeFrom(map, fallback: themePref);
     units = map['units'] as String? ?? units;
+    lengthUnits = map.containsKey('lengthUnits') ? FitCore._lengthFrom(map['lengthUnits']) : lengthUnits;
     _applyLanguage(map['language'] as String? ?? language);
     restSeconds = (map['rest'] as num?)?.toInt() ?? restSeconds;
     miniRestSeconds = (map['miniRest'] as num?)?.toInt() ?? miniRestSeconds;
+    changeRestSeconds = (map['changeRest'] as num?)?.toInt() ?? changeRestSeconds;
+    sideRestSeconds = (map['sideRest'] as num?)?.toInt() ?? sideRestSeconds;
     bgPattern = map['bg'] as String? ?? bgPattern;
     heatTone = map['heatTone'] as String? ?? heatTone;
     _loadToggles(map);
@@ -917,6 +1032,7 @@ class FitState extends FitCore
     bodyTimeline = map['bodyTl'] as bool? ?? bodyTimeline;
     loadNutrition((map['nutrition'] as Map?)?.cast<String, dynamic>(), restored: restoredFoods);
     loadSteps((map['steps'] as Map?)?.cast<String, dynamic>());
+    loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
     _seedCalculatorsFromProfile();
@@ -1000,14 +1116,18 @@ class FitState extends FitCore
     var made = 0;
     final sameDay = <String, String>{};
     for (final day in template.days) {
-      final ids = <String, int>{};
-      for (final (name, sets) in day.exercises) {
-        final ex = matchExerciseByName(name);
-        if (ex == null || ids.containsKey(ex.id)) continue;
-        ids[ex.id] = sets;
+      final resolved = <(Exercise, ProgramExercise)>[];
+      final seen = <String>{};
+      for (final entry in day.entries) {
+        final found = matchExerciseByName(entry.name);
+        if (found == null) continue;
+        final ex = fitsHere(found) ? found : (alternativesHere(found, 1).firstOrNull ?? found);
+        if (!seen.add(ex.id)) continue;
+        resolved.add((ex, entry));
       }
-      if (ids.isEmpty) continue;
-      final key = '${day.name}|${ids.entries.map((e) => '${e.key}:${e.value}').join(',')}';
+      if (resolved.isEmpty) continue;
+      final key =
+          '${day.name}|${resolved.map((e) => '${e.$1.id}:${e.$2.sets}:${e.$2.reps}:${e.$2.repsMax}:${e.$2.sec}:${e.$2.rest}:${e.$2.superset}').join(',')}';
       final twin = sameDay[key];
       if (twin != null) {
         if (planWasEmpty && day.weekday != null) weeklyPlan[day.weekday!] = twin;
@@ -1016,9 +1136,31 @@ class FitState extends FitCore
       final id = createRoutine(day.name);
       sameDay[key] = id;
       setRoutineGroup(id, template.name);
-      for (final entry in ids.entries) {
-        toggleRoutineExercise(id, entry.key);
-        bumpRoutineSets(id, entry.key, entry.value - kDefaultRoutineSets);
+      for (final (ex, entry) in resolved) {
+        toggleRoutineExercise(id, ex.id);
+        if (entry.hasPlan) {
+          setPlannedSets(
+            id,
+            ex.id,
+            List.generate(
+              entry.sets.clamp(1, 20),
+              (_) => PlannedSet(reps: entry.reps, repsMax: entry.repsMax, sec: entry.sec),
+            ),
+          );
+        } else {
+          bumpRoutineSets(id, ex.id, entry.sets - kDefaultRoutineSets);
+        }
+        if (entry.rest != null) setRoutineRest(id, ex.id, entry.rest);
+        if (entry.superset) toggleChain(id, ex.id);
+        if (entry.note.isNotEmpty) setRoutineExerciseNote(id, ex.id, entry.note);
+      }
+      for (final ladder in day.ladders) {
+        for (final stepId in ladder) {
+          if (seen.contains(stepId)) {
+            setLadder(id, stepId, ladder);
+            break;
+          }
+        }
       }
       if (planWasEmpty && day.weekday != null) weeklyPlan[day.weekday!] = id;
       made++;
@@ -1042,7 +1184,8 @@ class FitState extends FitCore
       '         "plan": [{"type": "warmup", "reps": 10, "weight": 30}]},\n'
       '        {"name": "Barbell Bent Over Row", "reps": 8, "superset": true,\n'
       '         "plan": [{"reps": 8, "weight": 50}, {"reps": 8, "weight": 50}, {"reps": 6, "weight": 45}]},\n'
-      '        {"name": "Dumbbell Biceps Curl", "sets": 3, "reps": 12}\n'
+      '        {"name": "Dumbbell Biceps Curl", "sets": 3, "reps": 12,\n'
+      '         "logging_note": "Log reps per arm and weight per dumbbell."}\n'
       '      ]\n'
       '    },\n'
       '    {\n'
@@ -1067,7 +1210,7 @@ class FitState extends FitCore
     final recent = sessions.where((s) => s.date.isAfter(month)).length;
     final records = personalRecords.take(5).toList();
     final lines = <String>[
-      '${t.appName} · ${activePlace?.name ?? t.placeAll}',
+      '康途 · ${activePlace?.name ?? t.placeAll}',
       t.planAboutMe,
       '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
       '- ${t.planDays(weeklyTarget)}',
@@ -1118,8 +1261,11 @@ class FitState extends FitCore
     return exerciseById(id);
   }
 
-  ({int routines, int added, List<String> missed, int owned}) previewPlan(List<PlanRoutine> plans) {
+  ({int routines, int added, List<String> missed, int owned, bool hasNewNotes}) previewPlan(
+    List<PlanRoutine> plans,
+  ) {
     var made = 0, added = 0, owned = 0;
+    var hasNewNotes = false;
     final missed = <String>[];
     for (final plan in plans) {
       var found = 0;
@@ -1131,11 +1277,20 @@ class FitState extends FitCore
           missed.add(item.name);
         }
       }
-      if (found > 0) made++;
-      if (found > 0 && ownsPlan(plan)) owned++;
+      if (found == 0) continue;
+      made++;
       added += found;
+      final existing = _matchingRoutine(plan);
+      if (existing == null) continue;
+      owned++;
+      final known = [for (final item in plan.items) if (_planExercise(item) != null) item];
+      for (var i = 0; i < known.length && i < existing.exerciseIds.length; i++) {
+        if (known[i].loggingNote.isNotEmpty && !existing.exerciseNotes.containsKey(existing.exerciseIds[i])) {
+          hasNewNotes = true;
+        }
+      }
     }
-    return (routines: made, added: added, missed: missed, owned: owned);
+    return (routines: made, added: added, missed: missed, owned: owned, hasNewNotes: hasNewNotes);
   }
 
   Routine? _ownedRoutine(PlanRoutine plan, List<String> ids) {
@@ -1143,27 +1298,29 @@ class FitState extends FitCore
     return routines.where((r) => _sameRoutine(r, name, ids) && r.group == plan.group).firstOrNull;
   }
 
-  bool ownsPlan(PlanRoutine plan) {
+  bool ownsPlan(PlanRoutine plan) => _matchingRoutine(plan) != null;
+
+  Routine? _matchingRoutine(PlanRoutine plan) {
     final ids = <String>[];
     for (final item in plan.items) {
       final ex = _planExercise(item);
       if (ex == null) {
-        if ((item.muscle ?? '').isNotEmpty) return false;
+        if ((item.muscle ?? '').isNotEmpty) return null;
         continue;
       }
-      if (!ids.contains(ex.id)) ids.add(ex.id);
+      ids.add(ex.id);
     }
-    return ids.isNotEmpty && _ownedRoutine(plan, ids) != null;
+    return ids.isEmpty ? null : _ownedRoutine(plan, ids);
   }
 
   bool _sameRoutine(Routine r, String name, List<String> ids) =>
       r.name.trim().toLowerCase() == name.trim().toLowerCase() &&
       r.exerciseIds.length == ids.length &&
-      [for (var i = 0; i < ids.length; i++) r.exerciseIds[i] == ids[i]].every((x) => x);
+      [for (var i = 0; i < ids.length; i++) slotExercise(r.exerciseIds[i]) == ids[i]].every((x) => x);
 
-  ({int routines, int added, List<String> missed}) applyPlan(List<PlanRoutine> plans,
+  ({int routines, int added, List<String> missed, int notesAdded}) applyPlan(List<PlanRoutine> plans,
       {bool schedule = false, bool copies = false}) {
-    var made = 0, added = 0;
+    var made = 0, added = 0, notesAdded = 0;
     final missed = <String>[];
     for (final plan in plans) {
       final picked = <(Exercise, PlanItem)>[];
@@ -1173,24 +1330,26 @@ class FitState extends FitCore
           if (!missed.contains(item.name)) missed.add(item.name);
           continue;
         }
-        if (picked.any((p) => p.$1.id == ex.id)) continue;
         picked.add((ex, item));
       }
       if (picked.isEmpty) continue;
       final name = plan.name.isEmpty ? t.newRoutineName : plan.name;
       final existing = copies ? null : _ownedRoutine(plan, [for (final p in picked) p.$1.id]);
       final id = existing?.id ?? createRoutine(name);
+      final slots = <String>[...?existing?.exerciseIds];
       if (existing == null) {
         setRoutineGroup(id, plan.group);
         for (final (ex, item) in picked) {
-          toggleRoutineExercise(id, ex.id);
-          final sets = _plannedFrom(item);
+          final slot = addRoutineSlot(id, ex.id);
+          slots.add(slot);
+          final sets = _plannedFrom(item, modeOf(ex.id) == 'cardio' ? 1 : kDefaultRoutineSets);
           if (sets.isNotEmpty) {
-            setPlannedSets(id, ex.id, sets);
+            setPlannedSets(id, slot, sets);
           } else if (item.sets != null) {
-            setRoutineSetCount(id, ex.id, item.sets!);
+            setRoutineSetCount(id, slot, item.sets!);
           }
-          if (item.superset) toggleChain(id, ex.id);
+          if (item.superset && !identical(item, picked.last.$2)) toggleChain(id, slot);
+          if (item.jump && !identical(item, picked.last.$2)) toggleJump(id, slot);
           if (item.ladder.isNotEmpty) {
             final steps = [
               for (final name in item.ladder) ?_planExercise(PlanItem(name, null))?.id,
@@ -1198,10 +1357,17 @@ class FitState extends FitCore
             setLadder(id, ex.id, steps.contains(ex.id) ? steps : [ex.id, ...steps]);
           }
           final rest = item.restSec;
-          if (rest != null) setRoutineRest(id, ex.id, rest);
+          if (rest != null) setRoutineRest(id, slot, rest);
         }
         made++;
         added += picked.length;
+      }
+      final notes = routineById(id)!.exerciseNotes;
+      for (var i = 0; i < picked.length && i < slots.length; i++) {
+        final note = picked[i].$2.loggingNote;
+        if (note.isEmpty || notes.containsKey(slots[i])) continue;
+        notes[slots[i]] = note;
+        notesAdded++;
       }
       if (schedule) {
         for (final d in plan.days) {
@@ -1209,15 +1375,15 @@ class FitState extends FitCore
         }
       }
     }
-    if (added > 0 || schedule) {
+    if (added > 0 || notesAdded > 0 || schedule) {
       persistNow();
       syncTrainReminder();
       notifyListeners();
     }
-    return (routines: made, added: added, missed: missed);
+    return (routines: made, added: added, missed: missed, notesAdded: notesAdded);
   }
 
-  List<PlannedSet> _plannedFrom(PlanItem item) {
+  List<PlannedSet> _plannedFrom(PlanItem item, int fallback) {
     final explicit = [
       for (final p in item.plan)
         PlannedSet(
@@ -1231,12 +1397,19 @@ class FitState extends FitCore
     ];
     final working = explicit.where((p) => p.kind != SetKind.warmup).length;
     final simple = item.reps == null && item.weightKg == null && item.sec == null && item.km == null;
-    final wanted = item.sets ?? (working > 0 || simple ? working : kDefaultRoutineSets);
+    final wanted = item.sets ?? (working > 0 || simple ? working : fallback);
     if (simple && explicit.isEmpty) return const [];
     return [
       ...explicit,
       for (var i = working; i < wanted.clamp(0, 20); i++)
-        PlannedSet(reps: item.reps, repsMax: item.repsMax, weightKg: item.weightKg, sec: item.sec, km: item.km),
+        PlannedSet(
+          reps: item.reps,
+          repsMax: item.repsMax,
+          weightKg: item.weightKg,
+          kind: setKindFrom(item.kind),
+          sec: item.sec,
+          km: item.km,
+        ),
     ];
   }
 
@@ -1255,15 +1428,16 @@ class FitState extends FitCore
             if (withSchedule)
               'days': [for (var d = 1; d <= 7; d++) if (plannedOn(d, r.id)) d],
             'exercises': [
-              for (final id in r.exerciseIds)
-                if (exerciseById(id) case final ex?)
+              for (final (:slot, :ex) in routineSlots(r))
+                if (ex.id case final id)
                   {
                     'id': id,
                     'name': ex.name,
-                    'sets': routineSets(r, id),
-                    if (hasPlan(r, id))
+                    'sets': routineSets(r, slot),
+                    'logging_note': ?r.exerciseNotes[slot],
+                    if (hasPlan(r, slot))
                       'plan': [
-                        for (final p in plannedSets(r, id))
+                        for (final p in plannedSets(r, slot))
                           {
                             if (p.kind != SetKind.normal) 'type': _kindNames[p.kind.index],
                             if (p.reps != null) 'reps': p.reps,
@@ -1273,10 +1447,11 @@ class FitState extends FitCore
                             if (p.km != null) 'distance': p.km,
                           },
                       ],
-                    if (chainsToNext(r, id)) 'superset': true,
+                    if (chainsToNext(r, slot)) 'superset': true,
+                    if (jumpsToNext(r, slot)) 'jumpset': true,
                     if (ladderIn(r, id) case final steps?)
                       'progression': [for (final s in steps) ?exerciseById(s)?.name],
-                    'rest': ?(routineRest(r.id, id) ?? (hasCustomRest(id) ? restFor(id) : null)),
+                    'rest': ?(routineRest(r.id, slot) ?? (hasCustomRest(id) ? restFor(id) : null)),
                     if (isCustom(id))
                       'custom': {
                         'muscle': ex.primary,
@@ -1298,15 +1473,13 @@ class FitState extends FitCore
     for (final r in list) {
       final days = [for (var d = 1; d <= 7; d++) if (plannedOn(d, r.id)) t.weekdayShort(d)];
       out.add(days.isEmpty ? routineTitle(r) : '${routineTitle(r)} · ${days.join(', ')}');
-      for (final id in r.exerciseIds) {
-        final ex = exerciseById(id);
-        if (ex == null) continue;
-        final planned = plannedSets(r, id).where((p) => p.kind != SetKind.warmup).toList();
+      for (final (:slot, :ex) in routineSlots(r)) {
+        final planned = plannedSets(r, slot).where((p) => p.kind != SetKind.warmup).toList();
         final reps = planned.isEmpty ? null : planned.first.reps;
         final kg = planned.isEmpty ? null : planned.first.weightKg;
-        final detail = StringBuffer('${routineSets(r, id)}')..write(reps == null ? '' : ' × $reps');
+        final detail = StringBuffer('${routineSets(r, slot)}')..write(reps == null ? '' : ' × $reps');
         if (kg != null) detail.write(' @ ${weightLabel(kg)}');
-        out.add('• ${exerciseName(ex)} — $detail${chainsToNext(r, id) ? ' +' : ''}');
+        out.add('• ${exerciseName(ex)} — $detail${chainsToNext(r, slot) ? ' +' : ''}');
       }
       out.add('');
     }
@@ -1328,10 +1501,10 @@ class FitState extends FitCore
         final primary =
             match?.primary ?? (kFilterMuscles.contains(hint) ? hint : guessMuscle(pe.name) ?? 'other');
         exs.add(LoggedExercise(id, match?.name ?? pe.name, primary,
-            [for (final s in pe.sets) LoggedSet(s.reps, s.weightKg, rpe: s.rpe, note: s.note, sec: s.sec, km: s.km)]));
+            [for (final s in pe.sets) LoggedSet(s.reps, _importedLoad(match?.id, s), rpe: s.rpe, note: s.note, sec: s.sec, km: s.km)]));
       }
       if (exs.isEmpty) continue;
-      final ls = LoggedSession(ps.date, ps.durationSec, exs);
+      final ls = LoggedSession(ps.date, ps.durationSec, exs, hrAvg: ps.hrAvg, hrMax: ps.hrMax, route: ps.route, name: ps.name);
       final key = _sessionKey(ls);
       if (seen.contains(key)) continue;
       sessions.add(ls);
@@ -1345,6 +1518,14 @@ class FitState extends FitCore
       notifyListeners();
     }
     return added;
+  }
+
+  double _importedLoad(String? id, ParsedSet s) {
+    final body = s.bodyKg ?? 0;
+    if (id == null || body <= 0 || s.weightKg < body / 2 || !canCarryBody(id) || isAssisted(id)) return s.weightKg;
+    if (!carriesBody(id)) return 0;
+    final extra = s.weightKg - body * bodyShareOf(id) / 100;
+    return extra < 0.5 ? 0 : extra;
   }
 
   int importParsedWeights(List<ParsedWeight> parsed) {

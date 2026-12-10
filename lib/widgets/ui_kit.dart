@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -11,14 +12,14 @@ import 'svg_icon.dart';
 
 const kSheetRadius = 28.0;
 
-/// §06.4 弹层（L3）：阶梯填充 + 顶侧 1px 内高光 + 1px 发丝线 + 分层阴影。
-BoxDecoration sheetDecoration(GymColors gc) => gc.depthDecor(
-      level: 3,
+BoxDecoration sheetDecoration(GymColors gc) => BoxDecoration(
+      color: gc.bgRaised,
+      border: Border.all(color: gc.border.withValues(alpha: 0.6)),
       borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
     );
 
 ShapeBorder sheetShape(GymColors gc) => RoundedRectangleBorder(
-      side: BorderSide(color: gc.border),
+      side: BorderSide(color: gc.border.withValues(alpha: 0.6)),
       borderRadius: const BorderRadius.vertical(top: Radius.circular(kSheetRadius)),
     );
 
@@ -44,7 +45,98 @@ class AppSheet extends StatelessWidget {
         constraints: BoxConstraints(maxHeight: media.size.height * maxHeight),
         padding: sheetPad(context, bottom: bottom),
         decoration: sheetDecoration(context.gc),
-        child: scroll ? SingleChildScrollView(child: column) : column,
+        child: scroll ? SheetScroll(child: column) : column,
+      ),
+    );
+  }
+}
+
+class SheetScroll extends StatefulWidget {
+  const SheetScroll({super.key, required this.child, this.controller, this.padding, this.physics, this.fade = 36});
+
+  final Widget child;
+  final ScrollController? controller;
+  final EdgeInsetsGeometry? padding;
+  final ScrollPhysics? physics;
+  final double fade;
+
+  @override
+  State<SheetScroll> createState() => _SheetScrollState();
+}
+
+class _SheetScrollState extends State<SheetScroll> {
+  ScrollController? _own;
+  double _top = 0;
+  double _bottom = 0;
+
+  ScrollController get _scroll => widget.controller ?? (_own ??= ScrollController());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _scroll.hasClients && _scroll.positions.length == 1 && _scroll.position.hasContentDimensions) {
+        _measure(_scroll.position);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _own?.dispose();
+    super.dispose();
+  }
+
+  void _measure(ScrollMetrics m) {
+    if (m.axis != Axis.vertical) return;
+    final top = (m.pixels / widget.fade).clamp(0.0, 1.0);
+    final bottom = ((m.maxScrollExtent - m.pixels) / widget.fade).clamp(0.0, 1.0);
+    if ((top - _top).abs() < 0.01 && (bottom - _bottom).abs() < 0.01 && (bottom == 0) == (_bottom == 0)) return;
+    setState(() {
+      _top = top;
+      _bottom = bottom;
+    });
+  }
+
+  bool _onMetrics(ScrollMetricsNotification n) {
+    if (n.depth == 0) _measure(n.metrics);
+    return false;
+  }
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.depth == 0) _measure(n.metrics);
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) {
+        final edge = (widget.fade / math.max(rect.height, 1)).clamp(0.0, 0.5);
+        return LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: 1 - _top),
+            Colors.white,
+            Colors.white,
+            Colors.white.withValues(alpha: 1 - _bottom),
+          ],
+          stops: [0, edge, 1 - edge, 1],
+        ).createShader(rect);
+      },
+      child: NotificationListener<ScrollMetricsNotification>(
+        onNotification: _onMetrics,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            padding: widget.padding,
+            physics: widget.physics,
+            child: widget.child,
+          ),
+        ),
       ),
     );
   }
@@ -134,12 +226,25 @@ class SoftCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gc = context.gc;
-    final deco = gc.depthDecor(level: 2, radius: radius, color: color);
-    return Container(
-      padding: padding,
-      clipBehavior: clip ? Clip.antiAlias : Clip.none,
-      decoration: borderColor == null ? deco : deco.copyWith(border: Border.all(color: borderColor!)),
-      child: child,
+    final shape = BorderRadius.circular(radius);
+    final edge = Border.all(color: borderColor ?? gc.border);
+    if (!clip) {
+      return Container(
+        padding: padding,
+        decoration: BoxDecoration(color: color ?? gc.bgRaised, border: edge, borderRadius: shape),
+        child: child,
+      );
+    }
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(border: edge, borderRadius: shape),
+      child: ClipRRect(
+        borderRadius: shape,
+        child: ColoredBox(
+          color: color ?? gc.bgRaised,
+          child: Padding(padding: padding, child: child),
+        ),
+      ),
     );
   }
 }
@@ -276,7 +381,7 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final tap = GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: widget.onTap,
       onLongPress: widget.onLongPress,
@@ -290,15 +395,18 @@ class _PressableState extends State<Pressable> {
         child: widget.child,
       ),
     );
+    if (!kIsWeb || widget.onTap == null) return tap;
+    return MouseRegion(cursor: SystemMouseCursors.click, child: tap);
   }
 }
 
 class GhostButton extends StatelessWidget {
-  const GhostButton({super.key, required this.label, required this.icon, required this.onTap});
+  const GhostButton({super.key, required this.label, required this.icon, required this.onTap, this.highlight = false});
 
   final String label;
   final IconData icon;
   final VoidCallback onTap;
+  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
@@ -310,16 +418,21 @@ class GhostButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: context.gc.bgRaised2,
+          color: highlight ? gc.accentSoft : gc.bgRaised2,
           borderRadius: BorderRadius.circular(100),
+          border: highlight ? Border.all(color: gc.accent.withValues(alpha: 0.55), width: 1.2) : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: gc.ember),
+            Icon(icon, size: 16, color: highlight ? gc.accent : gc.ember),
             const SizedBox(width: 8),
-            Text(titleCase(label),
-                style: AppTheme.f(13.5, weight: FontWeight.w700, color: gc.text)),
+            Flexible(
+              child: Text(titleCase(label),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.f(13.5, weight: FontWeight.w700, color: highlight ? gc.accent : gc.text)),
+            ),
           ],
         ),
       ),
@@ -879,13 +992,19 @@ class ToolRow extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(child: Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
-            const SizedBox(width: 12),
-            control,
-          ],
+        child: LayoutBuilder(
+          builder: (context, box) => Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                  child: Text(sentenceCase(label), style: AppTheme.f(14.5, weight: FontWeight.w500, color: gc.text))),
+              const SizedBox(width: 12),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: math.max(0.0, box.maxWidth - 84)),
+                child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: control),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1080,7 +1199,7 @@ class PrimaryButton extends StatelessWidget {
     this.icon,
   });
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Color? bg;
   final Color? fg;
   final double height;

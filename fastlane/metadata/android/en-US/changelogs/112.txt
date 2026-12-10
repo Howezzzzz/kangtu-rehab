@@ -1,4 +1,4 @@
-Kangtu 2.0.0
+GymMane 2.0.0
 
 • Your month, recapped and ready to share
 • Workout voice (beta)

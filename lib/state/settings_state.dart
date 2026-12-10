@@ -2,7 +2,7 @@ part of 'fit_state.dart';
 
 const String kBgPhotoId = 'bg';
 
-const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition'];
+const List<String> kHomeBlocks = ['weekdays', 'steps', 'week', 'routines', 'activity', 'recommended', 'folders', 'nutrition', 'recovery', 'routes'];
 
 mixin SettingsState on FitCore, ToolsState, LibraryState {
   String themePref = 'dark';
@@ -26,6 +26,8 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   String alarmStyle = 'quiet';
   int restSeconds = 90;
   int miniRestSeconds = 20;
+  int changeRestSeconds = 0;
+  int sideRestSeconds = 0;
   String? alarmSound;
   String? alarmSoundName;
 
@@ -41,23 +43,27 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   List<String> customGear = [];
   bool levelHints = true;
   bool toastSound = true;
+  bool restGlow = false;
+  bool streakByGoal = false;
   String autoProgress = 'off';
   static const autoProgressModes = ['off', 'weight', 'reps'];
   bool heatmapLabels = true;
   bool hideShots = false;
   bool autoAdvance = true;
+  bool autoHold = false;
   bool keepScreenOn = true;
   bool blurOn = true;
   String textSize = 'normal';
   bool calmMotion = false;
   bool fineOn = false;
-  bool highRefresh = false;
+  bool highRefresh = true;
   double maxRefresh = 60;
   bool showMiniBody = true;
   bool askCheckIn = true;
   bool muscleTune = true;
 
   bool voiceCoach = false;
+  bool nfcTag = false;
   int deloadEvery = 0;
   DateTime? deloadFrom;
   static const deloadChoices = [0, 4, 5, 6, 8];
@@ -87,6 +93,13 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  void setNfcTag(bool on) {
+    if (nfcTag == on) return;
+    nfcTag = on;
+    _persist();
+    notifyListeners();
+  }
+
   void toggleVoiceCoach() {
     voiceCoach = !voiceCoach;
     if (!voiceCoach) VoiceCoach.stop();
@@ -104,6 +117,45 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     showMiniBody = !showMiniBody;
     _persist();
     notifyListeners();
+  }
+
+  bool typeNumbers = false;
+  bool aiOn = true;
+  bool routesOn = true;
+  bool widgetGlass = false;
+  int widgetOpacity = 35;
+
+  void toggleWidgetGlass() {
+    widgetGlass = !widgetGlass;
+    _persist();
+    notifyListeners();
+  }
+
+  void setWidgetOpacity(int percent, {bool save = true}) {
+    widgetOpacity = percent.clamp(0, 100);
+    if (save) _persist();
+    notifyListeners();
+  }
+
+  void goRoutes() => pushRoute('routes');
+
+  void setRoutesOn(bool on) {
+    if (routesOn == on) return;
+    routesOn = on;
+    _persist();
+    notifyListeners();
+  }
+
+  void toggleAi() {
+    aiOn = !aiOn;
+    _persist();
+    notifyListeners();
+  }
+
+  void setTypeNumbers(bool on) {
+    if (typeNumbers == on) return;
+    typeNumbers = on;
+    _persist();
   }
 
   void toggleAskCheckIn() {
@@ -339,6 +391,18 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  void setChangeRest(int v) {
+    changeRestSeconds = v <= 0 ? 0 : v.clamp(15, 900);
+    _persist();
+    notifyListeners();
+  }
+
+  void setSideRest(int v) {
+    sideRestSeconds = v <= 0 ? 0 : v.clamp(5, 300);
+    _persist();
+    notifyListeners();
+  }
+
   int restFor(String exerciseId) =>
       exerciseRest[exerciseId] ?? (modeOf(exerciseId) == 'cardio' ? 0 : restSeconds);
 
@@ -430,6 +494,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  void toggleAutoHold() {
+    autoHold = !autoHold;
+    _persist();
+    notifyListeners();
+  }
+
   void toggleStartCountdown() {
     startCountdown = !startCountdown;
     _persist();
@@ -477,7 +547,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
   String get perfLevel {
     final refresh = highRefresh && canHighRefresh;
     if (!blurOn && !fineOn && !refresh && calmMotion) return 'lite';
-    if (blurOn && !fineOn && !refresh && !calmMotion) return 'balanced';
+    if (blurOn && !fineOn && (refresh || !canHighRefresh) && !calmMotion) return 'balanced';
     if (blurOn && fineOn && (refresh || !canHighRefresh) && !calmMotion) return 'max';
     return 'custom';
   }
@@ -490,7 +560,7 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     calmMotion = level == 'lite';
     fineOn = max;
     fineEffects = max;
-    highRefresh = max;
+    highRefresh = level != 'lite';
     DeviceKind.setHighRefresh(highRefresh);
     _persist();
     notifyListeners();
@@ -674,6 +744,12 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     notifyListeners();
   }
 
+  void toggleRestGlow() {
+    restGlow = !restGlow;
+    _persist();
+    notifyListeners();
+  }
+
   void toggleToastSound() {
     toastSound = !toastSound;
     Beeper.instance.chimeOn = toastSound;
@@ -710,6 +786,14 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
     weekStartDay = weekday;
     _persist();
     _refreshWidgets();
+    notifyListeners();
+  }
+
+  void toggleStreakByGoal() {
+    streakByGoal = !streakByGoal;
+    _persist();
+    _refreshWidgets();
+    refreshAwards();
     notifyListeners();
   }
 

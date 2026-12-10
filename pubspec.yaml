@@ -1,7 +1,7 @@
 name: gymmane
-description: "康途 (Kangtu) — an offline, ad-free rehab & gym log for Android and iOS."
+description: "GymMane — an offline, ad-free gym log for Android and iOS."
 publish_to: 'none'
-version: 2.1.0+57
+version: 2.7.0+18
 
 environment:
   sdk: ^3.11.5
@@ -13,14 +13,11 @@ dependencies:
     sdk: flutter
 
   audioplayers: ^6.1.0
-  crypto: ^3.0.6
   file_picker: ^8.1.7
   flutter_local_notifications: ^22.0.1
   home_widget: ^0.7.0
   image_picker: ^1.2.3
   intl: ^0.20.2
-  open_filex: ^5.0.0
-  package_info_plus: ^9.0.1
   path_drawing: ^1.0.1
   path_provider: ^2.1.6
   phosphoricons_flutter: ^1.0.0
@@ -30,9 +27,12 @@ dependencies:
   url_launcher: ^6.3.2
   video_player: ^2.9.2
   archive: ^4.0.9
+  sync:
+    path: packages/sync
   barcode: ^2.2.9
   zxing2: ^0.2.4
   app_settings: ^8.0.3
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
@@ -40,15 +40,12 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.1
 
-# 注：Android 图标以手工提交的 mipmap/drawable 为准（ICON 由 kangtu_mark_export.py 导出）。
-# 本段仅作一键重生入口；底色用主题场色 #EEF9F7（规范 §04 mint field），
-# 切勿写成旧版的 #0C0B0A（那是上一代深底 logo）。
 flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
   image_path: "assets/icon/ic_1024.png"
-  adaptive_icon_background: "#EEF9F7"
+  adaptive_icon_background: "#0C0B0A"
   adaptive_icon_foreground: "assets/icon/ic_fg_1024.png"
   min_sdk_android: 21
 
@@ -63,6 +60,7 @@ flutter:
     - assets/badges/
     - assets/data/
     - assets/food/
+    - assets/icon/variants/
 
   shaders:
     - assets/shaders/medal.frag
@@ -89,3 +87,20 @@ flutter:
           weight: 800
         - asset: assets/fonts/Nunito-Black.ttf
           weight: 900
+    - family: Anton
+      fonts:
+        - asset: assets/fonts/Anton-Regular.ttf
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/Archivo-Variable.ttf
+    - family: SpaceMono
+      fonts:
+        - asset: assets/fonts/SpaceMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/SpaceMono-Bold.ttf
+          weight: 700
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Regular.ttf
+        - asset: assets/fonts/InstrumentSerif-Italic.ttf
+          style: italic

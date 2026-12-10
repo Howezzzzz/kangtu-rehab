@@ -488,6 +488,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get muscleMap => 'MAPA MUSCULAR';
 
   @override
+  String get bodyMap => 'Mapa corporal';
+
+  @override
   String get days7 => '7D';
 
   @override
@@ -1416,7 +1419,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get importBackup => 'Importar backup';
 
   @override
-  String get importHint => 'Escolha um backup .json exportado do Kangtu. Isso substituirá seus dados atuais.';
+  String get importHint =>
+      'Escolha um backup .json exportado do Kangtu. Isso substituirá seus dados atuais.';
 
   @override
   String get import => 'Importar';
@@ -1792,11 +1796,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get freeForeverWhy => 'Sem assinatura, sem anúncios, nada bloqueado por um paywall.';
 
   @override
-  String get fullyOffline => 'Offline first';
+  String get fullyOffline => 'Totalmente offline';
 
   @override
-  String get fullyOfflineWhy =>
-      'No account, no servers. The only thing that uses the network is \"Check for updates\" — it reads version info only and never sends your data.';
+  String get fullyOfflineWhy => 'Sem conta, sem servidores. Seu treino nunca sai deste celular.';
 
   @override
   String get yoursToTake => 'Seus dados são seus';
@@ -1845,8 +1848,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get welcomeKicker => 'BEM-VINDO AO';
 
   @override
-  String get welcomeBlurb =>
-      'Everything stays on your phone. No account, nothing to pay; only \"Check for updates\" uses the network.';
+  String get welcomeBlurb => 'Tudo fica no seu celular. Sem conta, sem internet, sem nada para pagar.';
 
   @override
   String get welcomeStart => 'COMECE AGORA';
@@ -2220,6 +2222,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get supersetHint => 'Sem descanso entre exercícios encadeados: passa logo ao próximo.';
+
+  @override
+  String get jumpSet => 'Série em salto';
+
+  @override
+  String get jumpSetHint => 'Descanse também depois de cada exercício encadeado e passe ao próximo.';
+
+  @override
+  String get jumpSetLink => 'Transformar em série em salto';
 
   @override
   String get aiRoutine => 'Rotina com IA';
@@ -3021,6 +3032,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stickerSaved => 'Salva na sua galeria';
 
   @override
+  String get stickerAnimated => 'Animated';
+
+  @override
+  String get stickerMakingVideo => 'Making the video…';
+
+  @override
+  String get stickerVideoSaved => 'Video saved to your gallery';
+
+  @override
+  String get stickerMotionDraw => 'Trace';
+
+  @override
+  String get stickerMotionComet => 'Comet';
+
+  @override
   String get stickerWeek => 'Esta semana';
 
   @override
@@ -3103,6 +3129,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get weekStartSetting => 'A semana começa a';
+
+  @override
+  String get streakByGoalSetting => 'Streak by weekly goal';
 
   @override
   String get stepOutOfWorkout => 'Pausar e sair';
@@ -3191,11 +3220,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stepsGrant => 'Toca para permitir no Health Connect';
 
   @override
-  String get stepsInfoRead =>
-      'This card only reads your step count. Other Health Connect reads and writes are described under Health data.';
+  String get stepsInfoRead => 'Só lê o número de passos. Nunca lê mais nada nem escreve no Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Your steps stay on your phone. Kangtu only goes online to check for updates.';
+  String get stepsInfoLocal => 'Os teus passos ficam no telemóvel. O Kangtu nunca se liga à internet.';
 
   @override
   String get stepsInfoOff => 'Podes desligar quando quiseres, nos Ajustes ou no Health Connect.';
@@ -3546,6 +3574,180 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get exerciseSettings => 'Ajustes deste exercício';
+
+  @override
+  String get exerciseSettingsHint => 'Descanso, progressão, aquecimento e mais';
+
+  @override
+  String get appIcon => 'Ícone do app';
+
+  @override
+  String get appIconHint => 'Como o Kangtu aparece na tela inicial';
+
+  @override
+  String get appIconColors => 'Cores';
+
+  @override
+  String get appIconDesigns => 'Designs';
+
+  @override
+  String get appIconNote => 'A tela inicial pode levar alguns segundos para mostrar a mudança.';
+
+  @override
+  String get appIconDefault => 'Original';
+
+  @override
+  String get appIconLight => 'Claro';
+
+  @override
+  String get appIconSand => 'Areia';
+
+  @override
+  String get appIconGraphite => 'Grafite';
+
+  @override
+  String get appIconSage => 'Sálvia';
+
+  @override
+  String get appIconNight => 'Noite';
+
+  @override
+  String get appIconMaterial => 'Material';
+
+  @override
+  String get appIconMedal => 'Medalha';
+
+  @override
+  String get appIconGlass => 'Vidro';
+
+  @override
+  String get appIconStopwatch => 'Cronômetro';
+
+  @override
+  String get appIconMarble => 'Mármore';
+
+  @override
+  String get nfcRow => 'Adesivo NFC';
+
+  @override
+  String get nfcRowHint => 'Encoste o celular e veja o treino de hoje';
+
+  @override
+  String get nfcTitle => 'Adesivo NFC';
+
+  @override
+  String get nfcSubtitle => 'Um adesivo para a semana toda';
+
+  @override
+  String get nfcPoint1 => 'O treino de hoje, pronto';
+
+  @override
+  String get nfcPoint1Body =>
+      'Encoste o celular e a rotina de hoje abre com os exercícios. Você começa quando estiver pronto.';
+
+  @override
+  String get nfcPoint2 => 'Em dia de descanso, ele avisa';
+
+  @override
+  String get nfcPoint2Body => 'Se hoje for dia de descanso você vai ver, e pode treinar mesmo assim.';
+
+  @override
+  String get nfcPoint3 => 'Grava uma vez só';
+
+  @override
+  String get nfcPoint3Body =>
+      'Mude seu plano quando quiser: o adesivo sempre abre o que está previsto para o dia.';
+
+  @override
+  String get nfcUse => 'Usar o adesivo';
+
+  @override
+  String get nfcUseHint => 'Desligado, encostar no adesivo não faz nada';
+
+  @override
+  String get nfcWrite => 'Gravar um adesivo';
+
+  @override
+  String get nfcOn => 'Ligado';
+
+  @override
+  String get nfcOff => 'Desligado';
+
+  @override
+  String get todayRestBody =>
+      'Descansar também faz parte do plano. Os músculos crescem enquanto você se recupera.';
+
+  @override
+  String get todayNotNow => 'Agora não';
+
+  @override
+  String get nfcWaitTitle => 'Encoste o adesivo no celular';
+
+  @override
+  String get nfcWaitBody => 'Encoste na parte de trás do celular, perto da câmera, até vibrar.';
+
+  @override
+  String get nfcTip => 'Serve qualquer adesivo NTAG213, 215 ou 216. São os mais comuns e custam muito pouco.';
+
+  @override
+  String get nfcDoneTitle => 'Adesivo pronto';
+
+  @override
+  String get nfcDoneBody => 'Cole onde você vai ver ao chegar: a mochila, a garrafa ou o armário.';
+
+  @override
+  String get nfcOffTitle => 'O NFC está desligado';
+
+  @override
+  String get nfcOffBody => 'Ative o NFC nas configurações do celular para gravar o adesivo.';
+
+  @override
+  String get nfcOpenSettings => 'Abrir configurações';
+
+  @override
+  String get nfcFailTitle => 'Não foi possível gravar';
+
+  @override
+  String get nfcErrLocked => 'Este adesivo está bloqueado e não pode ser gravado.';
+
+  @override
+  String get nfcErrSmall => 'Não cabe neste adesivo. Use um NTAG213 ou maior.';
+
+  @override
+  String get nfcErrLost => 'O adesivo se mexeu antes de terminar. Deixe parado e tente de novo.';
+
+  @override
+  String get nfcErrUnsupported => 'Este adesivo não é compatível. Use um NTAG213, 215 ou 216.';
+
+  @override
+  String get nfcRetry => 'Tentar de novo';
+
+  @override
+  String get raceTitle => 'Contra a sua última sessão';
+
+  @override
+  String raceSince(String date) {
+    return 'Comparado com $date';
+  }
+
+  @override
+  String get raceAhead => 'Você está na frente';
+
+  @override
+  String get raceBehind => 'Ainda alcançando';
+
+  @override
+  String get raceEven => 'Empatado';
+
+  @override
+  String get raceToday => 'Hoje';
+
+  @override
+  String get raceThen => 'Naquele dia';
+
+  @override
+  String get raceHint =>
+      'Só as mesmas séries são comparadas: se você fez 2, com as suas 2 primeiras daquele dia.';
 
   @override
   String get placeActiveNow => 'Você está aqui';
@@ -5372,6 +5574,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get importAsCopy => 'Adicionar como cópia';
 
   @override
+  String get routineExerciseNote => 'Nota da rotina';
+
+  @override
+  String get importRoutineNotes => 'Adicionar as notas de rotina que faltam';
+
+  @override
+  String get routineNotesAdded => 'Notas da rotina adicionadas';
+
+  @override
   String get importOwned => 'Você já tem';
 
   @override
@@ -5483,7 +5694,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get healthPickHint =>
-      'Choose what to read from Health Connect. Android asks once per item. Your data never leaves this phone. While Health data is on, your workouts are also written to Health Connect as exercise sessions.';
+      'Escolhe o que trazer do Health Connect. O Android pede uma vez para cada um. Só é lido e nunca sai do telemóvel.';
 
   @override
   String get healthGroupHeart => 'Coração';
@@ -6426,6 +6637,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reportShareCsv => 'Exportar CSV';
+
+  @override
+  String get reportChooseCsv => 'Escolha quais arquivos CSV compartilhar.';
+
+  @override
+  String get reportWeighIns => 'Pesagens';
+
+  @override
+  String get reportSessionDetails => 'Detalhes das sessões';
 
   @override
   String get reportShareCsvBoth => 'Exportar CSV (treinos e nutrição)';
@@ -7560,125 +7780,1679 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mealAiNothingChosen => 'Selecione pelo menos um alimento';
 
   @override
-  String updateAvailable(Object v) {
-    return 'Version $v is available';
-  }
+  String get cholesterolLabel => 'Colesterol';
 
   @override
-  String get updateChecking => 'Checking for updates…';
+  String get mealAiFlagMatched => 'Igual a um alimento que você salvou';
 
   @override
-  String get updateDownloadFailed => 'Download failed. Please try again later.';
+  String get mealAiNotSame => 'Não é o mesmo';
 
   @override
-  String get updateDownloading => 'Downloading update…';
+  String get homeOrderRow => 'Ordem das seções';
 
   @override
-  String get updateFailed => 'Update check failed. Please try again later.';
+  String get homeOrderHint => 'Toque, segure e arraste para mudar a ordem do Início.';
 
   @override
-  String get updateInstallHint => 'Downloaded. If prompted, allow \"install unknown apps\" to finish.';
+  String get homeOrderFolders => 'Atalhos';
 
   @override
-  String get updateLater => 'Later';
+  String get equipNew => 'Novo';
 
   @override
-  String updateLatest(Object v) {
-    return 'You\'re on the latest version ($v)';
-  }
+  String get equipNewTitle => 'Novo equipamento';
 
   @override
-  String get updateNetNote =>
-      'Checking for updates uses the network; otherwise the app stays fully offline and your data never leaves the phone.';
+  String get equipNewHint => 'ex. Cinto de musculação';
 
   @override
-  String get updateNow => 'Download & install';
+  String get homeOrderWeekdays => 'Marcações da semana';
 
   @override
-  String get updateOpenPage => 'Open releases page';
+  String get repsMaxTitle => 'Repetições até';
 
   @override
-  String get updateTitle => 'Check for updates';
+  String get repsRangeHint => 'Segure as repetições para definir uma faixa como 8-12.';
 
   @override
-  String get updateRetry => 'Retry';
-
-  @override
-  String get updateChecksumFailed =>
-      'The downloaded file failed its integrity check, so it was discarded. Please use the releases page instead.';
-
-  @override
-  String get updateVerifyFailed =>
-      'The downloaded file is not signed by the same key as this app; installation was refused.';
-
-  @override
-  String get updateAvailableShort => 'Update available';
-
-  @override
-  String get appName => 'Kangtu';
-
-  @override
-  String get updateVerifyUnavailable =>
-      'Could not verify the downloaded file signature on this device. Please download from the releases page instead.';
-
-  @override
-  String get amoledHint =>
-      'True black saves power on OLED screens. Avoid long, static sessions to reduce burn-in risk.';
-
-  @override
-  String get cholesterolLabel => 'Cholesterol';
-
-  @override
-  String get mealAiFlagMatched => 'Same as a food you saved';
-
-  @override
-  String get mealAiNotSame => 'Not the same';
-
-  @override
-  String get homeOrderRow => 'Order of sections';
-
-  @override
-  String get homeOrderHint => 'Hold and drag to change the order of Home.';
-
-  @override
-  String get homeOrderFolders => 'Shortcuts';
-
-  @override
-  String get equipNew => 'New';
-
-  @override
-  String get equipNewTitle => 'New equipment';
-
-  @override
-  String get equipNewHint => 'e.g. Weight belt';
-
-  @override
-  String get homeOrderWeekdays => 'Week checks';
-
-  @override
-  String get repsMaxTitle => 'Reps up to';
-
-  @override
-  String get repsRangeHint => 'Long press the reps to set a range like 8-12.';
-
-  @override
-  String get repsRangeClear => 'Remove range';
+  String get repsRangeClear => 'Remover faixa';
 
   @override
   String get noteLinksLabel => 'LINKS';
 
   @override
-  String get noteLinkAdd => 'Add link';
+  String get noteLinkAdd => 'Adicionar link';
 
   @override
-  String get noteLinkEdit => 'Edit link';
+  String get noteLinkEdit => 'Editar link';
 
   @override
-  String get noteLinkNameHint => 'Name';
+  String get noteLinkNameHint => 'Nome';
 
   @override
-  String get noteLinkUrlHint => 'Web address';
+  String get noteLinkUrlHint => 'Endereço da web';
 
   @override
-  String get noteLinkInvalid => 'That address doesn\'t look right';
+  String get noteLinkInvalid => 'Esse endereço não parece certo';
+
+  @override
+  String get changeRest => 'Descanso entre exercícios';
+
+  @override
+  String get changeRestHint => 'Depois da última série, antes do próximo exercício';
+
+  @override
+  String get notifSuppTake => 'Tomado';
+
+  @override
+  String get sideRest => 'Descanso entre lados';
+
+  @override
+  String get sideRestHint => 'Exercícios por lado: o primeiro ✓ encerra um lado';
+
+  @override
+  String get gfxCompat => 'Gráficos compatíveis';
+
+  @override
+  String get gfxCompatHint =>
+      'Para celulares em que as letras aparecem quebradas. O desfoque continua, alguns efeitos ficam mais simples';
+
+  @override
+  String get gfxRestartTitle => 'Reiniciar o Kangtu?';
+
+  @override
+  String get gfxRestartBody =>
+      'Ele fecha e abre de novo para mudar o jeito de desenhar a tela. Nada do que você salvou se perde.';
+
+  @override
+  String get gfxRestart => 'Reiniciar';
+
+  @override
+  String get webSynced => 'Atualizado com mudanças de outro dispositivo';
+
+  @override
+  String get webSyncedPhone => 'As mudanças do seu celular chegaram';
+
+  @override
+  String get webWelcomeBlurb => 'Tudo fica no seu próprio servidor. Sem conta, sem nuvem, nada para pagar.';
+
+  @override
+  String get webOwnServer => 'Seu servidor, suas regras';
+
+  @override
+  String get webOwnServerWhy => 'Sem contas e sem nuvem de terceiros. Seus dados ficam onde você roda.';
+
+  @override
+  String get webServerSaved => 'Salvo no seu servidor';
+
+  @override
+  String get webServerOffline => 'Não foi possível conectar ao seu servidor';
+
+  @override
+  String get webServerLocal => 'Salvo neste navegador';
+
+  @override
+  String get webServerTitle => 'Seu servidor';
+
+  @override
+  String webPhoneLast(String date) {
+    return 'Última cópia do seu celular: $date';
+  }
+
+  @override
+  String get webPhoneNone => 'Ainda não chegou nenhuma cópia do seu celular';
+
+  @override
+  String get webPhoneScan => 'Trazer do celular';
+
+  @override
+  String get webPhoneExport => 'Enviar para o celular';
+
+  @override
+  String get webPhoneExportDone => 'Deixado na pasta compartilhada. Seu celular traz quando sincronizar';
+
+  @override
+  String get webPhoneImported => 'As mudanças do seu celular chegaram';
+
+  @override
+  String get webPhoneNothing => 'Nada de novo do seu celular';
+
+  @override
+  String get webPhoneHow =>
+      'Ative no celular o backup automático numa pasta que você sincroniza com o Syncthing. O servidor e o celular trazem sozinhos as mudanças um do outro, e juntar nunca apaga nada.';
+
+  @override
+  String get webPhoneGuide => 'Como configurar';
+
+  @override
+  String get webSignOut => 'Sair';
+
+  @override
+  String get wearSyncTitle => 'Celular';
+
+  @override
+  String get wearSyncNever => 'Ainda não sincronizado';
+
+  @override
+  String wearSyncLast(String when) {
+    return 'Sincronizado em $when';
+  }
+
+  @override
+  String wearSyncWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n treinos esperando para ir ao celular',
+      one: '1 treino esperando para ir ao celular',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wearSyncNow => 'Sincronizar agora';
+
+  @override
+  String get wearSyncHow => 'No celular, ative Configurações › Relógio Wear OS e abra o Kangtu nos dois.';
+
+  @override
+  String get routinesOrder => 'Reordenar rotinas';
+
+  @override
+  String get routinesOrderHint => 'Arraste para mudar a ordem em que aparecem.';
+
+  @override
+  String get webPhoneOff => 'A sincronização com o celular está desligada neste servidor';
+
+  @override
+  String get toolGroupBody => 'Corpo';
+
+  @override
+  String get toolNameProtein => 'Proteína';
+
+  @override
+  String get toolTitleProtein => 'Proteína por dia';
+
+  @override
+  String get toolDescProtein => 'Quanta proteína por dia';
+
+  @override
+  String get toolHintProtein => 'Gramas por dia, divididos entre as refeições';
+
+  @override
+  String get proteinGoalLabel => 'Meta';
+
+  @override
+  String get proteinExplain =>
+      'Baseado na faixa em que a maioria dos estudos concorda para quem treina: mais quando você está perdendo peso, para manter o músculo. Passar dela é seguro, só acrescenta pouco.';
+
+  @override
+  String get toolNameWater => 'Água';
+
+  @override
+  String get toolTitleWater => 'Água por dia';
+
+  @override
+  String get toolDescWater => 'Quanto beber por dia';
+
+  @override
+  String get toolHintWater => 'Litros por dia, contando a comida';
+
+  @override
+  String get waterTrainingLabel => 'Treino por dia';
+
+  @override
+  String get waterExplain =>
+      'Cerca de 35 ml por quilo de peso corporal, mais um pouco para cada minuto de treino. Beba mais em dias quentes.';
+
+  @override
+  String get autoBackupSync => 'Sincronizar agora';
+
+  @override
+  String get autoBackupMerged => 'As mudanças dos seus outros dispositivos chegaram';
+
+  @override
+  String get autoBackupSyncHint =>
+      'Compartilhe esta pasta com o Syncthing e cada dispositivo traz o que os outros deixam aqui. Juntar nunca apaga nada.';
+
+  @override
+  String get webPhoneFolder => 'Pasta compartilhada';
+
+  @override
+  String get webPhoneFolderHow =>
+      'Escolhida ao instalar o servidor. Para mudar, defina GYMMANE_SYNC no arquivo .env do servidor e reinicie.';
+
+  @override
+  String get webPhoneOffHow => 'Para ativar, remova GYMMANE_SYNC=off do arquivo .env do servidor e reinicie.';
+
+  @override
+  String webPhoneDevices(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n celulares sincronizados',
+      one: '1 celular sincronizado',
+      zero: 'Nenhum celular sincronizou ainda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String webPhoneError(String error) {
+    return 'Não foi possível ler a pasta: $error';
+  }
+
+  @override
+  String get duplicateExercise => 'Duplicar';
+
+  @override
+  String exerciseCopyName(String name) {
+    return '$name (cópia)';
+  }
+
+  @override
+  String get foodAiRow => 'Fill in with an AI';
+
+  @override
+  String get foodAiRowHint => 'From a label, a screenshot or a link';
+
+  @override
+  String get foodAiTitle => 'Food with AI';
+
+  @override
+  String get foodAiHow =>
+      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+
+  @override
+  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+
+  @override
+  String get foodAiFill => 'Fill in the food';
+
+  @override
+  String get foodAiFilled => 'Food filled in';
+
+  @override
+  String get foodAiFilledHint => 'Check the values before saving';
+
+  @override
+  String get fastAdd => 'Add a past fast';
+
+  @override
+  String get fastAddTitle => 'Add a fast';
+
+  @override
+  String get fastEditTitle => 'Edit fast';
+
+  @override
+  String get fastStartRow => 'Start';
+
+  @override
+  String get fastEndRow => 'End';
+
+  @override
+  String get fastEndedAt => 'When did you end it?';
+
+  @override
+  String fastLasted(String time) {
+    return 'Lasted $time';
+  }
+
+  @override
+  String get fastErrFuture => 'The end can\'t be later than now';
+
+  @override
+  String get fastErrOrder => 'The end has to come after the start';
+
+  @override
+  String get fastErrShort => 'A fast lasts at least 10 minutes';
+
+  @override
+  String get fastErrOverlap => 'It overlaps another fast';
+
+  @override
+  String get fastSaved => 'Fast saved';
+
+  @override
+  String get fastAdjust => 'Adjust';
+
+  @override
+  String get keepCounting => 'Continuar contando';
+
+  @override
+  String get keepCountingHint => 'Apita no seu tempo e continua até você parar';
+
+  @override
+  String get holdOvertime => 'Tempo extra';
+
+  @override
+  String get pairSetting => 'Par de halteres';
+
+  @override
+  String get pairSettingHint => 'Registre o peso de um. O volume conta os dois.';
+
+  @override
+  String get helpCommon => 'Perguntas frequentes';
+
+  @override
+  String get helpQuestions => 'Perguntas';
+
+  @override
+  String get helpNoResults => 'Nada corresponde. Tente outra palavra';
+
+  @override
+  String get helpLbQ => 'Posso usar lb em só um exercício?';
+
+  @override
+  String helpLbA(String option) {
+    return 'Sim. Durante o treino, abra o menu ⋯ do exercício e escolha “$option”.';
+  }
+
+  @override
+  String get helpSupersetQ => 'Como faço um superset?';
+
+  @override
+  String get helpSupersetA => 'No editor da rotina, toque no elo entre dois exercícios para encadeá-los.';
+
+  @override
+  String get helpRangeQ => 'Como defino uma faixa de repetições como 8-12?';
+
+  @override
+  String get helpRangeA => 'No editor da rotina, mantenha pressionadas as repetições.';
+
+  @override
+  String get helpRestQ => 'Cada exercício pode ter seu próprio descanso?';
+
+  @override
+  String helpRestA(String settings, String rest, String section) {
+    return 'Sim: abra o exercício › $settings › $rest. Seu descanso padrão fica em Configurações › $section.';
+  }
+
+  @override
+  String get helpSidesQ => 'Como registro esquerda e direita separadamente?';
+
+  @override
+  String helpSidesA(String settings, String sides) {
+    return 'Abra o exercício › $settings › $sides.';
+  }
+
+  @override
+  String get helpPairQ => 'Halteres: registro um ou os dois?';
+
+  @override
+  String helpPairA(String pair) {
+    return 'Um. Ative “$pair” nas configurações do exercício e o volume conta os dois.';
+  }
+
+  @override
+  String get helpKeepQ => 'Uma série por tempo pode passar do tempo?';
+
+  @override
+  String helpKeepA(String keep) {
+    return 'Sim: ative “$keep” nas configurações do exercício. Apita no seu tempo e continua contando até você parar.';
+  }
+
+  @override
+  String get helpDayOffQ => 'Como marco um dia de descanso, doença ou viagem?';
+
+  @override
+  String get helpDayOffA =>
+      'No Início, mantenha pressionado o dia na sua semana. A sequência e o lembrete o deixam em paz.';
+
+  @override
+  String get helpImportQ => 'Posso trazer meus treinos do Hevy, Strong ou outro app?';
+
+  @override
+  String helpImportA(String section, String row) {
+    return 'Sim: Configurações › $section › $row. Também lê FitNotes, Fitbod, JEFIT, StrongLifts, Liftosaur e Lyfta.';
+  }
+
+  @override
+  String get helpPhoneQ => 'Como passo meus dados para um celular novo?';
+
+  @override
+  String helpPhoneA(String section, String import) {
+    return 'Exporte uma cópia em Configurações › $section e abra-a no celular novo com “$import”.';
+  }
+
+  @override
+  String get helpSlowQ => 'O app está lento no meu celular';
+
+  @override
+  String helpSlowA(String section, String perf, String lite) {
+    return 'Configurações › $section › $perf › $lite. Desliga o desfoque, a parte mais pesada.';
+  }
+
+  @override
+  String get helpStreakQ => 'Why did my streak break?';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › $section › $row so only your weekly goal counts.';
+  }
+
+  @override
+  String get helpPlatesQ => 'Quantas anilhas vão na barra?';
+
+  @override
+  String helpPlatesA(String tool, String places) {
+    return 'Use “$tool” em Ferramentas. As anilhas e a barra da sua academia ficam em “$places”.';
+  }
+
+  @override
+  String get helpRaceQ => 'Como me comparo com meu último treino?';
+
+  @override
+  String helpRaceA(String race) {
+    return 'Durante o treino, toque na pílula no topo: “$race”.';
+  }
+
+  @override
+  String get helpFastQ => 'Esqueci de terminar meu jejum';
+
+  @override
+  String helpFastA(String adjust) {
+    return 'Termine-o e toque em “$adjust” no aviso, ou toque no jejum na folha de jejum para mudar os horários.';
+  }
+
+  @override
+  String get helpGo => 'Mostrar';
+
+  @override
+  String get helpHomeOrderQ => 'Posso mudar a ordem do Início?';
+
+  @override
+  String helpHomeOrderA(String section, String row) {
+    return 'Sim: Configurações › $section › “$row”. Segure e arraste as seções, ou desligue as que você não usa.';
+  }
+
+  @override
+  String get helpCustomQ => 'Posso criar meu próprio exercício?';
+
+  @override
+  String helpCustomA(String button) {
+    return 'Sim: em Exercícios, toque em “$button”. Você escolhe nome, músculos e equipamento, e ele funciona como qualquer outro.';
+  }
+
+  @override
+  String get helpWarmupQ => 'O app pode adicionar séries de aquecimento?';
+
+  @override
+  String helpWarmupA(String settings, String warm, String tool) {
+    return 'Sim: abra o exercício › $settings › “$warm”. Para calcular à mão, use “$tool” em Ferramentas.';
+  }
+
+  @override
+  String get helpPassQ => 'Posso guardar o cartão da academia no app?';
+
+  @override
+  String helpPassA(String row, String section) {
+    return 'Sim: “$row” em Configurações › $section. Mostra o código de barras ou QR para escanear na entrada.';
+  }
+
+  @override
+  String get helpStepsQ => 'Por que não vejo meus passos?';
+
+  @override
+  String helpStepsA(String row, String section) {
+    return 'Os passos vêm do Health Connect, que vem com o Android 14 ou mais novo. Em celulares mais antigos não está disponível. Se você tiver, ative “$row” em Configurações › $section.';
+  }
+
+  @override
+  String get helpNfcQ => 'Posso começar o treino tocando o celular?';
+
+  @override
+  String helpNfcA(String row, String section) {
+    return 'Sim, com um adesivo NFC: “$row” em Configurações › $section. Cole na academia e tocar nele abre o treino de hoje.';
+  }
+
+  @override
+  String get helpCleanQ => 'Como deixo a tela de Nutrição mais limpa?';
+
+  @override
+  String helpCleanA(String button) {
+    return 'Em Nutrição, toque no botão de controles no topo (“$button”) e desligue o que você não acompanha.';
+  }
+
+  @override
+  String alsoWorksMuscles(String muscles) {
+    return 'Também trabalha $muscles';
+  }
+
+  @override
+  String get wearSyncAllow => 'Permitir Bluetooth';
+
+  @override
+  String get wearSyncSearching => 'Procurando o celular…';
+
+  @override
+  String get wearSyncNotFound => 'Celular não encontrado';
+
+  @override
+  String get wearSyncBluetoothOff => 'O Bluetooth está desligado';
+
+  @override
+  String get watchRow => 'Relógio Wear OS';
+
+  @override
+  String get watchTitle => 'Relógio Wear OS';
+
+  @override
+  String get watchSubtitle => 'Suas rotinas no pulso e seus treinos de volta no celular';
+
+  @override
+  String get watchPoint1 => 'Instale o Kangtu no relógio';
+
+  @override
+  String get watchPoint1Body => 'É o mesmo app do celular. Toque para ver o guia de instalação.';
+
+  @override
+  String get watchPoint2 => 'Abra o Kangtu nos dois';
+
+  @override
+  String get watchPoint2Body =>
+      'Eles sincronizam sozinhos pelo Bluetooth que já liga o celular e o relógio. Sem Internet.';
+
+  @override
+  String get watchPoint3 => 'Treine com o relógio';
+
+  @override
+  String get watchPoint3Body =>
+      'O que você faz no relógio chega ao celular na próxima vez que os dois estiverem abertos.';
+
+  @override
+  String get watchUse => 'Sincronizar com o relógio';
+
+  @override
+  String get watchUseHint => 'Só se você tiver relógio. Pede permissão para usar o Bluetooth';
+
+  @override
+  String get watchTurnOnBluetooth => 'Ativar Bluetooth';
+
+  @override
+  String get watchSyncNow => 'Sincronizar agora';
+
+  @override
+  String get watchSearching => 'Procurando o relógio…';
+
+  @override
+  String get watchSearchingHint => 'Abra o Kangtu no relógio se ainda não estiver aberto.';
+
+  @override
+  String get watchBluetoothOff => 'O Bluetooth está desligado.';
+
+  @override
+  String get watchNotFound => 'Relógio não encontrado. Abra o Kangtu nele e tente de novo.';
+
+  @override
+  String get watchNever => 'Ainda não sincronizado.';
+
+  @override
+  String watchLast(String when) {
+    return 'Sincronizado em $when.';
+  }
+
+  @override
+  String watchLastWith(String name, String when) {
+    return 'Sincronizado com $name em $when.';
+  }
+
+  @override
+  String get watchTip => 'Beta: ainda não testado em todos os relógios. Se falhar, conte no GitHub.';
+
+  @override
+  String get mineralsTracker => 'Iron and potassium';
+
+  @override
+  String get ironLabel => 'Iron';
+
+  @override
+  String get potassiumLabel => 'Potassium';
+
+  @override
+  String mineralsCoverage(int known, int total) {
+    return '$known of $total foods today have iron and potassium';
+  }
+
+  @override
+  String get mineralsHint =>
+      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+
+  @override
+  String get qsRow => 'Blocos nas configurações rápidas';
+
+  @override
+  String get qsRowHint => 'O treino de hoje ou o seu passe da academia, pelo painel de cima';
+
+  @override
+  String get qsTitle => 'Blocos nas configurações rápidas';
+
+  @override
+  String get qsSubtitle => 'Puxe as configurações rápidas e chegue com um toque, sem procurar o app';
+
+  @override
+  String get qsToday => 'Treino de hoje';
+
+  @override
+  String get qsTodayHint => 'Como o adesivo NFC: abre o que está planejado para hoje';
+
+  @override
+  String get qsPass => 'Passe da academia';
+
+  @override
+  String qsPassHint(String name) {
+    return 'Abre $name para passar na catraca';
+  }
+
+  @override
+  String get qsPassNone => 'Adicione primeiro o seu passe da academia';
+
+  @override
+  String get qsRest => 'Dia de descanso';
+
+  @override
+  String get qsAdd => 'Adicionar';
+
+  @override
+  String get qsAdded => 'Adicionado';
+
+  @override
+  String get qsManual =>
+      'Puxe as configurações rápidas, toque no lápis e arraste o bloco do Kangtu para os seus.';
+
+  @override
+  String get qsPassUse => 'Abrir pelas configurações rápidas';
+
+  @override
+  String get qsPassUseHint => 'O bloco das configurações rápidas abre este passe';
+
+  @override
+  String get measureAbdomen => 'Abdômen';
+
+  @override
+  String get bfNeckBelow => 'Pescoço (abaixo do pomo de Adão)';
+
+  @override
+  String get bfAbdomen => 'Abdômen (na altura do umbigo)';
+
+  @override
+  String get bfWaistNarrow => 'Cintura (parte mais estreita)';
+
+  @override
+  String get bfHipWide => 'Quadril (parte mais larga)';
+
+  @override
+  String get measureBp => 'Pressão arterial';
+
+  @override
+  String get measureLeft => 'Esquerda';
+
+  @override
+  String get measureRight => 'Direita';
+
+  @override
+  String get measureLeftShort => 'E';
+
+  @override
+  String get measureRightShort => 'D';
+
+  @override
+  String get measureOneValue => 'Um valor';
+
+  @override
+  String get measureNoteHint => 'Nota (opcional)';
+
+  @override
+  String get bpHigh => 'Sistólica';
+
+  @override
+  String get bpLow => 'Diastólica';
+
+  @override
+  String get bpPulse => 'Pulso';
+
+  @override
+  String get bpPulseAdd => '+ Pulso';
+
+  @override
+  String get autoHold => 'Encadear séries por tempo';
+
+  @override
+  String get autoHoldHint => 'Depois do descanso, a próxima série por tempo começa sozinha';
+
+  @override
+  String get recoveryTitle => 'Recuperação';
+
+  @override
+  String get recoverySettingHint => 'Sauna, frio e respiração, separados do treino de força';
+
+  @override
+  String get recoveryKindSauna => 'Sauna';
+
+  @override
+  String get recoveryKindCold => 'Banho frio';
+
+  @override
+  String get recoveryKindContrast => 'Contraste';
+
+  @override
+  String get recoveryKindBreath => 'Respiração';
+
+  @override
+  String get recoveryDescSauna => 'Tempo, calor e rondas';
+
+  @override
+  String get recoveryDescCold => 'Banho de gelo ou chuveiro frio';
+
+  @override
+  String get recoveryDescContrast => 'Quente e frio, ronda após ronda';
+
+  @override
+  String get recoveryDescBreath => 'Guiada, para desacelerar tudo';
+
+  @override
+  String get recoveryThisWeek => 'Esta semana';
+
+  @override
+  String get recoveryHeat => 'Calor';
+
+  @override
+  String get recoveryCold => 'Frio';
+
+  @override
+  String get recoveryLog => 'Registrar';
+
+  @override
+  String get recoveryRecent => 'Últimos';
+
+  @override
+  String get recoveryEmpty =>
+      'Ainda nada. Registre uma sauna, um banho frio ou alguns minutos de respiração: fica separado dos seus treinos.';
+
+  @override
+  String get recoveryMinutes => 'Minutos';
+
+  @override
+  String get recoveryTemp => 'Temperatura';
+
+  @override
+  String get recoveryRounds => 'Rondas';
+
+  @override
+  String get recoveryAdd => 'Adicionar';
+
+  @override
+  String get recoveryNoteHint => 'Como se sentiu? (opcional)';
+
+  @override
+  String get recoveryTimer => 'Cronometrar';
+
+  @override
+  String get recoveryTimerStop => 'Parar';
+
+  @override
+  String get recoveryDeleteTitle => 'Excluir este registro?';
+
+  @override
+  String recoveryRoundsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rondas', one: '1 ronda');
+    return '$_temp0';
+  }
+
+  @override
+  String recoveryHomeDetail(int min) {
+    return '$min min esta semana';
+  }
+
+  @override
+  String get breathIn => 'Inspire';
+
+  @override
+  String get breathHold => 'Segure';
+
+  @override
+  String get breathOut => 'Expire';
+
+  @override
+  String get breathRest => 'Pausa';
+
+  @override
+  String get breathBox => 'Quadrada';
+
+  @override
+  String get breathRelax => 'Relaxar';
+
+  @override
+  String get breathEven => 'Uniforme';
+
+  @override
+  String get breathStart => 'Começar';
+
+  @override
+  String get breathAgain => 'Outra vez';
+
+  @override
+  String get breathDone => 'Feito';
+
+  @override
+  String get mealAiNoData => 'The AI answered in words, with no data';
+
+  @override
+  String get mealAiNoDataHint =>
+      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+
+  @override
+  String get mealAiCutOff => 'The answer got cut off';
+
+  @override
+  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+
+  @override
+  String get recoveryGoal => 'Meta';
+
+  @override
+  String get recoveryRest => 'Pausa';
+
+  @override
+  String get recoveryStart => 'Iniciar temporizador';
+
+  @override
+  String get recoveryJustLog => 'Registrar sem temporizador';
+
+  @override
+  String get recoveryWhen => 'When';
+
+  @override
+  String get recoveryWhenHelp => 'When was the session?';
+
+  @override
+  String get recoveryErrFuture => 'That time hasn\'t come yet';
+
+  @override
+  String recoveryRoundOf(int n, int total) {
+    return 'Ronda $n de $total';
+  }
+
+  @override
+  String get recoveryPause => 'Pausar';
+
+  @override
+  String get recoveryResume => 'Retomar';
+
+  @override
+  String get recoveryNext => 'Seguinte';
+
+  @override
+  String get recoveryFinish => 'Terminar';
+
+  @override
+  String get recoveryOvertime => 'Extra';
+
+  @override
+  String get recoveryFeel => 'Como se sentiu?';
+
+  @override
+  String get recoveryFeelLow => 'Pior';
+
+  @override
+  String get recoveryFeelHigh => 'Melhor';
+
+  @override
+  String get recoveryGoalHeat => 'Meta de calor (minutos por semana)';
+
+  @override
+  String get recoveryGoalCold => 'Meta de frio (minutos por semana)';
+
+  @override
+  String recoveryOfGoal(int min) {
+    return 'de $min min esta semana';
+  }
+
+  @override
+  String recoveryBestCold(String time) {
+    return 'Frio mais longo: $time';
+  }
+
+  @override
+  String recoveryBestHold(String time) {
+    return 'Apneia mais longa: $time';
+  }
+
+  @override
+  String get recoveryMobility => 'Mobilidade e alongamentos';
+
+  @override
+  String get recoveryMobilityHint => 'Abrir os alongamentos na biblioteca';
+
+  @override
+  String get recoveryTipTitle => 'Antes de começar';
+
+  @override
+  String get recoveryTipBody =>
+      'Beba água, saia se ficar tonto e nunca faça frio intenso sozinho. Se você tem problemas de coração ou pressão arterial, pergunte primeiro ao seu médico.';
+
+  @override
+  String get recoveryTipOk => 'Entendido';
+
+  @override
+  String get breathRetention => 'Retenção';
+
+  @override
+  String breathRetentionHow(int breaths, int rounds) {
+    return '$breaths respirações profundas, depois expire e segure enquanto for confortável. $rounds rondas.';
+  }
+
+  @override
+  String get breathRetentionSafe => 'Sentado ou deitado, nunca na água nem dirigindo.';
+
+  @override
+  String get breathFast => 'Respire fundo';
+
+  @override
+  String get breathHoldOut => 'Expire e segure';
+
+  @override
+  String get breathRelease => 'Respire';
+
+  @override
+  String get breathRecover => 'Inspire e segure';
+
+  @override
+  String get bodyLoadSetting => 'Contar o peso corporal';
+
+  @override
+  String get bodyLoadSettingHint =>
+      'O volume usa o seu peso desse dia mais a carga extra (menos a ajuda nos assistidos). Os recordes continuam a usar a carga extra.';
+
+  @override
+  String get lengthUnitsLabel => 'Medidas corporais';
+
+  @override
+  String get workoutFullView => 'Vista completa';
+
+  @override
+  String routineRepeatTag(int n, int total) {
+    return 'Bloco $n de $total';
+  }
+
+  @override
+  String get routineAddAgain => 'Adicionar outra vez';
+
+  @override
+  String get routineAddAgainHint => 'Repetir mais tarde neste treino, com as suas próprias séries';
+
+  @override
+  String get routineAddedAgain => 'Adicionado outra vez no fim';
+
+  @override
+  String get routineAddedAgainHint => 'Arraste para onde você faz';
+
+  @override
+  String get restGlowSetting => 'Luz no fim do descanso';
+
+  @override
+  String get restGlowHint =>
+      'As margens do tela brilham quando o descanso acaba, para você perceber mesmo sem ouvir o aviso sonoro';
+
+  @override
+  String bodyweightRatio(String x) {
+    return 'O seu 1RM estimado é $x× o seu peso corporal';
+  }
+
+  @override
+  String get healthAddReading => 'Adicionar medição';
+
+  @override
+  String get healthFromYours => 'Do Health Connect e das suas medições · últimos 30 dias';
+
+  @override
+  String get reportKindSummary => 'Resumo';
+
+  @override
+  String get reportKindSummaryHint => 'O período de relance: totais, recordes e médias';
+
+  @override
+  String get reportKindTraining => 'Treino';
+
+  @override
+  String get reportKindTrainingHint => 'Para o seu treinador: cada treino com séries, RPE e notas';
+
+  @override
+  String get reportKindNutrition => 'Nutrição';
+
+  @override
+  String get reportKindNutritionHint => 'Para o seu nutricionista: metas, totais diários e cada refeição';
+
+  @override
+  String get reportKindFull => 'Tudo';
+
+  @override
+  String get reportKindFullHint => 'Treino, nutrição, corpo e saúde, dia a dia';
+
+  @override
+  String get reportKindFullNoFoodHint => 'Treino, corpo e saúde, dia a dia';
+
+  @override
+  String get reportKickerTraining => 'RELATÓRIO DE TREINO DETALHADO';
+
+  @override
+  String get reportKickerNutrition => 'RELATÓRIO DE NUTRIÇÃO';
+
+  @override
+  String get reportKickerFull => 'RELATÓRIO COMPLETO';
+
+  @override
+  String get reportWorkoutLog => 'Registro de treinos';
+
+  @override
+  String get reportFoodLog => 'Registro alimentar';
+
+  @override
+  String get reportDayByDay => 'Dia a dia';
+
+  @override
+  String get reportGoalsLabel => 'Meta diária';
+
+  @override
+  String get reportGoalsRest => 'Meta nos dias de descanso';
+
+  @override
+  String get reportKcalOnTarget => 'Dias a menos de 10 % da meta de calorias';
+
+  @override
+  String get reportProteinMet => 'Dias a atingir a meta de proteína';
+
+  @override
+  String get reportDailyTotals => 'Totais diários';
+
+  @override
+  String get reportDateCol => 'DATA';
+
+  @override
+  String reportReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n medições', one: '1 medição');
+    return '$_temp0';
+  }
+
+  @override
+  String get reportHealthAvg => 'Saúde · média diária';
+
+  @override
+  String get reportBodyHealth => 'Corpo e saúde';
+
+  @override
+  String get reportCopyMarkdown => 'Copiar como Markdown';
+
+  @override
+  String reportDetailCap(int n) {
+    return 'Os relatórios detalhados cobrem até $n dias, terminando no último dia escolhido.';
+  }
+
+  @override
+  String get nutritionCopyDay => 'Copiar o dia';
+
+  @override
+  String get nutritionCopyFood => 'Só comida';
+
+  @override
+  String get nutritionCopyFoodHint => 'Refeições, alimentos, calorias e macros';
+
+  @override
+  String get nutritionCopyAll => 'O dia inteiro';
+
+  @override
+  String get nutritionCopyAllHint => 'Também o treino, o peso e os dados de saúde';
+
+  @override
+  String get routineGroupHint =>
+      'Um grupo é uma pasta para organizar as suas rotinas. Os exercícios ficam na rotina.';
+
+  @override
+  String get ramadanSuhoor => 'Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanMode => 'Ramadan mode';
+
+  @override
+  String get ramadanModeHint =>
+      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+
+  @override
+  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+
+  @override
+  String ramadanDay(int n) {
+    return 'Ramadan · day $n';
+  }
+
+  @override
+  String get ramadanUntilIftar => 'Until iftar';
+
+  @override
+  String get ramadanEatWindow => 'You can eat';
+
+  @override
+  String ramadanIftarAt(String time) {
+    return 'Iftar at $time';
+  }
+
+  @override
+  String ramadanSuhoorUntil(String time) {
+    return 'Suhoor until $time';
+  }
+
+  @override
+  String get ramadanSkippedToday => 'Not fasting today';
+
+  @override
+  String get ramadanSkippedHint => 'It counts as a day to make up';
+
+  @override
+  String ramadanFasted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanOwed(int n) {
+    return '$n to make up';
+  }
+
+  @override
+  String get ramadanSkip => 'Not fasting today';
+
+  @override
+  String get ramadanSkipUndo => 'Fasting today';
+
+  @override
+  String get ramadanRestart => 'Start a new Ramadan';
+
+  @override
+  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+
+  @override
+  String get trendFullView => 'Vista completa';
+
+  @override
+  String get trendTop => 'Série mais pesada';
+
+  @override
+  String get trendTopAssisted => 'Menos assistência';
+
+  @override
+  String get trendReps => 'Mais repetições';
+
+  @override
+  String get trendVolume => 'Volume';
+
+  @override
+  String get trendTotalReps => 'Repetições totais';
+
+  @override
+  String get trendSlope => 'Tendência';
+
+  @override
+  String get trendFlat => 'Estável';
+
+  @override
+  String trendUpMonth(String v) {
+    return 'Cerca de $v a mais por mês';
+  }
+
+  @override
+  String trendDownMonth(String v) {
+    return 'Cerca de $v a menos por mês';
+  }
+
+  @override
+  String trendUpWeek(String v) {
+    return 'Cerca de $v a mais por semana';
+  }
+
+  @override
+  String trendDownWeek(String v) {
+    return 'Cerca de $v a menos por semana';
+  }
+
+  @override
+  String get trendFlatLine => 'Estável neste período';
+
+  @override
+  String trendPerMonth(String v) {
+    return '$v/mês';
+  }
+
+  @override
+  String trendPerWeek(String v) {
+    return '$v/sem.';
+  }
+
+  @override
+  String get trendLineHint => 'A linha tracejada é a sua tendência. Arraste pelo gráfico para ver cada dia.';
+
+  @override
+  String get trendNeedMore => 'Registre mais algumas vezes neste período para ver uma tendência.';
+
+  @override
+  String get muscleGoalsHint =>
+      'Quantas séries duras quer para cada músculo. Escolha um nível para todos e depois ajuste cada músculo.';
+
+  @override
+  String get muscleGoalsAll => 'Todos os músculos';
+
+  @override
+  String get muscleLevelKeep => 'Manter';
+
+  @override
+  String get muscleLevelLight => 'Leve';
+
+  @override
+  String get muscleLevelStandard => 'Padrão';
+
+  @override
+  String get muscleLevelHigh => 'Alto';
+
+  @override
+  String get muscleLevelMax => 'Muito alto';
+
+  @override
+  String get muscleGoalsWeek => 'Por semana';
+
+  @override
+  String get muscleGoalsMonth => 'Por mês';
+
+  @override
+  String get muscleGoalOff => 'Não o treino';
+
+  @override
+  String get muscleGoalReset => 'Igual a todos';
+
+  @override
+  String get muscleGoalsEdit => 'Metas';
+
+  @override
+  String muscleOfGoal(String done, String goal) {
+    return '$done de $goal';
+  }
+
+  @override
+  String muscleGoalsMet(int n, int total) {
+    return '$n de $total músculos na meta';
+  }
+
+  @override
+  String get addMusclesWidget => 'Adicionar widget de séries por músculo';
+
+  @override
+  String get widgetHintMuscles => 'As suas séries desta semana por músculo, em lista';
+
+  @override
+  String get bodyShareSetting => 'Parte do peso corporal';
+
+  @override
+  String get bodyShareHint => 'Quanto do seu peso move. Flexões cerca de 65 %, barras e agachamentos 100 %.';
+
+  @override
+  String bodyShareCustom(int percent) {
+    return 'Seu valor · toque para voltar a $percent %';
+  }
+
+  @override
+  String get recoveryAdjust => 'Ajustar';
+
+  @override
+  String get recoverySpeedTitle => 'A sua recuperação';
+
+  @override
+  String get recoverySpeedHint =>
+      'Se o mapa diz que um músculo está pronto e ainda está dolorido, escolha Lenta.';
+
+  @override
+  String get recoverySpeedLabel => 'Quão rápido você se recupera';
+
+  @override
+  String get recoverySpeedFast => 'Rápida';
+
+  @override
+  String get recoverySpeedNormal => 'Normal';
+
+  @override
+  String get recoverySpeedSlow => 'Lenta';
+
+  @override
+  String get recoveryHowItWorks =>
+      'Conta cada série com as repetições, quão pesada foi para si (comparada com o seu melhor nesse exercício) e o esforço que regista: uma série até a falha cansa mais do que uma com 3 repetições em reserva, e uma sessão longa demora mais para passar.';
+
+  @override
+  String get trendChange => 'Variação no período';
+
+  @override
+  String get trendCount => 'Registros';
+
+  @override
+  String get trendLow => 'Mínimo';
+
+  @override
+  String get dayTapHint => 'Toque em um exercício ou na duração para corrigir.';
+
+  @override
+  String get forgotEndTitle => 'Esqueceu de terminar?';
+
+  @override
+  String forgotEndBody(String time) {
+    return 'A sua última série foi às $time. Se você parou aí, termine o treino a essa hora para a duração ficar certa.';
+  }
+
+  @override
+  String forgotEndAction(String time) {
+    return 'Terminar às $time';
+  }
+
+  @override
+  String get suppProgressTitle => 'Supplement streak';
+
+  @override
+  String get suppProgressAll => 'All supplements';
+
+  @override
+  String get suppStreakNow => 'Streak';
+
+  @override
+  String get suppStreakBest => 'Best streak';
+
+  @override
+  String get suppThisMonth => 'This month';
+
+  @override
+  String suppDaysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get suppLegendAll => 'All taken';
+
+  @override
+  String get suppLegendSome => 'Some';
+
+  @override
+  String get suppLegendNone => 'Missed';
+
+  @override
+  String get suppEachOne => 'Each one, last 30 days';
+
+  @override
+  String get suppSince => 'Taking it since';
+
+  @override
+  String get suppTotalTakes => 'Times taken';
+
+  @override
+  String get suppLast30 => 'Last 30 days';
+
+  @override
+  String get suppNotDueYet => 'Nothing due yet';
+
+  @override
+  String get scanRow => 'Scan a barcode';
+
+  @override
+  String get scanRowHint => 'With Kangtu Scanner';
+
+  @override
+  String get scannerTitle => 'Kangtu Scanner';
+
+  @override
+  String get scannerKicker => 'Community app · not part of Kangtu';
+
+  @override
+  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+
+  @override
+  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+
+  @override
+  String get scannerGet => 'Get Kangtu Scanner';
+
+  @override
+  String get routeDistanceCaps => 'DISTANCE';
+
+  @override
+  String get routeSplits => 'Splits';
+
+  @override
+  String get routePaceCaps => 'PACE';
+
+  @override
+  String get routeLabel => 'Route';
+
+  @override
+  String get routeMoving => 'Moving time';
+
+  @override
+  String get routeClimb => 'Elevation gain';
+
+  @override
+  String get routeHeart => 'Avg heart rate';
+
+  @override
+  String get routeSpeed => 'Avg speed';
+
+  @override
+  String get routeEnergy => 'Calories';
+
+  @override
+  String get routeBpm => 'bpm';
+
+  @override
+  String get routeLook => 'Route style';
+
+  @override
+  String get routeLookNormal => 'Normal';
+
+  @override
+  String get routeLook3d => '3D';
+
+  @override
+  String get routeLookLed => 'LED';
+
+  @override
+  String get routeLineColor => 'Line color';
+
+  @override
+  String get importRoute => 'Import a route';
+
+  @override
+  String get importRouteHint => 'GPX or FIT · Strava, Garmin, Komoot';
+
+  @override
+  String get routeNoneFound => 'No route in that file';
+
+  @override
+  String get routeAlreadyHere => 'Those routes were already here';
+
+  @override
+  String routesAdded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n routes added',
+      one: 'Route added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeAdd => 'Add the route';
+
+  @override
+  String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
+
+  @override
+  String get useRuler => 'Use the ruler';
+
+  @override
+  String get aiSetting => 'Features with AI';
+
+  @override
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Kangtu, JSON or CSV.';
+
+  @override
+  String get momentAddNote => 'Add a note';
+
+  @override
+  String get momentNoteTitle => 'Photo note';
+
+  @override
+  String get momentNoteHint => 'Pump, lighting, time of day…';
+
+  @override
+  String get saveChangesPickBody =>
+      'Pick the changes to keep. Next time you start the routine, it will have them.';
+
+  @override
+  String get stretchStartNow => 'Start now';
+
+  @override
+  String get stretchStartHint => 'A session with just this stretch, to log it';
+
+  @override
+  String get stretchAddToSession => 'Add to the workout';
+
+  @override
+  String get stretchAddHint => 'It goes into the workout you have open';
+
+  @override
+  String get hevyPasteRow => 'Paste a workout from Hevy';
+
+  @override
+  String get hevyPasteHint =>
+      'In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.';
+
+  @override
+  String get hevyPasteNothing => 'No sets in this text yet.';
+
+  @override
+  String get hevyImport => 'Add to history';
+
+  @override
+  String get routesBeta => 'Routes';
+
+  @override
+  String get routesBetaHint => 'Runs, rides and hikes from GPX or FIT files';
+
+  @override
+  String get routesEmpty =>
+      'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n routes', one: '1 route');
+    return '$_temp0 this month · $distance';
+  }
+
+  @override
+  String get routeBestsCaps => 'BESTS';
+
+  @override
+  String get routeRecord => 'Record';
+
+  @override
+  String get routeLongest => 'Longest';
+
+  @override
+  String routeYourBest(String time) {
+    return 'Your best $time';
+  }
+
+  @override
+  String get widgetGlassSetting => 'See-through background';
+
+  @override
+  String get widgetGlassHint =>
+      'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.';
+
+  @override
+  String get widgetOpacity => 'Opacity';
+
+  @override
+  String get saveToMyFoods => 'Save to My foods';
+
+  @override
+  String get savedToMyFoods => 'Saved to My foods';
+
+  @override
+  String get feelTitle => 'How did it go?';
+
+  @override
+  String get feelStars => 'Rating';
+
+  @override
+  String get feelStrain => 'Effort';
+
+  @override
+  String get strainLevel1 => 'Easy';
+
+  @override
+  String get strainLevel2 => 'Comfortable';
+
+  @override
+  String get strainLevel3 => 'Hard';
+
+  @override
+  String get strainLevel4 => 'Very hard';
+
+  @override
+  String get strainLevel5 => 'All out';
+
+  @override
+  String get stickerAdd => 'Add another';
+
+  @override
+  String get inYourRoutines => 'In your routines';
+
+  @override
+  String get progEffortCap => 'Max effort';
+
+  @override
+  String nextTough(String cap) {
+    return 'same weight: last time went past $cap';
+  }
+
+  @override
+  String get colorPickTitle => 'Your colour';
+
+  @override
+  String get colorPickUse => 'Use this colour';
+
+  @override
+  String get tplCalisPush => '5-level bodyweight push progression from negatives to one-arm push-ups';
+
+  @override
+  String get tplCalisPull => 'Warm-up plus 5 levels from rows and hangs to strict pull-ups';
+
+  @override
+  String get tplCalisSquat => 'Warm-up plus 5 levels from deep squats to unassisted pistol squats';
+
+  @override
+  String progLevelReadyTitle(String nextLevel) {
+    return 'Ready for $nextLevel';
+  }
+
+  @override
+  String progLevelReadyBody(String currentLevel) {
+    return 'You hit the target benchmarks in $currentLevel. Try moving up on your next session.';
+  }
+
+  @override
+  String progLevelMasteredTitle(String level) {
+    return '$level complete';
+  }
+
+  @override
+  String get progLevelMasteredBody => 'Top-level targets met. Keep building clean reps or add resistance.';
 }

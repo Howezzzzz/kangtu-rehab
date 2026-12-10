@@ -1,4 +1,4 @@
-Kangtu 2.1.0
+GymMane 2.1.0
 
 • Meals with AI (beta)
 • Light sessions and left/right reps

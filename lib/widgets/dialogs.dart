@@ -60,7 +60,7 @@ Future<bool> askConfirm(
       actions: [
         dialogAction(cancelLabel ?? t.cancel, gc.textSecondary, () => Navigator.of(dctx).pop(false),
             strong: false),
-        dialogAction(confirmLabel, danger ? gc.errorInk : gc.accent, () => Navigator.of(dctx).pop(true)),
+        dialogAction(confirmLabel, danger ? gc.danger : gc.accent, () => Navigator.of(dctx).pop(true)),
       ],
     ),
   );
@@ -72,6 +72,8 @@ Future<String?> askText(
   required String title,
   String initial = '',
   String hint = '',
+  bool allowEmpty = false,
+  int maxLines = 1,
 }) async {
   final gc = context.gc;
   final controller = TextEditingController(text: initial)
@@ -84,6 +86,7 @@ Future<String?> askText(
       content: TextField(
         controller: controller,
         autofocus: true,
+        maxLines: maxLines,
         textCapitalization: TextCapitalization.sentences,
         style: AppTheme.s(15, color: gc.text),
         cursorColor: gc.accent,
@@ -102,8 +105,8 @@ Future<String?> askText(
     ),
   );
   Future<void>.delayed(const Duration(milliseconds: 600), controller.dispose);
-  final text = raw?.trim() ?? '';
-  return text.isEmpty ? null : text;
+  final text = raw?.trim();
+  return text == '' && !allowEmpty ? null : text;
 }
 
 Future<double?> askNumber(
@@ -111,16 +114,48 @@ Future<double?> askNumber(
   required String title,
   required String initial,
   required bool decimal,
+}) async =>
+    (await askNumberOr(context, title: title, initial: initial, decimal: decimal)).value;
+
+const _switchMode = '\u0000switch';
+
+Future<({double? value, bool switched})> askNumberOr(
+  BuildContext context, {
+  required String title,
+  required String initial,
+  required bool decimal,
+  IconData? switchIcon,
+  String? switchLabel,
 }) async {
   final gc = context.gc;
   final controller = TextEditingController(text: initial)
     ..selection = TextSelection(baseOffset: 0, extentOffset: initial.length);
 
+  final heading = Text(titleCase(title),
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text));
   final raw = await showAppDialog<String>(
     context: context,
     builder: (dctx) => appDialog(
       gc,
-      title: Text(titleCase(title), style: AppTheme.f(19, weight: FontWeight.w800, color: gc.text)),
+      title: switchIcon == null
+          ? heading
+          : Row(children: [
+              Expanded(child: heading),
+              Semantics(
+                button: true,
+                label: switchLabel,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.of(dctx).pop(_switchMode),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Icon(switchIcon, size: 20, color: gc.textSecondary),
+                  ),
+                ),
+              ),
+            ]),
       content: TextField(
         controller: controller,
         autofocus: true,
@@ -144,7 +179,8 @@ Future<double?> askNumber(
   );
   Future<void>.delayed(const Duration(milliseconds: 600), controller.dispose);
 
-  return double.tryParse((raw ?? '').trim().replaceAll(',', '.'));
+  if (raw == _switchMode) return (value: null, switched: true);
+  return (value: double.tryParse((raw ?? '').trim().replaceAll(',', '.')), switched: false);
 }
 
 Future<NoteLink?> askLink(BuildContext context, {NoteLink? initial}) async {
@@ -156,7 +192,7 @@ Future<NoteLink?> askLink(BuildContext context, {NoteLink? initial}) async {
         hintText: hint,
         errorText: error,
         hintStyle: AppTheme.s(15, color: gc.textTertiary),
-        errorStyle: AppTheme.s(12, color: gc.errorInk),
+        errorStyle: AppTheme.s(12, color: gc.danger),
         enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.border)),
         focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.accent)),
         errorBorder: UnderlineInputBorder(borderSide: BorderSide(color: gc.danger)),

@@ -68,7 +68,7 @@ class _HeroCard extends StatelessWidget {
                 size: 13, color: training ? gc.accent : gc.sage),
             const SizedBox(width: 6),
             Text(training ? t.trainingDay : t.restDay,
-                style: AppTheme.f(12, weight: FontWeight.w700, color: training ? gc.accent : gc.successInk)),
+                style: AppTheme.f(12, weight: FontWeight.w700, color: training ? gc.accent : gc.sage)),
           ]),
           const SizedBox(height: 10),
         ],
@@ -81,7 +81,7 @@ class _HeroCard extends StatelessWidget {
               stroke: 12,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Text(left >= 0 ? t.kcalRemaining : t.kcalOver,
-                    style: AppTheme.f(12, weight: FontWeight.w600, color: left >= 0 ? gc.textSecondary : gc.errorInk)),
+                    style: AppTheme.f(12, weight: FontWeight.w600, color: left >= 0 ? gc.textSecondary : gc.danger)),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: RollingText('${left.abs()}', style: AppTheme.f(34, weight: FontWeight.w800, color: gc.text, height: 1.15)),
@@ -90,7 +90,7 @@ class _HeroCard extends StatelessWidget {
                     style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
               ]),
             ),
-            side(PhosphorIconsFill.fire, gc.warningInk, '${fit.energyOf(burned)}', t.kcalBurned),
+            side(PhosphorIconsFill.fire, gc.warn, '${fit.energyOf(burned)}', t.kcalBurned),
           ]),
         if (macros.isNotEmpty) ...[
           if (fit.trackerOn(Tracker.calories)) const SizedBox(height: 20),
@@ -106,6 +106,8 @@ String _extrasLine(Macros m) => [
       if (m.sugar > 0) '${t.sugarLabel} ${_g(m.sugar)} g',
       if (m.sodium > 0) '${t.sodiumLabel} ${m.sodium.round()} mg',
       if (m.chol > 0) '${t.cholesterolLabel} ${m.chol.round()} mg',
+      if (fit.trackerOn(Tracker.minerals) && m.iron > 0) '${t.ironLabel} ${fmt((m.iron * 10).round() / 10)} mg',
+      if (fit.trackerOn(Tracker.minerals) && m.potassium > 0) '${t.potassiumLabel} ${m.potassium.round()} mg',
     ].join('  ·  ');
 
 class _RingCard extends StatelessWidget {
@@ -116,8 +118,10 @@ class _RingCard extends StatelessWidget {
     required this.value,
     required this.sub,
     required this.pct,
+    this.unit = 'g',
   });
 
+  final String unit;
   final IconData icon;
   final Color color;
   final String label;
@@ -153,7 +157,7 @@ class _RingCard extends StatelessWidget {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   RollingText(value, style: AppTheme.f(21, weight: FontWeight.w800, color: gc.text, height: 1.05)),
-                  Text(' g', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
+                  Text(' $unit', style: AppTheme.f(12, weight: FontWeight.w700, color: gc.textSecondary)),
                 ],
               )),
             ),
@@ -212,8 +216,28 @@ class _DetailGrid extends StatelessWidget {
           pct: total.sodium / goals.sodium,
         ),
       ],
+      if (fit.trackerOn(Tracker.minerals)) ...[
+        _RingCard(
+          icon: PhosphorIconsFill.drop,
+          color: gc.danger,
+          label: t.ironLabel,
+          value: fmt((total.iron * 10).round() / 10),
+          sub: '/ ${fit.ironGoal(goals)} mg',
+          pct: total.iron / fit.ironGoal(goals),
+          unit: 'mg',
+        ),
+        _RingCard(
+          icon: PhosphorIconsFill.lightning,
+          color: gc.sage,
+          label: t.potassiumLabel,
+          value: fmt((total.potassium / 100).round() / 10),
+          sub: '/ ${fmt(fit.potassiumGoal(goals) / 1000)} g',
+          pct: total.potassium / fit.potassiumGoal(goals),
+        ),
+      ],
     ];
     if (cards.isEmpty) return const SizedBox.shrink();
+    final cover = fit.trackerOn(Tracker.minerals) ? fit.mineralsCoverage(day) : null;
     const perRow = 2;
     return Column(children: [
       for (var i = 0; i < cards.length; i += perRow) ...[
@@ -231,6 +255,12 @@ class _DetailGrid extends StatelessWidget {
               ],
           ]),
         ),
+      ],
+      if (cover != null && cover.total > 0 && cover.known < cover.total) ...[
+        const SizedBox(height: 8),
+        Text(t.mineralsCoverage(cover.known, cover.total),
+            textAlign: TextAlign.center,
+            style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textTertiary, height: 1.35)),
       ],
     ]);
   }
@@ -354,7 +384,7 @@ class _QualityCard extends StatelessWidget {
         ]),
         if (total.protein > 0) ...[
           const SizedBox(height: 12),
-          _SplitBar(parts: [(total.animal, gc.warningInk), (total.plant, gc.sage)], height: 6),
+          _SplitBar(parts: [(total.animal, gc.warn), (total.plant, gc.sage)], height: 6),
           const SizedBox(height: 10),
           Row(children: [
             Expanded(child: source(PhosphorIconsFill.cow, gc.warn, t.proteinAnimalShort, total.animal)),
@@ -458,11 +488,11 @@ class _AminoRadar extends CustomPainter {
         text: TextSpan(children: [
           TextSpan(
             text: '${_aminoShort[i]}\n',
-            style: AppTheme.f(9, weight: FontWeight.w700, color: low ? gc.errorInk : gc.textTertiary, height: 1.1),
+            style: AppTheme.f(9, weight: FontWeight.w700, color: low ? gc.danger : gc.textTertiary, height: 1.1),
           ),
           TextSpan(
             text: '${(scores[i] * 100).round()}',
-            style: AppTheme.f(9.5, weight: FontWeight.w800, color: low ? gc.errorInk : gc.textSecondary, height: 1.1),
+            style: AppTheme.f(9.5, weight: FontWeight.w800, color: low ? gc.danger : gc.textSecondary, height: 1.1),
           ),
         ]),
         textAlign: TextAlign.center,
@@ -541,18 +571,18 @@ class _FatTypesCard extends StatelessWidget {
           Text('${_g(total.fat)} g', style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
         ]),
         const SizedBox(height: 14),
-        _SplitBar(parts: [(total.sat, gc.warningInk), (total.trans, gc.errorInk), (total.mono, gc.successInk), (total.poly, gc.info)]),
+        _SplitBar(parts: [(total.sat, gc.warn), (total.trans, gc.danger), (total.mono, gc.sage), (total.poly, gc.info)]),
         const SizedBox(height: 14),
         Row(children: [
-          legend(gc.warningInk, t.fatSaturated, total.sat),
-          if (total.trans > 0) legend(gc.errorInk, t.fatTrans, total.trans),
-          legend(gc.successInk, t.fatMono, total.mono),
+          legend(gc.warn, t.fatSaturated, total.sat),
+          if (total.trans > 0) legend(gc.danger, t.fatTrans, total.trans),
+          legend(gc.sage, t.fatMono, total.mono),
           legend(gc.info, t.fatPoly, total.poly),
         ]),
         if (of == null) ...[
           const SizedBox(height: 12),
           Text(t.satLimitLine(_g(total.sat), limit),
-              style: AppTheme.f(11.5, weight: FontWeight.w600, color: over ? gc.errorInk : gc.textTertiary)),
+              style: AppTheme.f(11.5, weight: FontWeight.w600, color: over ? gc.danger : gc.textTertiary)),
         ],
       ]),
     );
@@ -879,6 +909,7 @@ Future<void> showShakePicker(BuildContext context) => _sheet<void>(context, (con
           SizedBox(
             height: 44,
             child: ListView.separated(
+              key: const PageStorageKey('h-cards-882'),
               scrollDirection: Axis.horizontal,
               itemCount: others.length,
               separatorBuilder: (_, _) => const SizedBox(width: 8),
@@ -946,8 +977,16 @@ const _suppPresets = [
 String _suppPhoto(Supplement s) =>
     s.photo.isEmpty || s.photo.endsWith('vessel-pills.webp') ? _suppPresets.first : s.photo;
 
-class _SupplementsCard extends StatelessWidget {
+class _SupplementsCard extends StatefulWidget {
   const _SupplementsCard();
+
+  @override
+  State<_SupplementsCard> createState() => _SupplementsCardState();
+}
+
+class _SupplementsCardState extends State<_SupplementsCard> {
+  final _key = GlobalKey();
+  bool _wasFocused = false;
 
   static List<String> get _suggested =>
       [t.suppCreatine, t.suppVitaminD, t.suppOmega3, t.suppMagnesium, t.suppMultivitamin, t.suppCaffeine];
@@ -957,12 +996,22 @@ class _SupplementsCard extends StatelessWidget {
     final gc = context.gc;
     final day = fit.nutritionDay;
     final taken = fit.takenOn(day);
+    final focused = fit.suppFocus.isNotEmpty;
+    if (focused && !_wasFocused) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final c = _key.currentContext;
+        if (c != null && c.mounted) {
+          Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic, alignment: 0.1);
+        }
+      });
+    }
+    _wasFocused = focused;
     final list = fit.activeSupplements;
     final archived = fit.archivedSuppList;
     final due = [for (final s in list) if (s.dueOn(day)) s];
     final later = [for (final s in list) if (!s.dueOn(day)) s];
     final done = due.where((s) => taken.contains(s.id)).length;
-    return SoftCard(
+    return KeyedSubtree(key: _key, child: SoftCard(
       radius: 26,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -972,7 +1021,25 @@ class _SupplementsCard extends StatelessWidget {
           Expanded(child: _kicker(gc, t.supplementsLabel)),
           if (due.isNotEmpty)
             Text('$done/${due.length}',
-                style: AppTheme.f(13, weight: FontWeight.w800, color: done == due.length ? gc.successInk : gc.textSecondary)),
+                style: AppTheme.f(13, weight: FontWeight.w800, color: done == due.length ? gc.sage : gc.textSecondary)),
+          if (list.isNotEmpty || archived.isNotEmpty)
+            Semantics(
+              button: true,
+              label: t.suppProgressTitle,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => showSuppProgress(context),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 10),
+                  child: Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
+                    child: Icon(PhosphorIconsRegular.calendarCheck, size: 15, color: gc.text),
+                  ),
+                ),
+              ),
+            ),
         ]),
         const SizedBox(height: 10),
         if (list.isEmpty) ...[
@@ -1043,7 +1110,7 @@ class _SupplementsCard extends StatelessWidget {
           ),
         ),
       ]),
-    );
+    ));
   }
 }
 
@@ -1112,7 +1179,13 @@ class _SupplementRow extends StatelessWidget {
           decoration: BoxDecoration(
             color: taken ? gc.sage.withValues(alpha: 0.14) : gc.bgRaised2,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: taken ? gc.sage.withValues(alpha: 0.45) : Colors.transparent),
+            border: Border.all(
+                color: fit.suppFocus.contains(supp.id) && !taken
+                    ? gc.accent
+                    : taken
+                        ? gc.sage.withValues(alpha: 0.45)
+                        : Colors.transparent,
+                width: fit.suppFocus.contains(supp.id) && !taken ? 2 : 1),
           ),
           child: Row(children: [
             SizedBox(
@@ -1182,7 +1255,7 @@ class _SupplementRow extends StatelessWidget {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: taken ? gc.successInk : Colors.transparent,
+                    color: taken ? gc.sage : Colors.transparent,
                     shape: BoxShape.circle,
                     border: Border.all(color: taken ? gc.sage : gc.border, width: 2),
                   ),
@@ -1257,11 +1330,18 @@ Future<void> showSupplementInfo(BuildContext context, Supplement supp) => _sheet
           ]),
         ),
         const SizedBox(height: 18),
-        Row(children: [
-          Expanded(child: _kicker(gc, t.suppHistory.toUpperCase())),
-          if (due.isNotEmpty)
-            Text(t.suppTakenOf(done, due.length), style: AppTheme.f(12, weight: FontWeight.w800, color: gc.textSecondary)),
-        ]),
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => showSuppProgress(context, id: s.id),
+          child: Row(children: [
+            Expanded(child: _kicker(gc, t.suppHistory.toUpperCase())),
+            if (due.isNotEmpty)
+              Text(t.suppTakenOf(done, due.length), style: AppTheme.f(12, weight: FontWeight.w800, color: gc.textSecondary)),
+            const SizedBox(width: 10),
+            Text(t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w800, color: gc.accent)),
+            Icon(PhosphorIconsBold.caretRight, size: 11, color: gc.accent),
+          ]),
+        ),
         const SizedBox(height: 10),
         Row(children: [
           for (final d in days)
@@ -1533,7 +1613,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       const SizedBox(height: 10),
       SizedBox(
         height: 64,
-        child: ListView(scrollDirection: Axis.horizontal, clipBehavior: Clip.none, children: [
+        child: ListView(key: const PageStorageKey('h-cards-1561'), scrollDirection: Axis.horizontal, clipBehavior: Clip.none, children: [
           for (final p in _suppPresets) ...[option(p), const SizedBox(width: 10)],
           for (final p in [_cutPhoto, _plainPhoto])
             if (p != null) ...[option(p), const SizedBox(width: 10)],
@@ -1597,7 +1677,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
       const SizedBox(height: 8),
       SizedBox(
         height: 36,
-        child: ListView(scrollDirection: Axis.horizontal, clipBehavior: Clip.none, children: [
+        child: ListView(key: const PageStorageKey('h-cards-1625'), scrollDirection: Axis.horizontal, clipBehavior: Clip.none, children: [
           for (final u in kSuppUnits) ...[
             _Chip(
               label: fit.suppUnitLabel(u, _parsed(_amount) ?? 1),
@@ -1763,7 +1843,7 @@ class _SupplementEditorState extends State<_SupplementEditor> with _StickerDraft
           ),
           TextButton(
             onPressed: _remove,
-            child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.errorInk)),
+            child: Text(t.delete, style: AppTheme.f(13, weight: FontWeight.w700, color: gc.danger)),
           ),
         ]),
       ],

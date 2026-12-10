@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 
@@ -13,6 +12,7 @@ import 'ui_kit.dart';
 import 'body_map.dart';
 import 'charts.dart';
 import 'profile_avatar.dart';
+import 'local_image.dart';
 
 const Size kShareCardSize = Size(340, 425);
 
@@ -45,7 +45,7 @@ class ShareCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(t.appName, style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
+              Text('康途', style: AppTheme.f(14, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.2)),
               const Spacer(),
               Text(t.shortDateYear(DateTime.now()),
                   style: AppTheme.f(11, weight: FontWeight.w600, color: gc.textTertiary)),
@@ -138,8 +138,7 @@ class ShareCard extends StatelessWidget {
               shaderCallback: (r) => LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                // 规范 v1.5：No teal-on-orange → 橙系内渐变（渐变遮罩形态保留）
-                colors: [gc.brass, gc.accentInk],
+                colors: [gc.accent, gc.brass],
               ).createShader(r),
               child: Text('${fit.currentStreak}',
                   style: AppTheme.f(104, weight: FontWeight.w800, color: gc.text, height: 1, letterSpacing: -5)
@@ -265,7 +264,7 @@ class ShareCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: path == null
           ? const SizedBox.expand()
-          : Image.file(File(path), fit: BoxFit.cover, gaplessPlayback: true,
+          : Image(image: localImage(path), fit: BoxFit.cover, gaplessPlayback: true,
               errorBuilder: (_, _, _) => const SizedBox.expand()),
     );
   }

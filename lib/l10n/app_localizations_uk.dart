@@ -485,6 +485,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get muscleMap => 'КАРТА М’ЯЗІВ';
 
   @override
+  String get bodyMap => 'Карта тіла';
+
+  @override
   String get days7 => '7 Д';
 
   @override
@@ -655,7 +658,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get clearFilters => 'Очистити фільтри';
 
   @override
-  String get quickAddAmount => 'How much you had';
+  String get quickAddAmount => 'Скільки ти з\'їв';
 
   @override
   String get homeCardsTitle => 'Картки на головній';
@@ -700,13 +703,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get calmMotionHint => 'Екрани з’являються без ковзання';
 
   @override
-  String get dishArchive => 'Archive';
+  String get dishArchive => 'Архівувати';
 
   @override
-  String get dishUnarchive => 'Restore';
+  String get dishUnarchive => 'Відновити';
 
   @override
-  String get dishArchivedToast => 'Dish archived';
+  String get dishArchivedToast => 'Страву заархівовано';
 
   @override
   String get filterShowLabel => 'Показати';
@@ -1789,11 +1792,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get freeForeverWhy => 'Без підписки, без реклами, без платних обмежень.';
 
   @override
-  String get fullyOffline => 'Offline first';
+  String get fullyOffline => '100% офлайн';
 
   @override
-  String get fullyOfflineWhy =>
-      'No account, no servers. The only thing that uses the network is \"Check for updates\" — it reads version info only and never sends your data.';
+  String get fullyOfflineWhy => 'Без облікового запису й серверів. Тренування ніколи не залишають телефон.';
 
   @override
   String get yoursToTake => 'Твої дані належать тобі';
@@ -1842,8 +1844,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get welcomeKicker => 'ЛАСКАВО ПРОСИМО ДО';
 
   @override
-  String get welcomeBlurb =>
-      'Everything stays on your phone. No account, nothing to pay; only \"Check for updates\" uses the network.';
+  String get welcomeBlurb => 'Усе залишається на телефоні. Без облікового запису, без інтернету, без оплати.';
 
   @override
   String get welcomeStart => 'ПОЧАТИ';
@@ -2219,6 +2220,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get supersetHint => 'Без відпочинку між поєднаними вправами, одразу переходиш до наступної.';
+
+  @override
+  String get jumpSet => 'Стрибковий сет';
+
+  @override
+  String get jumpSetHint => 'Відпочивай і після кожної пов\'язаної вправи, потім переходь до наступної.';
+
+  @override
+  String get jumpSetLink => 'Зробити стрибковим сетом';
 
   @override
   String get aiRoutine => 'Програма з ШІ';
@@ -3025,6 +3035,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get stickerSaved => 'Збережено в галерею';
 
   @override
+  String get stickerAnimated => 'Animated';
+
+  @override
+  String get stickerMakingVideo => 'Making the video…';
+
+  @override
+  String get stickerVideoSaved => 'Video saved to your gallery';
+
+  @override
+  String get stickerMotionDraw => 'Trace';
+
+  @override
+  String get stickerMotionComet => 'Comet';
+
+  @override
   String get stickerWeek => 'Цей тиждень';
 
   @override
@@ -3116,6 +3141,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get weekStartSetting => 'Тиждень починається з';
 
   @override
+  String get streakByGoalSetting => 'Streak by weekly goal';
+
+  @override
   String get stepOutOfWorkout => 'Пауза й вихід';
 
   @override
@@ -3203,10 +3231,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get stepsInfoRead =>
-      'This card only reads your step count. Other Health Connect reads and writes are described under Health data.';
+      'Читає лише кількість кроків. Більше нічого не читає і нічого не пише в Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Your steps stay on your phone. Kangtu only goes online to check for updates.';
+  String get stepsInfoLocal => 'Кроки залишаються на телефоні. Kangtu ніколи не підключається до інтернету.';
 
   @override
   String get stepsInfoOff => 'Можна вимкнути будь-коли в Налаштуваннях або в Health Connect.';
@@ -3567,6 +3595,181 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get exerciseSettings => 'Налаштування вправи';
+
+  @override
+  String get exerciseSettingsHint => 'Відпочинок, прогресія, розминка та інше';
+
+  @override
+  String get appIcon => 'Значок застосунку';
+
+  @override
+  String get appIconHint => 'Як Kangtu виглядає на головному екрані';
+
+  @override
+  String get appIconColors => 'Кольори';
+
+  @override
+  String get appIconDesigns => 'Дизайни';
+
+  @override
+  String get appIconNote => 'Головному екрану може знадобитися кілька секунд, щоб показати зміну.';
+
+  @override
+  String get appIconDefault => 'Оригінал';
+
+  @override
+  String get appIconLight => 'Світлий';
+
+  @override
+  String get appIconSand => 'Пісок';
+
+  @override
+  String get appIconGraphite => 'Графіт';
+
+  @override
+  String get appIconSage => 'Шавлія';
+
+  @override
+  String get appIconNight => 'Ніч';
+
+  @override
+  String get appIconMaterial => 'Material';
+
+  @override
+  String get appIconMedal => 'Медаль';
+
+  @override
+  String get appIconGlass => 'Скло';
+
+  @override
+  String get appIconStopwatch => 'Секундомір';
+
+  @override
+  String get appIconMarble => 'Мармур';
+
+  @override
+  String get nfcRow => 'NFC-мітка';
+
+  @override
+  String get nfcRowHint => 'Піднесіть телефон і побачите тренування на сьогодні';
+
+  @override
+  String get nfcTitle => 'NFC-мітка';
+
+  @override
+  String get nfcSubtitle => 'Одна мітка на весь тиждень';
+
+  @override
+  String get nfcPoint1 => 'Сьогоднішнє тренування готове';
+
+  @override
+  String get nfcPoint1Body =>
+      'Піднесіть телефон, і відкриється програма на сьогодні з вправами. Починаєте, коли будете готові.';
+
+  @override
+  String get nfcPoint2 => 'У день відпочинку вона підкаже';
+
+  @override
+  String get nfcPoint2Body =>
+      'Якщо сьогодні день відпочинку, ви це побачите, і все одно зможете потренуватися.';
+
+  @override
+  String get nfcPoint3 => 'Записується один раз';
+
+  @override
+  String get nfcPoint3Body =>
+      'Змінюйте план коли завгодно: мітка завжди відкриває те, що заплановано на цей день.';
+
+  @override
+  String get nfcUse => 'Використовувати мітку';
+
+  @override
+  String get nfcUseHint => 'Якщо вимкнено, мітка нічого не робить';
+
+  @override
+  String get nfcWrite => 'Записати мітку';
+
+  @override
+  String get nfcOn => 'Увімк.';
+
+  @override
+  String get nfcOff => 'Вимк.';
+
+  @override
+  String get todayRestBody => 'Відпочинок теж частина плану. М’язи ростуть, поки ви відновлюєтеся.';
+
+  @override
+  String get todayNotNow => 'Не зараз';
+
+  @override
+  String get nfcWaitTitle => 'Піднесіть мітку до телефона';
+
+  @override
+  String get nfcWaitBody => 'Прикладіть її до задньої сторони телефона, біля камери, доки він не завібрує.';
+
+  @override
+  String get nfcTip =>
+      'Підійде будь-яка мітка NTAG213, 215 або 216. Вони найпоширеніші й коштують дуже мало.';
+
+  @override
+  String get nfcDoneTitle => 'Мітка готова';
+
+  @override
+  String get nfcDoneBody => 'Приклейте її там, де побачите, коли прийдете: на сумку, пляшку чи шафку.';
+
+  @override
+  String get nfcOffTitle => 'NFC вимкнено';
+
+  @override
+  String get nfcOffBody => 'Увімкніть NFC у налаштуваннях телефона, щоб записати мітку.';
+
+  @override
+  String get nfcOpenSettings => 'Відкрити налаштування';
+
+  @override
+  String get nfcFailTitle => 'Не вдалося записати';
+
+  @override
+  String get nfcErrLocked => 'Ця мітка заблокована, на неї не можна записати.';
+
+  @override
+  String get nfcErrSmall => 'Не вміщується на цю мітку. Використайте NTAG213 або більшу.';
+
+  @override
+  String get nfcErrLost => 'Мітка зсунулася завчасно. Тримайте її нерухомо й спробуйте ще раз.';
+
+  @override
+  String get nfcErrUnsupported => 'Ця мітка не підтримується. Використайте NTAG213, 215 або 216.';
+
+  @override
+  String get nfcRetry => 'Спробувати ще раз';
+
+  @override
+  String get raceTitle => 'Проти минулого тренування';
+
+  @override
+  String raceSince(String date) {
+    return 'Порівняно з $date';
+  }
+
+  @override
+  String get raceAhead => 'Ви попереду';
+
+  @override
+  String get raceBehind => 'Ще наздоганяєте';
+
+  @override
+  String get raceEven => 'Нарівні';
+
+  @override
+  String get raceToday => 'Сьогодні';
+
+  @override
+  String get raceThen => 'Тоді';
+
+  @override
+  String get raceHint =>
+      'Порівнюються лише однакові підходи: якщо ви зробили 2, то з вашими першими 2 того дня.';
 
   @override
   String get placeActiveNow => 'Ви тут';
@@ -4032,7 +4235,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get perServingShort => 'на порцію';
 
   @override
-  String get foodCategory => 'CATEGORY';
+  String get foodCategory => 'КАТЕГОРІЯ';
 
   @override
   String portionUnit(int count) {
@@ -4531,93 +4734,96 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get readyDishes => 'Dishes';
+  String get readyDishes => 'Страви';
 
   @override
   String weightLastLine(String weight) {
-    return 'Last weigh-in $weight';
+    return 'Останнє зважування $weight';
   }
 
   @override
-  String get proteinAnimalShort => 'Animal';
+  String get proteinAnimalShort => 'Тваринний';
 
   @override
-  String get proteinPlantShort => 'Plant';
+  String get proteinPlantShort => 'Рослинний';
 
   @override
   String kcalFromMacros(String value) {
-    return 'These macros add up to about $value';
+    return 'Ці макроси дають приблизно $value';
   }
 
   @override
-  String get useValue => 'Use';
+  String get useValue => 'Застосувати';
 
   @override
-  String get suppRowHint => 'Tap to mark · hold for details';
+  String get suppRowHint => 'Торкнися, щоб відмітити · утримуй, щоб побачити деталі';
 
   @override
-  String get suppPhoto => 'Photo';
+  String get suppPhoto => 'Фото';
 
   @override
-  String get suppDose => 'Dose';
+  String get suppDose => 'Доза';
 
   @override
-  String get suppDoseHint => '5 g, 2 capsules…';
+  String get suppDoseHint => '5 г, 2 капсули…';
 
   @override
-  String get suppRemind => 'Remind me';
+  String get suppRemind => 'Нагадати';
 
   @override
   String mealPlanDefault(int n) {
-    return 'Plan $n';
+    return 'План $n';
   }
 
   @override
-  String get mealPlansTitle => 'Meal plans';
+  String get mealPlansTitle => 'Плани харчування';
 
   @override
-  String get mealPlanNew => 'New plan';
+  String get mealPlanNew => 'Новий план';
 
   @override
   String fromPlan(String name) {
-    return 'From $name';
+    return 'З $name';
   }
 
   @override
-  String get logPlan => 'Log';
+  String get logPlan => 'Записати';
 
   @override
-  String get planFromDay => 'Copy this day';
+  String get planFromDay => 'Скопіювати цей день';
 
   @override
-  String get planNewHint => 'Plan your days like your routines, then log a whole meal with one tap.';
+  String get planNewHint =>
+      'Плануй дні так само, як програми, а потім записуй цілий прийом їжі одним дотиком.';
 
   @override
-  String get planLogDay => 'Log the empty meals';
+  String get planLogDay => 'Записати порожні прийоми їжі';
 
   @override
   String planLogged(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n foods logged',
-      one: '1 food logged',
+      other: 'Записано $n продукту',
+      many: 'Записано $n продуктів',
+      few: 'Записано $n продукти',
+      one: 'Записано $n продукт',
     );
     return '$_temp0';
   }
 
   @override
-  String get planNoPlan => 'No plan';
+  String get planNoPlan => 'Без плану';
 
   @override
-  String get planWeekHint => 'Tap a day to give it a plan.';
+  String get planWeekHint => 'Торкнися дня, щоб призначити йому план.';
 
   @override
-  String get planDuplicate => 'Duplicate';
+  String get planDuplicate => 'Дублювати';
 
   @override
   String planDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Видалити $name?';
   }
 
   @override
@@ -4673,289 +4879,314 @@ class AppLocalizationsUk extends AppLocalizations {
   String get nutritionAboutOk => 'Зрозуміло';
 
   @override
-  String get planShare => 'Share';
+  String get planShare => 'Поділитися';
 
   @override
-  String get planImport => 'Import a plan';
+  String get planImport => 'Імпортувати план';
 
   @override
   String planImported(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n plans imported',
-      one: '1 plan imported',
+      other: 'Імпортовано $n плану',
+      many: 'Імпортовано $n планів',
+      few: 'Імпортовано $n плани',
+      one: 'Імпортовано $n план',
     );
     return '$_temp0';
   }
 
   @override
-  String get planImportNone => 'That file has no meal plans.';
+  String get planImportNone => 'У цьому файлі немає планів харчування.';
 
   @override
-  String get planMoveUp => 'Move up';
+  String get planMoveUp => 'Вгору';
 
   @override
-  String get planMoveDown => 'Move down';
+  String get planMoveDown => 'Вниз';
 
   @override
-  String get cutoutEdit => 'Touch up cutout';
+  String get cutoutEdit => 'Підправити вирізання';
 
   @override
   String get cutoutEditHint =>
-      'Drag to erase or restore. Tap an area to remove or bring it back whole. Pinch to zoom.';
+      'Проведи, щоб стерти або відновити. Торкнися ділянки, щоб прибрати чи повернути її повністю. Зведи пальці, щоб масштабувати.';
 
   @override
-  String get cutoutErase => 'Erase';
+  String get cutoutErase => 'Стерти';
 
   @override
-  String get cutoutRestore => 'Restore';
+  String get cutoutRestore => 'Відновити';
 
   @override
-  String get cutoutReset => 'Back to automatic';
+  String get cutoutReset => 'Повернути автоматично';
 
   @override
-  String get cutoutByHand => 'Cut out by hand';
+  String get cutoutByHand => 'Вирізати вручну';
 
   @override
   String notifSuppTitleFor(String names) {
-    return 'Time to take: $names';
+    return 'Час прийняти: $names';
   }
 
   @override
-  String get notifSuppTap => 'Tick it off in Kangtu once you\'ve taken it.';
+  String get notifSuppTap => 'Відміть у Kangtu, коли приймеш.';
 
   @override
-  String get suppNoneToday => 'Nothing to take today.';
+  String get suppNoneToday => 'Сьогодні нічого приймати не треба.';
 
   @override
-  String get suppOtherDays => 'Other days';
+  String get suppOtherDays => 'Інші дні';
 
   @override
   String suppEveryN(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Every $n days', one: 'Every day');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Кожні $n дня',
+      many: 'Кожні $n днів',
+      few: 'Кожні $n дні',
+      one: 'Щодня',
+    );
     return '$_temp0';
   }
 
   @override
-  String get suppDaily => 'Every day';
+  String get suppDaily => 'Щодня';
 
   @override
   String suppFromDate(String date) {
-    return 'from $date';
+    return 'з $date';
   }
 
   @override
   String suppUntilDate(String date) {
-    return 'until $date';
+    return 'до $date';
   }
 
   @override
-  String get suppSomeDays => 'Some days';
+  String get suppSomeDays => 'Деякі дні';
 
   @override
-  String get suppEveryShort => 'Every X days';
+  String get suppEveryShort => 'Кожні X днів';
 
   @override
-  String get suppWhen => 'When';
+  String get suppWhen => 'Коли';
 
   @override
-  String get suppEveryLead => 'Every';
+  String get suppEveryLead => 'Кожні';
 
   @override
   String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'days', one: 'day');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'дня',
+      many: 'днів',
+      few: 'дні',
+      one: 'день',
+    );
     return '$_temp0';
   }
 
   @override
-  String get suppStarts => 'Starts';
+  String get suppStarts => 'Початок';
 
   @override
-  String get suppEnds => 'Ends';
+  String get suppEnds => 'Кінець';
 
   @override
-  String get suppTomorrow => 'Tomorrow';
+  String get suppTomorrow => 'Завтра';
 
   @override
-  String get suppPickDate => 'Pick a date';
+  String get suppPickDate => 'Обрати дату';
 
   @override
-  String get suppNever => 'Never';
+  String get suppNever => 'Ніколи';
 
   @override
-  String get suppOneWeek => 'In 1 week';
+  String get suppOneWeek => 'Через 1 тиждень';
 
   @override
-  String get suppOneMonth => 'In 1 month';
+  String get suppOneMonth => 'Через 1 місяць';
 
   @override
-  String get planPickHint => 'Pick the plan for this day, or make a new one.';
+  String get planPickHint => 'Обери план на цей день або створи новий.';
 
   @override
   String planSetForDay(String day) {
-    return 'Plan set for $day';
+    return 'План призначено на $day';
   }
 
   @override
-  String get planSaved => 'Plan saved';
+  String get planSaved => 'План збережено';
 
   @override
-  String get planDiscardTitle => 'Discard changes?';
+  String get planDiscardTitle => 'Скасувати зміни?';
 
   @override
-  String get planDiscardBody => 'What you changed won\'t be saved.';
+  String get planDiscardBody => 'Те, що ти змінив, не буде збережено.';
 
   @override
-  String get planDiscard => 'Discard';
+  String get planDiscard => 'Скасувати';
 
   @override
-  String get planEdit => 'Edit plan';
+  String get planEdit => 'Редагувати план';
 
   @override
   String get planNameHint => 'Літо, подорож…';
 
   @override
-  String get planDaysQuestion => 'Which days?';
+  String get planDaysQuestion => 'У які дні?';
 
   @override
-  String get planDaysHint => 'On those days it shows up in Nutrition so you can log it in one tap.';
+  String get planDaysHint => 'У ці дні він з\'являється в Харчуванні, щоб ти записав його одним дотиком.';
 
   @override
-  String get planDaysNone => 'Pick at least one day, or it won\'t show up anywhere.';
+  String get planDaysNone => 'Обери хоча б один день, інакше він ніде не з\'явиться.';
 
   @override
-  String get planNothingToLog => 'Those meals are already logged';
+  String get planNothingToLog => 'Ці прийоми їжі вже записані';
 
   @override
-  String get planSave => 'Save plan';
+  String get planSave => 'Зберегти план';
 
   @override
-  String get planToday => 'Today\'s plan';
+  String get planToday => 'План на сьогодні';
 
   @override
-  String get planLogRest => 'Log the rest';
+  String get planLogRest => 'Записати решту';
 
   @override
-  String get dishNew => 'Create my dish';
+  String get dishNew => 'Створити мою страву';
 
   @override
-  String get dishNewHint => 'Pick ingredients and amounts, save it and log it in one tap.';
+  String get dishNewHint => 'Обери інгредієнти й кількість, збережи й записуй одним дотиком.';
 
   @override
-  String get dishEdit => 'Edit dish';
+  String get dishEdit => 'Редагувати страву';
 
   @override
-  String get dishNameHint => 'E.g. Mum\'s lentils';
+  String get dishNameHint => 'Напр. Мамина сочевиця';
 
   @override
-  String get dishIngredients => 'Ingredients';
+  String get dishIngredients => 'Інгредієнти';
 
   @override
-  String get dishEmptyHint => 'Add what goes in it with the amount you usually eat.';
+  String get dishEmptyHint => 'Додай, що в ній є, у тій кількості, яку зазвичай їси.';
 
   @override
-  String get dishSave => 'Save dish';
+  String get dishSave => 'Зберегти страву';
 
   @override
-  String get dishNeedsName => 'Give it a name';
+  String get dishNeedsName => 'Дай їй назву';
 
   @override
-  String get dishNeedsItems => 'Add at least one ingredient';
+  String get dishNeedsItems => 'Додай хоча б один інгредієнт';
 
   @override
-  String get suppHistory => 'Last 14 days';
+  String get suppHistory => 'Останні 14 днів';
 
   @override
   String suppTakenOf(int n, int total) {
-    return '$n of $total taken';
+    return 'Прийнято $n з $total';
   }
 
   @override
-  String get suppNoReminder => 'No reminder';
+  String get suppNoReminder => 'Без нагадування';
 
   @override
-  String get suppMarkTaken => 'Mark as taken';
+  String get suppMarkTaken => 'Позначити як прийняте';
 
   @override
-  String get suppUnmark => 'Unmark';
+  String get suppUnmark => 'Зняти позначку';
 
   @override
-  String get suppEdit => 'Edit';
+  String get suppEdit => 'Редагувати';
 
   @override
-  String get mealMoveTo => 'Move to';
+  String get mealMoveTo => 'Перемістити до';
 
   @override
-  String get mealClear => 'Clear meal';
+  String get mealClear => 'Очистити прийом їжі';
 
   @override
-  String get mealCleared => 'Meal cleared';
+  String get mealCleared => 'Прийом їжі очищено';
 
   @override
   String movedMealToast(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count foods moved',
-      one: '1 food moved',
+      other: 'Переміщено $count продукту',
+      many: 'Переміщено $count продуктів',
+      few: 'Переміщено $count продукти',
+      one: 'Переміщено $count продукт',
     );
     return '$_temp0';
   }
 
   @override
-  String get repeatWholeDay => 'Repeat the whole day';
+  String get repeatWholeDay => 'Повторити весь день';
 
   @override
   String createFoodNamed(String name) {
-    return 'Create “$name”';
+    return 'Створити «$name»';
   }
 
   @override
-  String get entryDay => 'Day';
+  String get entryDay => 'День';
 
   @override
-  String get movedToDay => 'Moved';
+  String get movedToDay => 'Переміщено';
 
   @override
-  String get favFoodsHint => 'Tap ☆ on a food';
+  String get favFoodsHint => 'Торкнися ☆ біля продукту';
 
   @override
-  String get favFoodsEmpty => 'Tap the star on any food to keep it here, one tap away.';
+  String get favFoodsEmpty => 'Торкнися зірочки біля продукту, щоб тримати його тут під рукою.';
 
   @override
   String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count meals', one: '1 meal');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count прийому їжі',
+      many: '$count прийомів їжі',
+      few: '$count прийоми їжі',
+      one: '$count прийом їжі',
+    );
     return '$_temp0';
   }
 
   @override
-  String get savedMealsEmpty => 'Save a meal from its ••• menu, or build your own dish.';
+  String get savedMealsEmpty => 'Збережи прийом їжі з його меню ••• або склади власну страву.';
 
   @override
-  String get sugarLimitLabel => 'Sugar limit';
+  String get sugarLimitLabel => 'Ліміт цукру';
 
   @override
-  String get sodiumLimitLabel => 'Sodium limit';
+  String get sodiumLimitLabel => 'Ліміт натрію';
 
   @override
-  String get waterOptions => 'Water options';
+  String get waterOptions => 'Налаштування води';
 
   @override
-  String get waterNone => 'No water logged yet.';
+  String get waterNone => 'Воду ще не записано.';
 
   @override
-  String get waterDailyGoal => 'Daily water';
+  String get waterDailyGoal => 'Вода на день';
 
   @override
-  String get trackersScreen => 'Screen';
+  String get trackersScreen => 'Екран';
 
   @override
-  String get vesselMotion => 'Moving water and shake';
+  String get vesselMotion => 'Рухома вода й шейкер';
 
   @override
   String get vesselMotionHint =>
-      'Turn it off if the screen feels slow: the glasses still fill up, they just stop moving.';
+      'Вимкни, якщо екран здається повільним: склянки так само наповнюються, просто перестають рухатися.';
 
   @override
   String get planFixedWeek => 'Фікс. тиждень';
@@ -5084,10 +5315,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get moveDown => 'Нижче';
 
   @override
-  String get widgetNutritionOff => 'Turn on Nutrition in Settings › Beta to use this widget.';
+  String get widgetNutritionOff =>
+      'Увімкни Харчування в Налаштування › Бета, щоб користуватися цим віджетом.';
 
   @override
-  String get widgetPickShake => 'Pick your shake';
+  String get widgetPickShake => 'Обери свій коктейль';
 
   @override
   String get heatRangeSetting => 'Календар активності';
@@ -5115,22 +5347,22 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pdfFooter => 'Безкоштовно, з відкритим кодом і офлайн';
 
   @override
-  String get shakeTag => 'It’s a shake';
+  String get shakeTag => 'Це коктейль';
 
   @override
-  String get shakeTagHint => 'It shows up in Your shake';
+  String get shakeTagHint => 'З\'являється в Твій коктейль';
 
   @override
-  String get shakeNone => 'Mark your shakes and only those show up here.';
+  String get shakeNone => 'Познач свої коктейлі, і тут будуть лише вони.';
 
   @override
-  String get shakeMarkLabel => 'MARK AS A SHAKE';
+  String get shakeMarkLabel => 'ПОЗНАЧИТИ ЯК КОКТЕЙЛЬ';
 
   @override
-  String get shakeNew => 'New shake';
+  String get shakeNew => 'Новий коктейль';
 
   @override
-  String get shakeUntag => 'Not a shake';
+  String get shakeUntag => 'Не коктейль';
 
   @override
   String get pdfKicker => 'ПЛАН ТРЕНУВАНЬ';
@@ -5234,10 +5466,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get stopwatch => 'Секундомір';
 
   @override
-  String get proteinSource => 'Protein source';
+  String get proteinSource => 'Джерело білка';
 
   @override
-  String get proteinMixedShort => 'Mixed';
+  String get proteinMixedShort => 'Змішаний';
 
   @override
   String get kcalActive => 'активні';
@@ -5372,27 +5604,27 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String fillDay(String amount) {
-    return 'Fill your day · $amount';
+    return 'Доповни день · $amount';
   }
 
   @override
   String leftAfterKcal(String kcal) {
-    return 'You\'ll have $kcal left';
+    return 'Залишиться $kcal';
   }
 
   @override
   String leftAfterBoth(String kcal, String grams) {
-    return 'You\'ll have $kcal and $grams g protein left';
+    return 'Залишиться $kcal і $grams г білка';
   }
 
   @override
   String leftAfterOver(String kcal) {
-    return '$kcal over your goal';
+    return '$kcal понад ціль';
   }
 
   @override
   String perDayUnit(String unit) {
-    return '$unit a day';
+    return '$unit на день';
   }
 
   @override
@@ -5403,6 +5635,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get importAsCopy => 'Додати копію';
+
+  @override
+  String get routineExerciseNote => 'Нотатка програми';
+
+  @override
+  String get importRoutineNotes => 'Додати відсутні нотатки програми';
+
+  @override
+  String get routineNotesAdded => 'Нотатки програми додано';
 
   @override
   String get importOwned => 'Уже є';
@@ -5516,7 +5757,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get healthPickHint =>
-      'Choose what to read from Health Connect. Android asks once per item. Your data never leaves this phone. While Health data is on, your workouts are also written to Health Connect as exercise sessions.';
+      'Виберіть, що брати з Health Connect. Android запитає один раз для кожного. Дані лише читаються й ніколи не залишають телефон.';
 
   @override
   String get healthGroupHeart => 'Серце';
@@ -5742,13 +5983,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cardioNoSets => 'Кардіо не входить у тижневі підходи на м’яз';
 
   @override
-  String get countsAsWater => 'Counts toward water';
+  String get countsAsWater => 'Зараховується як вода';
 
   @override
-  String get countsAsWaterHint => 'For shakes made with water: logging it adds to your water too';
+  String get countsAsWaterHint => 'Для коктейлів на воді: запис додається й до твоєї води';
 
   @override
-  String get waterPerServing => 'Water per serving';
+  String get waterPerServing => 'Вода на порцію';
 
   @override
   String get estOneRm => 'розрахунковий 1ПМ';
@@ -6212,30 +6453,32 @@ class AppLocalizationsUk extends AppLocalizations {
   String get circuitUpNext => 'Зараз буде';
 
   @override
-  String get foodGroupNew => 'New category';
+  String get foodGroupNew => 'Нова категорія';
 
   @override
-  String get foodGroupHint => 'Ready meals, frozen…';
+  String get foodGroupHint => 'Готові страви, заморожене…';
 
   @override
   String foodGroupCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n foods',
-      one: '1 food',
-      zero: 'No foods yet',
+      other: '$n продукту',
+      many: '$n продуктів',
+      few: '$n продукти',
+      one: '$n продукт',
+      zero: 'Ще немає продуктів',
     );
     return '$_temp0';
   }
 
   @override
   String foodGroupDeleteTitle(String name) {
-    return 'Delete $name?';
+    return 'Видалити $name?';
   }
 
   @override
-  String get foodGroupDeleteBody => 'Your foods stay, just without this category.';
+  String get foodGroupDeleteBody => 'Твої продукти залишаться, просто без цієї категорії.';
 
   @override
   String onbHello(String name) {
@@ -6486,135 +6729,144 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportShareCsv => 'Експорт CSV';
 
   @override
+  String get reportChooseCsv => 'Виберіть, якими CSV-файлами поділитися.';
+
+  @override
+  String get reportWeighIns => 'Зважування';
+
+  @override
+  String get reportSessionDetails => 'Подробиці тренувань';
+
+  @override
   String get reportShareCsvBoth => 'Експорт CSV (тренування й харчування)';
 
   @override
   String fastMinutes(int n) {
-    return '$n min';
+    return '$n хв';
   }
 
   @override
   String fastHours(int n) {
-    return '$n h';
+    return '$n год';
   }
 
   @override
   String fastHoursMinutes(int h, int m) {
-    return '$h h $m min';
+    return '$h год $m хв';
   }
 
   @override
-  String get fastTracker => 'Intermittent fasting';
+  String get fastTracker => 'Інтервальне голодування';
 
   @override
   String fastTitle(int fast, int eat) {
-    return 'Fasting $fast:$eat';
+    return 'Голодування $fast:$eat';
   }
 
   @override
-  String get fastOptions => 'Fasting options';
+  String get fastOptions => 'Налаштування голодування';
 
   @override
-  String get fastWindowOpen => 'Eating window open';
+  String get fastWindowOpen => 'Вікно харчування відкрите';
 
   @override
-  String get fastLeft => 'Left';
+  String get fastLeft => 'Залишилося';
 
   @override
-  String get fastDoneLabel => 'Goal reached';
+  String get fastDoneLabel => 'Ціль досягнуто';
 
   @override
-  String get fastIdle => 'Start it after your last meal';
+  String get fastIdle => 'Запусти після останнього прийому їжі';
 
   @override
   String fastLast(String time) {
-    return 'Last fast: $time';
+    return 'Останнє голодування: $time';
   }
 
   @override
   String fastStreak(int n) {
-    return '$n in a row';
+    return '$n поспіль';
   }
 
   @override
   String fastReached(String time) {
-    return '$time past your goal';
+    return '$time понад ціль';
   }
 
   @override
   String fastEndsAt(String time) {
-    return 'Ends at $time';
+    return 'Закінчується о $time';
   }
 
   @override
   String fastSince(String time) {
-    return 'Since $time';
+    return 'З $time';
   }
 
   @override
-  String get fastStartedAt => 'When did you start fasting?';
+  String get fastStartedAt => 'Коли ти почав голодування?';
 
   @override
-  String get fastStart => 'Start fast';
+  String get fastStart => 'Почати голодування';
 
   @override
   String fastFromMeal(String time) {
-    return 'From $time';
+    return 'З $time';
   }
 
   @override
-  String get fastEnd => 'End fast';
+  String get fastEnd => 'Завершити голодування';
 
   @override
-  String get fastCancel => 'Cancel this fast';
+  String get fastCancel => 'Скасувати це голодування';
 
   @override
-  String get fastPlan => 'Fasting plan';
+  String get fastPlan => 'План голодування';
 
   @override
-  String get fastPlanHint => 'Hours fasting : hours to eat';
+  String get fastPlanHint => 'Години голодування : години харчування';
 
   @override
-  String get fastThisWeek => 'Last 7 days';
+  String get fastThisWeek => 'Останні 7 днів';
 
   @override
-  String get fastCount => 'Fasts';
+  String get fastCount => 'Голодування';
 
   @override
-  String get fastReachedCount => 'Reached';
+  String get fastReachedCount => 'Досягнуто';
 
   @override
-  String get fastAverage => 'Average';
+  String get fastAverage => 'У середньому';
 
   @override
-  String get fastHistory => 'Recent fasts';
+  String get fastHistory => 'Нещодавні голодування';
 
   @override
-  String get notifFastLiveChannel => 'Fasting in progress';
+  String get notifFastLiveChannel => 'Голодування триває';
 
   @override
-  String get notifFastLiveChannelWhy => 'A quiet countdown while you fast.';
+  String get notifFastLiveChannelWhy => 'Тихий зворотний відлік, поки ти голодуєш.';
 
   @override
-  String get notifFastChannel => 'Fasting';
+  String get notifFastChannel => 'Голодування';
 
   @override
-  String get notifFastChannelWhy => 'Tells you when your fast is done.';
+  String get notifFastChannelWhy => 'Повідомляє, коли голодування завершено.';
 
   @override
-  String get notifFastLiveTitle => 'Fasting';
+  String get notifFastLiveTitle => 'Голодування';
 
   @override
   String notifFastLiveBody(String time) {
-    return 'Your eating window opens at $time';
+    return 'Вікно харчування відкриється о $time';
   }
 
   @override
-  String get notifFastDoneTitle => 'Fast done';
+  String get notifFastDoneTitle => 'Голодування завершено';
 
   @override
   String notifFastDoneBody(int n) {
-    return '$n hours. Your eating window is open.';
+    return '$n год. Вікно харчування відкрите.';
   }
 
   @override
@@ -6628,152 +6880,153 @@ class AppLocalizationsUk extends AppLocalizations {
       'Kangtu безкоштовний і завжди таким буде, без реклами й підступів.\n\nЯкщо він допомагає тобі тренуватися, пригости мене кавою, це підніме мені настрій ☕\nА якщо не можеш, нічого страшного: зірка на GitHub теж ⭐';
 
   @override
-  String get perfSetting => 'Performance';
+  String get perfSetting => 'Продуктивність';
 
   @override
-  String get perfSheetHint => 'How much of your phone Kangtu uses. You can change each part below.';
+  String get perfSheetHint =>
+      'Скільки ресурсів телефона використовує Kangtu. Кожну частину можна змінити нижче.';
 
   @override
-  String get perfLite => 'Saver';
+  String get perfLite => 'Ощадний';
 
   @override
-  String get perfLiteHint => 'No blur and calmer motion. For phones that struggle.';
+  String get perfLiteHint => 'Без розмиття і зі спокійнішими рухами. Для телефонів, яким важко.';
 
   @override
-  String get perfBalanced => 'Balanced';
+  String get perfBalanced => 'Збалансований';
 
   @override
-  String get perfBalancedHint => 'Blur and animations without draining the battery.';
+  String get perfBalancedHint => 'Розмиття й анімації без розряджання батареї.';
 
   @override
-  String get perfMax => 'Maximum';
+  String get perfMax => 'Максимальний';
 
   @override
   String perfMaxHint(int hz) {
-    return 'Finer blur and the screen at $hz Hz. For high-end phones.';
+    return 'Тонше розмиття та екран $hz Гц. Для флагманів.';
   }
 
   @override
-  String get perfMaxHintNoHz => 'Finer blur everywhere. For high-end phones.';
+  String get perfMaxHintNoHz => 'Тонше розмиття всюди. Для флагманів.';
 
   @override
-  String get perfCustom => 'Custom';
+  String get perfCustom => 'Власний';
 
   @override
-  String get perfTweak => 'Fine-tuning';
+  String get perfTweak => 'Тонке налаштування';
 
   @override
-  String get perfFine => 'Fine blur';
+  String get perfFine => 'Тонке розмиття';
 
   @override
-  String get perfFineHint => 'Softer edges and a sharper backdrop behind sheets';
+  String get perfFineHint => 'М\'якші краї та чіткіше тло за панелями';
 
   @override
   String perfHz(int hz) {
-    return 'Screen at $hz Hz';
+    return 'Екран $hz Гц';
   }
 
   @override
-  String get perfHzHint => 'Everything scrolls smoother, at a little more battery';
+  String get perfHzHint => 'Усе прокручується плавніше, за трохи більшої витрати батареї';
 
   @override
   String get lowEndLiteBody =>
-      'Saver mode (no blur, calmer motion) will run smoother on it. You can change it in Settings → General → Performance.';
+      'В ощадному режимі (без розмиття, спокійніші рухи) на ньому буде плавніше. Змінити можна в Налаштування → Загальні → Продуктивність.';
 
   @override
-  String get lowEndLiteOn => 'Turn on Saver';
+  String get lowEndLiteOn => 'Увімкнути ощадний режим';
 
   @override
-  String get dayOffHint => 'Your streak and the reminder leave this day alone';
+  String get dayOffHint => 'Серія й нагадування не чіпатимуть цей день';
 
   @override
-  String get dayOffTrained => 'I trained, just didn\'t log it';
+  String get dayOffTrained => 'Я тренувався, просто не записав';
 
   @override
-  String get dayOffSick => 'Illness';
+  String get dayOffSick => 'Хвороба';
 
   @override
-  String get dayOffTravel => 'Travel';
+  String get dayOffTravel => 'Подорож';
 
   @override
-  String get dayOffInjury => 'Injury';
+  String get dayOffInjury => 'Травма';
 
   @override
-  String get dayOffRest => 'Rest';
+  String get dayOffRest => 'Відпочинок';
 
   @override
-  String get altsTitle => 'Backups';
+  String get altsTitle => 'Заміни';
 
   @override
-  String get altsHint => 'In case the machine is taken';
+  String get altsHint => 'На випадок, якщо тренажер зайнятий';
 
   @override
   String altsPickHint(int count) {
-    return 'Pick up to $count. If the machine is taken, swap in one tap.';
+    return 'Обери до $count. Якщо тренажер зайнятий, заміниш одним дотиком.';
   }
 
   @override
-  String get placeDumbbells => 'Dumbbells';
+  String get placeDumbbells => 'Гантелі';
 
   @override
   String get dumbbellsHint =>
-      'The weight of one dumbbell. Progression and the + and − buttons will only land on these here.';
+      'Вага однієї гантелі. Прогресія та кнопки + і − тут потраплятимуть лише на ці значення.';
 
   @override
-  String get dumbbellOther => 'Another weight';
+  String get dumbbellOther => 'Інша вага';
 
   @override
-  String get tuneTitle => 'Today\'s volume';
+  String get tuneTitle => 'Сьогоднішній обсяг';
 
   @override
-  String get tuneHint => 'Tell me how each muscle felt and I\'ll adjust the sets for next time.';
+  String get tuneHint => 'Розкажи, як почувався кожен м\'яз, і я підлаштую підходи на наступний раз.';
 
   @override
-  String get tuneLess => 'Too little';
+  String get tuneLess => 'Замало';
 
   @override
-  String get tuneRight => 'Right';
+  String get tuneRight => 'Якраз';
 
   @override
-  String get tuneMore => 'Too much';
+  String get tuneMore => 'Забагато';
 
   @override
   String tuneNext(String sets, String name) {
-    return 'Next time: $sets of $name';
+    return 'Наступного разу: $sets для $name';
   }
 
   @override
-  String get tuneSame => 'Stays the same next time';
+  String get tuneSame => 'Наступного разу без змін';
 
   @override
-  String get tuneSetting => 'Tune sets per muscle';
+  String get tuneSetting => 'Підходи під кожен м\'яз';
 
   @override
-  String get tuneSettingHint => 'After a routine, rate each muscle and the sets adjust';
+  String get tuneSettingHint => 'Після тренування оціни кожен м\'яз, і підходи підлаштуються';
 
   @override
   String insightLoad(int pct) {
-    return '$pct % more sets than your usual week. Watch your recovery.';
+    return 'На $pct % більше підходів, ніж у твій звичайний тиждень. Стеж за відновленням.';
   }
 
   @override
   String insightMuscle(String muscle, int days) {
-    return '$muscle: $days days untouched.';
+    return '$muscle: без навантаження $days дн.';
   }
 
   @override
   String insightPushHeavy(int a, int b) {
-    return 'You push more than you pull: $a sets against $b in four weeks.';
+    return 'Ти більше штовхаєш, ніж тягнеш: $a підходів проти $b за чотири тижні.';
   }
 
   @override
   String insightPullHeavy(int a, int b) {
-    return 'You pull more than you push: $a sets against $b in four weeks.';
+    return 'Ти більше тягнеш, ніж штовхаєш: $a підходів проти $b за чотири тижні.';
   }
 
   @override
   String insightStronger(String name, int pct) {
-    return '$name: $pct % stronger than last month.';
+    return '$name: на $pct % сильніше, ніж минулого місяця.';
   }
 
   @override
@@ -7133,219 +7386,222 @@ class AppLocalizationsUk extends AppLocalizations {
   String get recapFoodStarKicker => 'Твоя їжа місяця';
 
   @override
-  String get onbSpeedTitle => 'Make it run smooth';
+  String get onbSpeedTitle => 'Щоб усе працювало плавно';
 
   @override
   String get onbSpeedWhy =>
-      'Your phone seems to be working hard. Turn these off and everything will flow better: try them and watch the preview.';
+      'Схоже, твоєму телефону важко. Вимкни це, і все буде плавніше: спробуй і подивися на попередній перегляд.';
 
   @override
-  String get onbSpeedMotion => 'Animations';
+  String get onbSpeedMotion => 'Анімації';
 
   @override
-  String get onbSpeedBlurHint => 'Frosted glass behind sheets and bars';
+  String get onbSpeedBlurHint => 'Матове скло за панелями й смугами';
 
   @override
-  String get onbSpeedMotionHint => 'Screens and sheets that slide in';
+  String get onbSpeedMotionHint => 'Екрани й панелі, що виїжджають';
 
   @override
-  String get onbSpeedLater => 'You can change it anytime in Settings › General › Performance.';
+  String get onbSpeedLater => 'Змінити можна будь-коли в Налаштування › Загальні › Продуктивність.';
 
   @override
-  String get notifSoundSetting => 'Notification sounds';
+  String get notifSoundSetting => 'Звуки сповіщень';
 
   @override
-  String get notifSoundRowHint => 'How each kind of reminder sounds';
+  String get notifSoundRowHint => 'Як звучить кожен тип нагадування';
 
   @override
   String get notifSoundHint =>
-      'Pick a sound for each kind of reminder. From phone opens your phone sounds, and on most phones you can add your own song there.';
+      'Обери звук для кожного типу нагадування. «З телефона» відкриває звуки телефона, і на більшості телефонів там можна додати власну пісню.';
 
   @override
-  String get notifSoundTrain => 'Workouts';
+  String get notifSoundTrain => 'Тренування';
 
   @override
-  String get notifSoundFood => 'Food, supplements and fasting';
+  String get notifSoundFood => 'Їжа, добавки й голодування';
 
   @override
-  String get notifSoundOther => 'Photos and measurements';
+  String get notifSoundOther => 'Фото й заміри';
 
   @override
-  String get notifSoundNormal => 'Normal';
+  String get notifSoundNormal => 'Звичайний';
 
   @override
-  String get notifSoundPhone => 'From phone';
+  String get notifSoundPhone => 'З телефона';
 
   @override
-  String get notifSoundSilent => 'Silent';
+  String get notifSoundSilent => 'Без звуку';
 
   @override
-  String get notifSoundPhoneHint => 'Tap one to hear it. It saves right away.';
+  String get notifSoundPhoneHint => 'Торкнися, щоб послухати. Зберігається одразу.';
 
   @override
-  String get notifSoundMore => 'Another file…';
+  String get notifSoundMore => 'Інший файл…';
 
   @override
-  String get notifSoundChange => 'Change';
+  String get notifSoundChange => 'Змінити';
 
   @override
-  String get workoutNoteAdd => 'Pinned note: seat, grip, machine…';
+  String get workoutNoteAdd => 'Закріплена нотатка: сидіння, хват, тренажер…';
 
   @override
-  String get autoProgressSetting => 'Auto progression';
+  String get autoProgressSetting => 'Автопрогресія';
 
   @override
-  String get autoProgressRowHint => 'What it suggests for next time';
+  String get autoProgressRowHint => 'Що вона пропонує на наступний раз';
 
   @override
-  String get autoProgressOff => 'Off';
+  String get autoProgressOff => 'Вимкнено';
 
   @override
-  String get autoProgressWeight => 'Add weight';
+  String get autoProgressWeight => 'Додавати вагу';
 
   @override
-  String get autoProgressReps => 'Add reps';
+  String get autoProgressReps => 'Додавати повторення';
 
   @override
   String get autoProgressHint =>
-      'When you start a workout, Kangtu fills in the next step for each exercise. With Add reps you add one rep per set up to 12, then the weight goes up and you start again at 8. You can still tune each exercise on its page.';
+      'Коли ти починаєш тренування, Kangtu заповнює наступний крок для кожної вправи. З «Додавати повторення» ти додаєш одне повторення на підхід до 12, потім вага зростає і ти знову починаєш з 8. Кожну вправу все одно можна налаштувати на її сторінці.';
 
   @override
-  String get noteFolders => 'Folders';
+  String get noteFolders => 'Папки';
 
   @override
-  String get noteFolderNew => 'New folder';
+  String get noteFolderNew => 'Нова папка';
 
   @override
-  String get noteFolderEdit => 'Edit folder';
+  String get noteFolderEdit => 'Редагувати папку';
 
   @override
-  String get noteFolderName => 'Folder name';
+  String get noteFolderName => 'Назва папки';
 
   @override
-  String get noteFolderLabel => 'Folder';
+  String get noteFolderLabel => 'Папка';
 
   @override
-  String get noteFolderNone => 'No folder';
+  String get noteFolderNone => 'Без папки';
 
   @override
-  String get noteFolderDelete => 'Delete the folder?';
+  String get noteFolderDelete => 'Видалити папку?';
 
   @override
-  String get noteFolderDeleteBody => 'Notes are kept: they just leave the folder.';
+  String get noteFolderDeleteBody => 'Нотатки залишаться: вони просто вийдуть із папки.';
 
   @override
-  String get foodArchivedToast => 'Food archived';
+  String get foodArchivedToast => 'Продукт заархівовано';
 
   @override
-  String get planArchivedToast => 'Plan archived';
+  String get planArchivedToast => 'План заархівовано';
 
   @override
-  String get suppArchivedToast => 'Supplement archived';
+  String get suppArchivedToast => 'Добавку заархівовано';
 
   @override
-  String get voiceSetting => 'Workout voice';
+  String get voiceSetting => 'Голос тренування';
 
   @override
-  String get voiceSettingHint =>
-      'Says your next set and counts down the end of the rest, with the phone voice';
+  String get voiceSettingHint => 'Озвучує наступний підхід і відлічує кінець відпочинку голосом телефона';
 
   @override
-  String get voiceHello => 'Voice on';
+  String get voiceHello => 'Голос увімкнено';
 
   @override
   String voiceRest(String time) {
-    return 'Rest $time.';
+    return 'Відпочинок $time.';
   }
 
   @override
   String voiceNext(String name, String load) {
-    return 'Next: $name, $load.';
+    return 'Далі: $name, $load.';
   }
 
   @override
   String voiceLoad(int reps, String weight) {
-    return '$reps reps at $weight';
+    return '$reps повторень з $weight';
   }
 
   @override
   String voiceReps(int reps) {
-    return '$reps reps';
+    return '$reps повторень';
   }
 
   @override
-  String get voiceGo => 'Let\'s go!';
+  String get voiceGo => 'Поїхали!';
 
   @override
-  String get deloadSetting => 'Deload week';
+  String get deloadSetting => 'Розвантажувальний тиждень';
 
   @override
-  String get deloadOff => 'Never';
+  String get deloadOff => 'Ніколи';
 
   @override
   String deloadEvery(int weeks) {
-    return 'Every $weeks weeks';
+    return 'Кожні $weeks тиж.';
   }
 
   @override
   String get deloadHint =>
-      'Every few weeks, an easier one to recover: half the sets and 10 % less weight. That week does not count for progression.';
+      'Раз на кілька тижнів легший тиждень для відновлення: половина підходів і на 10 % менша вага. Цей тиждень не зараховується в прогресію.';
 
   @override
-  String get deloadRowHint => 'An easy week every few weeks';
+  String get deloadRowHint => 'Легкий тиждень раз на кілька тижнів';
 
   @override
-  String get deloadNow => 'Deload week';
+  String get deloadNow => 'Розвантажувальний тиждень';
 
   @override
-  String get deloadNowHint => 'Today, half the sets and 10 % less weight';
+  String get deloadNowHint => 'Сьогодні половина підходів і на 10 % менша вага';
 
   @override
   String deloadIn(int weeks) {
     String _temp0 = intl.Intl.pluralLogic(
       weeks,
       locale: localeName,
-      other: 'In $weeks weeks',
-      one: 'Next week',
-      zero: 'This week',
+      other: 'Через $weeks тижня',
+      many: 'Через $weeks тижнів',
+      few: 'Через $weeks тижні',
+      one: 'Наступного тижня',
+      zero: 'Цього тижня',
     );
     return '$_temp0';
   }
 
   @override
-  String get deloadSkip => 'Train as usual';
+  String get deloadSkip => 'Тренуватися як звичайно';
 
   @override
-  String get voiceSheetTitle => 'How the voice works';
+  String get voiceSheetTitle => 'Як працює голос';
 
   @override
-  String get voicePointRest => 'When you tick a set, it tells you the rest time and what comes next.';
+  String get voicePointRest => 'Коли ти відмічаєш підхід, він називає час відпочинку і що буде далі.';
 
   @override
-  String get voicePointCount => 'It counts 3, 2, 1 at the end of the rest and calls you back.';
+  String get voicePointCount => 'Він відлічує 3, 2, 1 наприкінці відпочинку й кличе тебе назад.';
 
   @override
-  String get voicePointPhone => 'It uses your phone\'s voice and plays over your music.';
+  String get voicePointPhone => 'Він використовує голос телефона і звучить поверх твоєї музики.';
 
   @override
-  String get voiceTry => 'Try the voice';
+  String get voiceTry => 'Спробувати голос';
 
   @override
-  String get voiceNoEngine => 'Your phone has no voice engine turned on.';
+  String get voiceNoEngine => 'На твоєму телефоні не ввімкнено синтезатор мовлення.';
 
   @override
-  String get voiceNoLang => 'Your language\'s voice is missing. Download it in your phone\'s voice settings.';
+  String get voiceNoLang => 'Немає голосу для твоєї мови. Завантаж його в налаштуваннях голосу телефона.';
 
   @override
-  String get voiceOpenSettings => 'Voice settings';
+  String get voiceOpenSettings => 'Налаштування голосу';
 
   @override
   String voiceMinutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count minutes',
-      one: '1 minute',
+      other: '$count хвилини',
+      many: '$count хвилин',
+      few: '$count хвилини',
+      one: '1 хвилина',
     );
     return '$_temp0';
   }
@@ -7355,400 +7611,2020 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count seconds',
-      one: '1 second',
+      other: '$count секунди',
+      many: '$count секунд',
+      few: '$count секунди',
+      one: '1 секунда',
     );
     return '$_temp0';
   }
 
   @override
-  String get voiceAnd => 'and';
+  String get voiceAnd => 'і';
 
   @override
-  String get repRecordsTitle => 'Best weight by reps';
+  String get repRecordsTitle => 'Найкраща вага за повтореннями';
 
   @override
   String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'капсули',
+      many: 'капсул',
+      few: 'капсули',
+      one: 'капсула',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'pills', one: 'pill');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'таблетки',
+      many: 'таблеток',
+      few: 'таблетки',
+      one: 'таблетка',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'scoops', one: 'scoop');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'мірної ложки',
+      many: 'мірних ложок',
+      few: 'мірні ложки',
+      one: 'мірна ложка',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'drops', one: 'drop');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'краплі',
+      many: 'крапель',
+      few: 'краплі',
+      one: 'крапля',
+    );
     return '$_temp0';
   }
 
   @override
   String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'servings', one: 'serving');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'порції',
+      many: 'порцій',
+      few: 'порції',
+      one: 'порція',
+    );
     return '$_temp0';
   }
 
   @override
-  String get suppUnitIu => 'IU';
+  String get suppUnitIu => 'МО';
 
   @override
-  String get suppLeft => 'Left';
+  String get suppLeft => 'Залишок';
 
   @override
-  String get suppLeftHint => 'Optional';
+  String get suppLeftHint => 'Необов\'язково';
 
   @override
   String suppLeftFor(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Left for $n days',
-      one: 'Left for 1 day',
+      other: 'Вистачить на $n дня',
+      many: 'Вистачить на $n днів',
+      few: 'Вистачить на $n дні',
+      one: 'Вистачить на $n день',
     );
     return '$_temp0';
   }
 
   @override
   String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дня',
+      many: '$n днів',
+      few: '$n дні',
+      one: '$n день',
+    );
     return '$_temp0';
   }
 
   @override
-  String get suppRanOut => 'Ran out';
+  String get suppRanOut => 'Закінчилося';
 
   @override
-  String get lightSession => 'Light session';
+  String get lightSession => 'Легке тренування';
 
   @override
-  String get lightSessionHint => 'Saved in your history and stats, but it won\'t change your next targets.';
+  String get lightSessionHint => 'Зберігається в історії та статистиці, але не змінює твої наступні цілі.';
 
   @override
-  String get lightSessionNote => 'Doesn\'t count for progression';
+  String get lightSessionNote => 'Не зараховується в прогресію';
 
   @override
-  String get lightSessionOff => 'Turn off';
+  String get lightSessionOff => 'Вимкнути';
 
   @override
   String get eachSideRepsHint =>
-      'Log the left and right reps separately. Progression follows the weaker side.';
+      'Записуй повторення лівої та правої сторони окремо. Прогресія орієнтується на слабшу сторону.';
 
   @override
-  String get repsLeftCol => 'REPS L';
+  String get repsLeftCol => 'ПОВТ. Л';
 
   @override
-  String get repsRightCol => 'REPS R';
+  String get repsRightCol => 'ПОВТ. П';
 
   @override
-  String get repsLeftTitle => 'LEFT REPS';
+  String get repsLeftTitle => 'ПОВТОРЕННЯ ЛІВОРУЧ';
 
   @override
-  String get repsRightTitle => 'RIGHT REPS';
+  String get repsRightTitle => 'ПОВТОРЕННЯ ПРАВОРУЧ';
 
   @override
   String sidesReps(int l, int r) {
-    return 'L$l R$r';
+    return 'Л$l П$r';
   }
 
   @override
-  String get progSchemeTitle => 'Weight progression';
+  String get progSchemeTitle => 'Прогресія ваги';
 
   @override
-  String get groupMoveUp => 'Move group up';
+  String get groupMoveUp => 'Перемістити групу вгору';
 
   @override
-  String get groupMoveDown => 'Move group down';
+  String get groupMoveDown => 'Перемістити групу вниз';
 
   @override
-  String get mealAiRow => 'Ask an AI';
+  String get mealAiRow => 'Запитати ШІ';
 
   @override
-  String get mealAiRowHint => 'Copy a request, paste the answer';
+  String get mealAiRowHint => 'Скопіюй запит, встав відповідь';
 
   @override
-  String get mealAiTitle => 'Meals with AI';
+  String get mealAiTitle => 'Їжа з ШІ';
 
   @override
-  String get mealAiSubtitle => 'Works with any chatbot. The app stays offline.';
+  String get mealAiSubtitle => 'Працює з будь-яким чат-ботом. Застосунок залишається офлайн.';
 
   @override
-  String get mealAiStepAsk => 'Ask';
+  String get mealAiStepAsk => 'Запитати';
 
   @override
-  String get mealAiStepPaste => 'Paste';
+  String get mealAiStepPaste => 'Вставити';
 
   @override
-  String get mealAiWholeDay => 'Whole day';
+  String get mealAiWholeDay => 'Увесь день';
 
   @override
-  String get mealAiTarget => 'Target';
+  String get mealAiTarget => 'Ціль';
 
   @override
   String mealAiLeft(String kcal, int protein) {
-    return 'You have $kcal and $protein g of protein left today';
+    return 'Сьогодні в тебе залишилося $kcal і $protein г білка';
   }
 
   @override
-  String get mealAiStyle => 'Your taste';
+  String get mealAiStyle => 'Твій смак';
 
   @override
-  String get mealAiTagProtein => 'High protein';
+  String get mealAiTagProtein => 'Багато білка';
 
   @override
-  String get mealAiTagVeggie => 'Vegetarian';
+  String get mealAiTagVeggie => 'Вегетаріанське';
 
   @override
-  String get mealAiTagVegan => 'Vegan';
+  String get mealAiTagVegan => 'Веганське';
 
   @override
-  String get mealAiTagNoGluten => 'Gluten free';
+  String get mealAiTagNoGluten => 'Без глютену';
 
   @override
-  String get mealAiTagNoLactose => 'Lactose free';
+  String get mealAiTagNoLactose => 'Без лактози';
 
   @override
-  String get mealAiTagQuick => 'Quick';
+  String get mealAiTagQuick => 'Швидко';
 
   @override
-  String get mealAiTagNoCook => 'No cooking';
+  String get mealAiTagNoCook => 'Без готування';
 
   @override
-  String get mealAiTagCheap => 'Budget';
+  String get mealAiTagCheap => 'Бюджетно';
 
   @override
-  String get mealAiNotesHint => 'I have at home… I don’t like… allergies…';
+  String get mealAiNotesHint => 'Удома є… Не люблю… алергії…';
 
   @override
-  String get mealAiOptions => 'Options';
+  String get mealAiOptions => 'Варіанти';
 
   @override
-  String get mealAiCopy => 'Copy request';
+  String get mealAiCopy => 'Скопіювати запит';
 
   @override
-  String get mealAiCopied => 'Request copied';
+  String get mealAiCopied => 'Запит скопійовано';
 
   @override
-  String get mealAiCopiedHint => 'Paste it into your AI and come back here with the answer';
+  String get mealAiCopiedHint => 'Встав його у свій ШІ й повернися сюди з відповіддю';
 
   @override
-  String get mealAiShowText => 'See the request';
+  String get mealAiShowText => 'Показати запит';
 
   @override
-  String get mealAiHideText => 'Hide the request';
+  String get mealAiHideText => 'Сховати запит';
 
   @override
-  String get mealAiPasteHint => 'Paste the AI’s answer here';
+  String get mealAiPasteHint => 'Встав сюди відповідь ШІ';
 
   @override
-  String get mealAiReview => 'Review answer';
+  String get mealAiReview => 'Перевірити відповідь';
 
   @override
-  String get mealAiUnreadable => 'I couldn’t find any food in that text';
+  String get mealAiUnreadable => 'Я не знайшов у цьому тексті жодного продукту';
 
   @override
-  String get mealAiUnreadableHint =>
-      'Ask the AI to send only the JSON, in one code block, with the format of the request.';
+  String get mealAiUnreadableHint => 'Попроси ШІ надіслати лише JSON, одним блоком коду, у форматі запиту.';
 
   @override
-  String get mealAiCopyFix => 'Copy that sentence';
+  String get mealAiCopyFix => 'Скопіювати це речення';
 
   @override
   String mealAiOption(int n) {
-    return 'Option $n';
+    return 'Варіант $n';
   }
 
   @override
   String mealAiAddTo(String meal) {
-    return 'Add to $meal';
+    return 'Додати до: $meal';
   }
 
   @override
-  String get mealAiAddDay => 'Add to today';
+  String get mealAiAddDay => 'Додати на сьогодні';
 
   @override
-  String get mealAiAddPick => 'Add';
+  String get mealAiAddPick => 'Додати';
 
   @override
   String mealAiAdded(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n foods added',
-      one: '1 food added',
+      other: 'Додано $n продукту',
+      many: 'Додано $n продуктів',
+      few: 'Додано $n продукти',
+      one: 'Додано $n продукт',
     );
     return '$_temp0';
   }
 
   @override
-  String get mealAiSaveRecipe => 'Save as a recipe';
+  String get mealAiSaveRecipe => 'Зберегти як рецепт';
 
   @override
-  String get mealAiSavePlan => 'Save as a plan';
+  String get mealAiSavePlan => 'Зберегти як план';
 
   @override
-  String get mealAiRecipeSaved => 'Recipe saved';
+  String get mealAiRecipeSaved => 'Рецепт збережено';
 
   @override
-  String get mealAiPlanSaved => 'Plan saved';
+  String get mealAiPlanSaved => 'План збережено';
 
   @override
-  String get mealAiFlagEstimated => 'Estimated by the AI';
+  String get mealAiFlagEstimated => 'Оцінка ШІ';
 
   @override
-  String get mealAiFlagAdjusted => 'Calories fixed to match the macros';
+  String get mealAiFlagAdjusted => 'Калорії виправлено за макросами';
 
   @override
-  String get mealAiFlagDoubtful => 'Doesn’t add up, check it';
+  String get mealAiFlagDoubtful => 'Не сходиться, перевір';
 
   @override
-  String get mealAiFlagNoValues => 'No nutrition values';
+  String get mealAiFlagNoValues => 'Немає поживної цінності';
 
   @override
-  String get mealAiFlagNoAmount => 'No amount given';
+  String get mealAiFlagNoAmount => 'Кількість не вказано';
 
   @override
-  String get mealAiTruncated => 'The answer looks cut off. I kept the complete foods.';
+  String get mealAiTruncated => 'Схоже, відповідь обрізано. Я залишив повні продукти.';
 
   @override
-  String get mealAiAmount => 'Amount';
+  String get mealAiAmount => 'Кількість';
 
   @override
   String mealAiTargetLine(String kcal) {
-    return 'Target $kcal';
+    return 'Ціль $kcal';
   }
 
   @override
-  String get mealAiNothingChosen => 'Turn on at least one food';
+  String get mealAiNothingChosen => 'Увімкни хоча б один продукт';
 
   @override
-  String updateAvailable(Object v) {
-    return 'Version $v is available';
+  String get cholesterolLabel => 'Холестерин';
+
+  @override
+  String get mealAiFlagMatched => 'Такий самий, як збережений продукт';
+
+  @override
+  String get mealAiNotSame => 'Не те саме';
+
+  @override
+  String get homeOrderRow => 'Порядок розділів';
+
+  @override
+  String get homeOrderHint => 'Утримуй і перетягуй, щоб змінити порядок на Головній.';
+
+  @override
+  String get homeOrderFolders => 'Ярлики';
+
+  @override
+  String get equipNew => 'Нове';
+
+  @override
+  String get equipNewTitle => 'Нове спорядження';
+
+  @override
+  String get equipNewHint => 'напр. Атлетичний пояс';
+
+  @override
+  String get homeOrderWeekdays => 'Позначки тижня';
+
+  @override
+  String get repsMaxTitle => 'Повторень до';
+
+  @override
+  String get repsRangeHint => 'Утримуй повторення, щоб задати діапазон, наприклад 8-12.';
+
+  @override
+  String get repsRangeClear => 'Прибрати діапазон';
+
+  @override
+  String get noteLinksLabel => 'ПОСИЛАННЯ';
+
+  @override
+  String get noteLinkAdd => 'Додати посилання';
+
+  @override
+  String get noteLinkEdit => 'Редагувати посилання';
+
+  @override
+  String get noteLinkNameHint => 'Назва';
+
+  @override
+  String get noteLinkUrlHint => 'Вебадреса';
+
+  @override
+  String get noteLinkInvalid => 'Ця адреса виглядає неправильною';
+
+  @override
+  String get changeRest => 'Відпочинок між вправами';
+
+  @override
+  String get changeRestHint => 'Після останнього підходу, перед наступною вправою';
+
+  @override
+  String get notifSuppTake => 'Прийнято';
+
+  @override
+  String get sideRest => 'Відпочинок між сторонами';
+
+  @override
+  String get sideRestHint => 'Вправи на кожну сторону: перша ✓ завершує одну сторону';
+
+  @override
+  String get gfxCompat => 'Сумісна графіка';
+
+  @override
+  String get gfxCompatHint =>
+      'Для телефонів, де літери виглядають зламаними. Розмиття залишається, кілька ефектів спрощуються';
+
+  @override
+  String get gfxRestartTitle => 'Перезапустити Kangtu?';
+
+  @override
+  String get gfxRestartBody =>
+      'Застосунок закриється й відкриється знову, щоб змінити спосіб малювання екрана. Нічого збереженого не зникне.';
+
+  @override
+  String get gfxRestart => 'Перезапустити';
+
+  @override
+  String get webSynced => 'Оновлено змінами з іншого пристрою';
+
+  @override
+  String get webSyncedPhone => 'Зміни з телефона вже тут';
+
+  @override
+  String get webWelcomeBlurb =>
+      'Усе залишається на твоєму власному сервері. Без акаунта, без хмари, без оплати.';
+
+  @override
+  String get webOwnServer => 'Твій сервер, твої правила';
+
+  @override
+  String get webOwnServerWhy => 'Без акаунтів і без чужої хмари. Твої дані живуть там, де ти це запускаєш.';
+
+  @override
+  String get webServerSaved => 'Збережено на твоєму сервері';
+
+  @override
+  String get webServerOffline => 'Немає зв\'язку з твоїм сервером';
+
+  @override
+  String get webServerLocal => 'Збережено в цьому браузері';
+
+  @override
+  String get webServerTitle => 'Твій сервер';
+
+  @override
+  String webPhoneLast(String date) {
+    return 'Остання копія з телефона: $date';
   }
 
   @override
-  String get updateChecking => 'Checking for updates…';
+  String get webPhoneNone => 'Копій із телефона ще немає';
 
   @override
-  String get updateDownloadFailed => 'Download failed. Please try again later.';
+  String get webPhoneScan => 'Забрати з телефона';
 
   @override
-  String get updateDownloading => 'Downloading update…';
+  String get webPhoneExport => 'Надіслати на телефон';
 
   @override
-  String get updateFailed => 'Update check failed. Please try again later.';
+  String get webPhoneExportDone => 'Залишено в спільній папці. Телефон забере це під час синхронізації';
 
   @override
-  String get updateInstallHint => 'Downloaded. If prompted, allow \"install unknown apps\" to finish.';
+  String get webPhoneImported => 'Зміни з телефона вже тут';
 
   @override
-  String get updateLater => 'Later';
+  String get webPhoneNothing => 'Нічого нового з телефона';
 
   @override
-  String updateLatest(Object v) {
-    return 'You\'re on the latest version ($v)';
+  String get webPhoneHow =>
+      'Увімкни на телефоні автокопію в папку, яку синхронізуєш через Syncthing. Сервер і телефон самі забирають зміни одне одного, а об\'єднання ніколи нічого не видаляє.';
+
+  @override
+  String get webPhoneGuide => 'Як це налаштувати';
+
+  @override
+  String get webSignOut => 'Вийти';
+
+  @override
+  String get wearSyncTitle => 'Телефон';
+
+  @override
+  String get wearSyncNever => 'Ще не синхронізовано';
+
+  @override
+  String wearSyncLast(String when) {
+    return 'Синхронізовано $when';
   }
 
   @override
-  String get updateNetNote =>
-      'Checking for updates uses the network; otherwise the app stays fully offline and your data never leaves the phone.';
+  String wearSyncWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n тренування чекають відправки на телефон',
+      many: '$n тренувань чекають відправки на телефон',
+      few: '$n тренування чекають відправки на телефон',
+      one: '$n тренування чекає відправки на телефон',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get updateNow => 'Download & install';
+  String get wearSyncNow => 'Синхронізувати';
 
   @override
-  String get updateOpenPage => 'Open releases page';
+  String get wearSyncHow => 'На телефоні увімкни Налаштування › Годинник Wear OS і відкрий Kangtu на обох.';
 
   @override
-  String get updateTitle => 'Check for updates';
+  String get routinesOrder => 'Змінити порядок програм';
 
   @override
-  String get updateRetry => 'Retry';
+  String get routinesOrderHint => 'Перетягуй, щоб змінити порядок.';
 
   @override
-  String get updateChecksumFailed =>
-      'The downloaded file failed its integrity check, so it was discarded. Please use the releases page instead.';
+  String get webPhoneOff => 'Синхронізацію з телефоном на цьому сервері вимкнено';
 
   @override
-  String get updateVerifyFailed =>
-      'The downloaded file is not signed by the same key as this app; installation was refused.';
+  String get toolGroupBody => 'Тіло';
 
   @override
-  String get updateAvailableShort => 'Update available';
+  String get toolNameProtein => 'Білок';
 
   @override
-  String get appName => 'Kangtu';
+  String get toolTitleProtein => 'Білок на день';
 
   @override
-  String get updateVerifyUnavailable =>
-      'Could not verify the downloaded file signature on this device. Please download from the releases page instead.';
+  String get toolDescProtein => 'Скільки білка на день';
 
   @override
-  String get amoledHint =>
-      'True black saves power on OLED screens. Avoid long, static sessions to reduce burn-in risk.';
+  String get toolHintProtein => 'Грамів на день, розподілених на прийоми їжі';
 
   @override
-  String get cholesterolLabel => 'Cholesterol';
+  String get proteinGoalLabel => 'Ціль';
 
   @override
-  String get mealAiFlagMatched => 'Same as a food you saved';
+  String get proteinExplain =>
+      'Ґрунтується на діапазоні, щодо якого погоджується більшість досліджень для тих, хто тренується: більше, коли худнеш, щоб зберегти м\'язи. Перевищувати його безпечно, просто користі мало.';
 
   @override
-  String get mealAiNotSame => 'Not the same';
+  String get toolNameWater => 'Вода';
 
   @override
-  String get homeOrderRow => 'Order of sections';
+  String get toolTitleWater => 'Вода на день';
 
   @override
-  String get homeOrderHint => 'Hold and drag to change the order of Home.';
+  String get toolDescWater => 'Скільки пити на день';
 
   @override
-  String get homeOrderFolders => 'Shortcuts';
+  String get toolHintWater => 'Літрів на день, з їжею';
 
   @override
-  String get equipNew => 'New';
+  String get waterTrainingLabel => 'Тренування на день';
 
   @override
-  String get equipNewTitle => 'New equipment';
+  String get waterExplain =>
+      'Близько 35 мл на кілограм ваги тіла, плюс трохи за кожну хвилину тренування. У спеку пий більше.';
 
   @override
-  String get equipNewHint => 'e.g. Weight belt';
+  String get autoBackupSync => 'Синхронізувати зараз';
 
   @override
-  String get homeOrderWeekdays => 'Week checks';
+  String get autoBackupMerged => 'Зміни з інших пристроїв уже тут';
 
   @override
-  String get repsMaxTitle => 'Reps up to';
+  String get autoBackupSyncHint =>
+      'Поділися цією папкою через Syncthing, і кожен пристрій забиратиме те, що тут залишають інші. Об\'єднання ніколи нічого не видаляє.';
 
   @override
-  String get repsRangeHint => 'Long press the reps to set a range like 8-12.';
+  String get webPhoneFolder => 'Спільна папка';
 
   @override
-  String get repsRangeClear => 'Remove range';
+  String get webPhoneFolderHow =>
+      'Обирається під час встановлення сервера. Щоб змінити, задай GYMMANE_SYNC у файлі .env сервера й перезапусти його.';
 
   @override
-  String get noteLinksLabel => 'LINKS';
+  String get webPhoneOffHow =>
+      'Щоб увімкнути, прибери GYMMANE_SYNC=off з файлу .env сервера й перезапусти його.';
 
   @override
-  String get noteLinkAdd => 'Add link';
+  String webPhoneDevices(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Синхронізовано $n телефону',
+      many: 'Синхронізовано $n телефонів',
+      few: 'Синхронізовано $n телефони',
+      one: 'Синхронізовано $n телефон',
+      zero: 'Жоден телефон ще не синхронізувався',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get noteLinkEdit => 'Edit link';
+  String webPhoneError(String error) {
+    return 'Не вдалося прочитати папку: $error';
+  }
 
   @override
-  String get noteLinkNameHint => 'Name';
+  String get duplicateExercise => 'Дублювати';
 
   @override
-  String get noteLinkUrlHint => 'Web address';
+  String exerciseCopyName(String name) {
+    return '$name (копія)';
+  }
 
   @override
-  String get noteLinkInvalid => 'That address doesn\'t look right';
+  String get foodAiRow => 'Fill in with an AI';
+
+  @override
+  String get foodAiRowHint => 'From a label, a screenshot or a link';
+
+  @override
+  String get foodAiTitle => 'Food with AI';
+
+  @override
+  String get foodAiHow =>
+      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+
+  @override
+  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+
+  @override
+  String get foodAiFill => 'Fill in the food';
+
+  @override
+  String get foodAiFilled => 'Food filled in';
+
+  @override
+  String get foodAiFilledHint => 'Check the values before saving';
+
+  @override
+  String get fastAdd => 'Add a past fast';
+
+  @override
+  String get fastAddTitle => 'Add a fast';
+
+  @override
+  String get fastEditTitle => 'Edit fast';
+
+  @override
+  String get fastStartRow => 'Start';
+
+  @override
+  String get fastEndRow => 'End';
+
+  @override
+  String get fastEndedAt => 'When did you end it?';
+
+  @override
+  String fastLasted(String time) {
+    return 'Lasted $time';
+  }
+
+  @override
+  String get fastErrFuture => 'The end can\'t be later than now';
+
+  @override
+  String get fastErrOrder => 'The end has to come after the start';
+
+  @override
+  String get fastErrShort => 'A fast lasts at least 10 minutes';
+
+  @override
+  String get fastErrOverlap => 'It overlaps another fast';
+
+  @override
+  String get fastSaved => 'Fast saved';
+
+  @override
+  String get fastAdjust => 'Adjust';
+
+  @override
+  String get keepCounting => 'Рахувати далі';
+
+  @override
+  String get keepCountingHint => 'Сигналить на твоєму часі й іде далі, доки не зупиниш';
+
+  @override
+  String get holdOvertime => 'Понад час';
+
+  @override
+  String get pairSetting => 'Пара гантелей';
+
+  @override
+  String get pairSettingHint => 'Записуй вагу однієї. Обсяг рахує обидві.';
+
+  @override
+  String get helpCommon => 'Часті питання';
+
+  @override
+  String get helpQuestions => 'Питання';
+
+  @override
+  String get helpNoResults => 'Нічого не знайдено. Спробуй інше слово';
+
+  @override
+  String get helpLbQ => 'Чи можна використовувати фунти лише для однієї вправи?';
+
+  @override
+  String helpLbA(String option) {
+    return 'Так. Під час тренування відкрий меню ⋯ вправи й вибери «$option».';
+  }
+
+  @override
+  String get helpSupersetQ => 'Як зробити суперсет?';
+
+  @override
+  String get helpSupersetA => 'У редакторі програми натисни на зв’язок між двома вправами, щоб поєднати їх.';
+
+  @override
+  String get helpRangeQ => 'Як задати діапазон повторень, наприклад 8-12?';
+
+  @override
+  String get helpRangeA => 'У редакторі програми затисни повторення.';
+
+  @override
+  String get helpRestQ => 'Чи може кожна вправа мати свій відпочинок?';
+
+  @override
+  String helpRestA(String settings, String rest, String section) {
+    return 'Так: відкрий вправу › $settings › $rest. Відпочинок за замовчуванням у Налаштуваннях › $section.';
+  }
+
+  @override
+  String get helpSidesQ => 'Як записувати ліву й праву сторону окремо?';
+
+  @override
+  String helpSidesA(String settings, String sides) {
+    return 'Відкрий вправу › $settings › $sides.';
+  }
+
+  @override
+  String get helpPairQ => 'Гантелі: записувати одну чи обидві?';
+
+  @override
+  String helpPairA(String pair) {
+    return 'Одну. Увімкни «$pair» у налаштуваннях вправи, і обсяг порахує обидві.';
+  }
+
+  @override
+  String get helpKeepQ => 'Чи може підхід на час тривати довше?';
+
+  @override
+  String helpKeepA(String keep) {
+    return 'Так: увімкни «$keep» у налаштуваннях вправи. Сигналить на твоєму часі й рахує далі, доки не зупиниш.';
+  }
+
+  @override
+  String get helpDayOffQ => 'Як позначити день відпочинку, хвороби чи подорожі?';
+
+  @override
+  String get helpDayOffA =>
+      'На головній затисни день у своєму тижні. Серія й нагадування його не чіпатимуть.';
+
+  @override
+  String get helpImportQ => 'Чи можна перенести тренування з Hevy, Strong або іншого застосунку?';
+
+  @override
+  String helpImportA(String section, String row) {
+    return 'Так: Налаштування › $section › $row. Також читає FitNotes, Fitbod, JEFIT, StrongLifts, Liftosaur і Lyfta.';
+  }
+
+  @override
+  String get helpPhoneQ => 'Як перенести дані на новий телефон?';
+
+  @override
+  String helpPhoneA(String section, String import) {
+    return 'Експортуй копію в Налаштуваннях › $section і відкрий її на новому телефоні через «$import».';
+  }
+
+  @override
+  String get helpSlowQ => 'Застосунок гальмує на моєму телефоні';
+
+  @override
+  String helpSlowA(String section, String perf, String lite) {
+    return 'Налаштування › $section › $perf › $lite. Це вимикає розмиття, найважчу частину.';
+  }
+
+  @override
+  String get helpStreakQ => 'Why did my streak break?';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › $section › $row so only your weekly goal counts.';
+  }
+
+  @override
+  String get helpPlatesQ => 'Скільки млинців вішати на гриф?';
+
+  @override
+  String helpPlatesA(String tool, String places) {
+    return 'Використай «$tool» в Інструментах. Млинці й гриф твого залу задаються в «$places».';
+  }
+
+  @override
+  String get helpRaceQ => 'Як порівняти себе з минулим тренуванням?';
+
+  @override
+  String helpRaceA(String race) {
+    return 'Під час тренування натисни на плашку зверху: «$race».';
+  }
+
+  @override
+  String get helpFastQ => 'Я забув завершити голодування';
+
+  @override
+  String helpFastA(String adjust) {
+    return 'Заверши його й натисни «$adjust» у сповіщенні або натисни на голодування у вікні голодування, щоб змінити час.';
+  }
+
+  @override
+  String get helpGo => 'Показати';
+
+  @override
+  String get helpHomeOrderQ => 'Чи можна змінити порядок на головній?';
+
+  @override
+  String helpHomeOrderA(String section, String row) {
+    return 'Так: Налаштування › $section › «$row». Затисни й перетягуй розділи або вимкни ті, якими не користуєшся.';
+  }
+
+  @override
+  String get helpCustomQ => 'Чи можна створити свою вправу?';
+
+  @override
+  String helpCustomA(String button) {
+    return 'Так: у Вправах натисни «$button». Обираєш назву, м’язи й інвентар, і вона працює як будь-яка інша.';
+  }
+
+  @override
+  String get helpWarmupQ => 'Чи може застосунок сам додати розминкові підходи?';
+
+  @override
+  String helpWarmupA(String settings, String warm, String tool) {
+    return 'Так: відкрий вправу › $settings › «$warm». Щоб порахувати вручну, використай «$tool» в Інструментах.';
+  }
+
+  @override
+  String get helpPassQ => 'Чи можна зберігати картку залу в застосунку?';
+
+  @override
+  String helpPassA(String row, String section) {
+    return 'Так: «$row» у Налаштуваннях › $section. Показує штрихкод або QR-код для входу.';
+  }
+
+  @override
+  String get helpStepsQ => 'Чому я не бачу свої кроки?';
+
+  @override
+  String helpStepsA(String row, String section) {
+    return 'Кроки беруться з Health Connect, який є в Android 14 і новіших. На старих телефонах його немає. Якщо він у тебе є, увімкни «$row» у Налаштуваннях › $section.';
+  }
+
+  @override
+  String get helpNfcQ => 'Чи можна почати тренування дотиком телефона?';
+
+  @override
+  String helpNfcA(String row, String section) {
+    return 'Так, з NFC-міткою: «$row» у Налаштуваннях › $section. Наклей її в залі, і дотик відкриє сьогоднішнє тренування.';
+  }
+
+  @override
+  String get helpCleanQ => 'Як зробити екран Харчування чистішим?';
+
+  @override
+  String helpCleanA(String button) {
+    return 'У Харчуванні натисни кнопку з повзунками зверху («$button») і вимкни те, що не відстежуєш.';
+  }
+
+  @override
+  String alsoWorksMuscles(String muscles) {
+    return 'Також працюють $muscles';
+  }
+
+  @override
+  String get wearSyncAllow => 'Дозволити Bluetooth';
+
+  @override
+  String get wearSyncSearching => 'Шукаю телефон…';
+
+  @override
+  String get wearSyncNotFound => 'Телефон не знайдено';
+
+  @override
+  String get wearSyncBluetoothOff => 'Bluetooth вимкнено';
+
+  @override
+  String get watchRow => 'Годинник Wear OS';
+
+  @override
+  String get watchTitle => 'Годинник Wear OS';
+
+  @override
+  String get watchSubtitle => 'Програми на зап’ясті, тренування назад на телефоні';
+
+  @override
+  String get watchPoint1 => 'Встанови Kangtu на годинник';
+
+  @override
+  String get watchPoint1Body =>
+      'Це той самий застосунок, що й на телефоні. Натисни, щоб відкрити інструкцію зі встановлення.';
+
+  @override
+  String get watchPoint2 => 'Відкрий Kangtu на обох';
+
+  @override
+  String get watchPoint2Body =>
+      'Вони синхронізуються самі через Bluetooth, який уже з’єднує телефон і годинник. Без інтернету.';
+
+  @override
+  String get watchPoint3 => 'Тренуйся з годинником';
+
+  @override
+  String get watchPoint3Body =>
+      'Те, що робиш на годиннику, потрапляє на телефон, коли обидва знову будуть відкриті.';
+
+  @override
+  String get watchUse => 'Синхронізація з годинником';
+
+  @override
+  String get watchUseHint => 'Лише якщо маєш годинник. Попросить доступ до Bluetooth';
+
+  @override
+  String get watchTurnOnBluetooth => 'Увімкнути Bluetooth';
+
+  @override
+  String get watchSyncNow => 'Синхронізувати';
+
+  @override
+  String get watchSearching => 'Шукаю годинник…';
+
+  @override
+  String get watchSearchingHint => 'Відкрий Kangtu на годиннику, якщо ще не відкрито.';
+
+  @override
+  String get watchBluetoothOff => 'Bluetooth вимкнено.';
+
+  @override
+  String get watchNotFound => 'Годинник не знайдено. Відкрий на ньому Kangtu і спробуй ще раз.';
+
+  @override
+  String get watchNever => 'Ще не синхронізовано.';
+
+  @override
+  String watchLast(String when) {
+    return 'Синхронізовано $when.';
+  }
+
+  @override
+  String watchLastWith(String name, String when) {
+    return 'Синхронізовано з $name $when.';
+  }
+
+  @override
+  String get watchTip => 'Бета: ще перевірено не на всіх годинниках. Якщо не працює, напиши на GitHub.';
+
+  @override
+  String get mineralsTracker => 'Iron and potassium';
+
+  @override
+  String get ironLabel => 'Iron';
+
+  @override
+  String get potassiumLabel => 'Potassium';
+
+  @override
+  String mineralsCoverage(int known, int total) {
+    return '$known of $total foods today have iron and potassium';
+  }
+
+  @override
+  String get mineralsHint =>
+      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+
+  @override
+  String get qsRow => 'Плитки у швидких налаштуваннях';
+
+  @override
+  String get qsRowHint => 'Сьогоднішнє тренування або абонемент, з верхньої панелі';
+
+  @override
+  String get qsTitle => 'Плитки у швидких налаштуваннях';
+
+  @override
+  String get qsSubtitle =>
+      'Опустіть швидкі налаштування й потрапляйте туди одним дотиком, не шукаючи застосунок';
+
+  @override
+  String get qsToday => 'Тренування на сьогодні';
+
+  @override
+  String get qsTodayHint => 'Як NFC-наліпка: відкриває те, що заплановано на сьогодні';
+
+  @override
+  String get qsPass => 'Абонемент у зал';
+
+  @override
+  String qsPassHint(String name) {
+    return 'Відкриває $name, щоб прикласти його на вході';
+  }
+
+  @override
+  String get qsPassNone => 'Спочатку додайте абонемент у зал';
+
+  @override
+  String get qsRest => 'День відпочинку';
+
+  @override
+  String get qsAdd => 'Додати';
+
+  @override
+  String get qsAdded => 'Додано';
+
+  @override
+  String get qsManual =>
+      'Опустіть панель швидких налаштувань, торкніться олівця й перетягніть плитку Kangtu до своїх.';
+
+  @override
+  String get qsPassUse => 'Відкривати зі швидких налаштувань';
+
+  @override
+  String get qsPassUseHint => 'Плитка у швидких налаштуваннях відкриває цей абонемент';
+
+  @override
+  String get measureAbdomen => 'Живіт';
+
+  @override
+  String get bfNeckBelow => 'Шия (під кадиком)';
+
+  @override
+  String get bfAbdomen => 'Живіт (на рівні пупка)';
+
+  @override
+  String get bfWaistNarrow => 'Талія (найвужче місце)';
+
+  @override
+  String get bfHipWide => 'Стегна (найширше місце)';
+
+  @override
+  String get measureBp => 'Тиск';
+
+  @override
+  String get measureLeft => 'Ліва';
+
+  @override
+  String get measureRight => 'Права';
+
+  @override
+  String get measureLeftShort => 'Л';
+
+  @override
+  String get measureRightShort => 'П';
+
+  @override
+  String get measureOneValue => 'Одне значення';
+
+  @override
+  String get measureNoteHint => 'Нотатка (необов’язково)';
+
+  @override
+  String get bpHigh => 'Систолічний';
+
+  @override
+  String get bpLow => 'Діастолічний';
+
+  @override
+  String get bpPulse => 'Пульс';
+
+  @override
+  String get bpPulseAdd => '+ Пульс';
+
+  @override
+  String get autoHold => 'Пов\'язувати підходи на час';
+
+  @override
+  String get autoHoldHint => 'Після відпочинку наступний підхід на час почнеться сам';
+
+  @override
+  String get recoveryTitle => 'Відновлення';
+
+  @override
+  String get recoverySettingHint => 'Сауна, холод і дихання окремо від силових';
+
+  @override
+  String get recoveryKindSauna => 'Сауна';
+
+  @override
+  String get recoveryKindCold => 'Холодна ванна';
+
+  @override
+  String get recoveryKindContrast => 'Контраст';
+
+  @override
+  String get recoveryKindBreath => 'Дихання';
+
+  @override
+  String get recoveryDescSauna => 'Час, жар і заходи';
+
+  @override
+  String get recoveryDescCold => 'Крижана ванна або холодний душ';
+
+  @override
+  String get recoveryDescContrast => 'Жар і холод, захід за заходом';
+
+  @override
+  String get recoveryDescBreath => 'З підказками, щоб усе сповільнити';
+
+  @override
+  String get recoveryThisWeek => 'Цього тижня';
+
+  @override
+  String get recoveryHeat => 'Жар';
+
+  @override
+  String get recoveryCold => 'Холод';
+
+  @override
+  String get recoveryLog => 'Записати';
+
+  @override
+  String get recoveryRecent => 'Останні';
+
+  @override
+  String get recoveryEmpty =>
+      'Поки нічого. Запиши сауну, холодну ванну або кілька хвилин дихання: це зберігається окремо від тренувань.';
+
+  @override
+  String get recoveryMinutes => 'Хвилини';
+
+  @override
+  String get recoveryTemp => 'Температура';
+
+  @override
+  String get recoveryRounds => 'Заходи';
+
+  @override
+  String get recoveryAdd => 'Додати';
+
+  @override
+  String get recoveryNoteHint => 'Як відчуття? (необов\'язково)';
+
+  @override
+  String get recoveryTimer => 'Засікти час';
+
+  @override
+  String get recoveryTimerStop => 'Стоп';
+
+  @override
+  String get recoveryDeleteTitle => 'Видалити цей запис?';
+
+  @override
+  String recoveryRoundsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n заходів',
+      few: '$n заходи',
+      one: '$n захід',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recoveryHomeDetail(int min) {
+    return '$min хв цього тижня';
+  }
+
+  @override
+  String get breathIn => 'Вдих';
+
+  @override
+  String get breathHold => 'Затримка';
+
+  @override
+  String get breathOut => 'Видих';
+
+  @override
+  String get breathRest => 'Пауза';
+
+  @override
+  String get breathBox => 'Квадрат';
+
+  @override
+  String get breathRelax => 'Розслаблення';
+
+  @override
+  String get breathEven => 'Рівне';
+
+  @override
+  String get breathStart => 'Почати';
+
+  @override
+  String get breathAgain => 'Ще раз';
+
+  @override
+  String get breathDone => 'Готово';
+
+  @override
+  String get mealAiNoData => 'The AI answered in words, with no data';
+
+  @override
+  String get mealAiNoDataHint =>
+      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+
+  @override
+  String get mealAiCutOff => 'The answer got cut off';
+
+  @override
+  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+
+  @override
+  String get recoveryGoal => 'Ціль';
+
+  @override
+  String get recoveryRest => 'Відпочинок';
+
+  @override
+  String get recoveryStart => 'Запустити таймер';
+
+  @override
+  String get recoveryJustLog => 'Записати без таймера';
+
+  @override
+  String get recoveryWhen => 'When';
+
+  @override
+  String get recoveryWhenHelp => 'When was the session?';
+
+  @override
+  String get recoveryErrFuture => 'That time hasn\'t come yet';
+
+  @override
+  String recoveryRoundOf(int n, int total) {
+    return 'Захід $n з $total';
+  }
+
+  @override
+  String get recoveryPause => 'Пауза';
+
+  @override
+  String get recoveryResume => 'Продовжити';
+
+  @override
+  String get recoveryNext => 'Далі';
+
+  @override
+  String get recoveryFinish => 'Завершити';
+
+  @override
+  String get recoveryOvertime => 'Понад';
+
+  @override
+  String get recoveryFeel => 'Як відчуття?';
+
+  @override
+  String get recoveryFeelLow => 'Гірше';
+
+  @override
+  String get recoveryFeelHigh => 'Краще';
+
+  @override
+  String get recoveryGoalHeat => 'Ціль за жаром (хвилин на тиждень)';
+
+  @override
+  String get recoveryGoalCold => 'Ціль за холодом (хвилин на тиждень)';
+
+  @override
+  String recoveryOfGoal(int min) {
+    return 'з $min хв цього тижня';
+  }
+
+  @override
+  String recoveryBestCold(String time) {
+    return 'Найдовший холод: $time';
+  }
+
+  @override
+  String recoveryBestHold(String time) {
+    return 'Найдовша затримка: $time';
+  }
+
+  @override
+  String get recoveryMobility => 'Мобільність і розтяжка';
+
+  @override
+  String get recoveryMobilityHint => 'Відкрити розтяжку в бібліотеці';
+
+  @override
+  String get recoveryTipTitle => 'Перед початком';
+
+  @override
+  String get recoveryTipBody =>
+      'Пий воду, виходь, якщо паморочиться голова, і ніколи не роби сильний холод наодинці. Якщо маєш проблеми з серцем чи тиском, спершу запитай лікаря.';
+
+  @override
+  String get recoveryTipOk => 'Зрозуміло';
+
+  @override
+  String get breathRetention => 'Затримка';
+
+  @override
+  String breathRetentionHow(int breaths, int rounds) {
+    return '$breaths глибоких вдихів, потім видихни й тримай, поки комфортно. $rounds заходів.';
+  }
+
+  @override
+  String get breathRetentionSafe => 'Сидячи або лежачи, ніколи у воді чи за кермом.';
+
+  @override
+  String get breathFast => 'Дихай глибоко';
+
+  @override
+  String get breathHoldOut => 'Видихни й тримай';
+
+  @override
+  String get breathRelease => 'Дихай';
+
+  @override
+  String get breathRecover => 'Вдихни й тримай';
+
+  @override
+  String get bodyLoadSetting => 'Враховувати свою вагу';
+
+  @override
+  String get bodyLoadSettingHint =>
+      'Обсяг рахує твою вагу цього дня плюс додаткову вагу (мінус допомогу у вправах з підтримкою). Рекорди й далі рахують додаткову вагу.';
+
+  @override
+  String get lengthUnitsLabel => 'Заміри тіла';
+
+  @override
+  String get workoutFullView => 'Повний вигляд';
+
+  @override
+  String routineRepeatTag(int n, int total) {
+    return 'Блок $n з $total';
+  }
+
+  @override
+  String get routineAddAgain => 'Додати ще раз';
+
+  @override
+  String get routineAddAgainHint => 'Зробити ще раз пізніше в цьому тренуванні, зі своїми підходами';
+
+  @override
+  String get routineAddedAgain => 'Додано ще раз у кінець';
+
+  @override
+  String get routineAddedAgainHint => 'Перетягни туди, де ти його робиш';
+
+  @override
+  String get restGlowSetting => 'Світло наприкінці відпочинку';
+
+  @override
+  String get restGlowHint =>
+      'Краї екрана світяться, коли відпочинок закінчився, щоб ти помітив це, навіть якщо не чуєш сигналу';
+
+  @override
+  String bodyweightRatio(String x) {
+    return 'Твій розрахунковий 1ПМ — $x× твоєї ваги';
+  }
+
+  @override
+  String get healthAddReading => 'Додати замір';
+
+  @override
+  String get healthFromYours => 'З Health Connect і твоїх замірів · останні 30 днів';
+
+  @override
+  String get reportKindSummary => 'Підсумок';
+
+  @override
+  String get reportKindSummaryHint => 'Період з першого погляду: підсумки, рекорди й середні';
+
+  @override
+  String get reportKindTraining => 'Тренування';
+
+  @override
+  String get reportKindTrainingHint => 'Для тренера: кожне тренування з підходами, RPE і нотатками';
+
+  @override
+  String get reportKindNutrition => 'Харчування';
+
+  @override
+  String get reportKindNutritionHint => 'Для дієтолога: цілі, підсумки за день і кожен прийом їжі';
+
+  @override
+  String get reportKindFull => 'Усе';
+
+  @override
+  String get reportKindFullHint => 'Тренування, харчування, тіло й здоров\'я по днях';
+
+  @override
+  String get reportKindFullNoFoodHint => 'Тренування, тіло й здоров\'я по днях';
+
+  @override
+  String get reportKickerTraining => 'ДОКЛАДНИЙ ЗВІТ ПРО ТРЕНУВАННЯ';
+
+  @override
+  String get reportKickerNutrition => 'ЗВІТ ПРО ХАРЧУВАННЯ';
+
+  @override
+  String get reportKickerFull => 'ПОВНИЙ ЗВІТ';
+
+  @override
+  String get reportWorkoutLog => 'Журнал тренувань';
+
+  @override
+  String get reportFoodLog => 'Журнал харчування';
+
+  @override
+  String get reportDayByDay => 'По днях';
+
+  @override
+  String get reportGoalsLabel => 'Ціль на день';
+
+  @override
+  String get reportGoalsRest => 'Ціль у дні відпочинку';
+
+  @override
+  String get reportKcalOnTarget => 'Дні в межах 10 % від цілі за калоріями';
+
+  @override
+  String get reportProteinMet => 'Дні з виконаною ціллю з білка';
+
+  @override
+  String get reportDailyTotals => 'Підсумки за день';
+
+  @override
+  String get reportDateCol => 'ДАТА';
+
+  @override
+  String reportReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n замірів',
+      few: '$n заміри',
+      one: '$n замір',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportHealthAvg => 'Здоров\'я · середнє за день';
+
+  @override
+  String get reportBodyHealth => 'Тіло й здоров\'я';
+
+  @override
+  String get reportCopyMarkdown => 'Копіювати як Markdown';
+
+  @override
+  String reportDetailCap(int n) {
+    return 'Докладні звіти охоплюють до $n днів, закінчуючи останнім обраним днем.';
+  }
+
+  @override
+  String get nutritionCopyDay => 'Копіювати день';
+
+  @override
+  String get nutritionCopyFood => 'Лише їжа';
+
+  @override
+  String get nutritionCopyFoodHint => 'Прийоми їжі, продукти, калорії та макро';
+
+  @override
+  String get nutritionCopyAll => 'Увесь день';
+
+  @override
+  String get nutritionCopyAllHint => 'А також тренування, вага й дані про здоров\'я';
+
+  @override
+  String get routineGroupHint => 'Група — це папка для сортування програм. Вправи залишаються в програмі.';
+
+  @override
+  String get ramadanSuhoor => 'Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanMode => 'Ramadan mode';
+
+  @override
+  String get ramadanModeHint =>
+      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+
+  @override
+  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+
+  @override
+  String ramadanDay(int n) {
+    return 'Ramadan · day $n';
+  }
+
+  @override
+  String get ramadanUntilIftar => 'Until iftar';
+
+  @override
+  String get ramadanEatWindow => 'You can eat';
+
+  @override
+  String ramadanIftarAt(String time) {
+    return 'Iftar at $time';
+  }
+
+  @override
+  String ramadanSuhoorUntil(String time) {
+    return 'Suhoor until $time';
+  }
+
+  @override
+  String get ramadanSkippedToday => 'Not fasting today';
+
+  @override
+  String get ramadanSkippedHint => 'It counts as a day to make up';
+
+  @override
+  String ramadanFasted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanOwed(int n) {
+    return '$n to make up';
+  }
+
+  @override
+  String get ramadanSkip => 'Not fasting today';
+
+  @override
+  String get ramadanSkipUndo => 'Fasting today';
+
+  @override
+  String get ramadanRestart => 'Start a new Ramadan';
+
+  @override
+  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+
+  @override
+  String get trendFullView => 'Повний вигляд';
+
+  @override
+  String get trendTop => 'Найважчий підхід';
+
+  @override
+  String get trendTopAssisted => 'Найменше допомоги';
+
+  @override
+  String get trendReps => 'Найбільше повторень';
+
+  @override
+  String get trendVolume => 'Обсяг';
+
+  @override
+  String get trendTotalReps => 'Усього повторень';
+
+  @override
+  String get trendSlope => 'Тренд';
+
+  @override
+  String get trendFlat => 'Стабільно';
+
+  @override
+  String trendUpMonth(String v) {
+    return 'Зростання приблизно на $v на місяць';
+  }
+
+  @override
+  String trendDownMonth(String v) {
+    return 'Спад приблизно на $v на місяць';
+  }
+
+  @override
+  String trendUpWeek(String v) {
+    return 'Зростання приблизно на $v на тиждень';
+  }
+
+  @override
+  String trendDownWeek(String v) {
+    return 'Спад приблизно на $v на тиждень';
+  }
+
+  @override
+  String get trendFlatLine => 'Стабільно за цей період';
+
+  @override
+  String trendPerMonth(String v) {
+    return '$v/міс';
+  }
+
+  @override
+  String trendPerWeek(String v) {
+    return '$v/тиж';
+  }
+
+  @override
+  String get trendLineHint => 'Пунктир — це твій тренд. Проведи по графіку, щоб побачити кожен день.';
+
+  @override
+  String get trendNeedMore => 'Запиши це ще кілька разів за період, щоб побачити тренд.';
+
+  @override
+  String get muscleGoalsHint =>
+      'Скільки важких підходів ти хочеш на кожен м\'яз. Обери рівень для всіх, потім налаштуй окремі м\'язи.';
+
+  @override
+  String get muscleGoalsAll => 'Усі м\'язи';
+
+  @override
+  String get muscleLevelKeep => 'Підтримка';
+
+  @override
+  String get muscleLevelLight => 'Легкий';
+
+  @override
+  String get muscleLevelStandard => 'Стандарт';
+
+  @override
+  String get muscleLevelHigh => 'Високий';
+
+  @override
+  String get muscleLevelMax => 'Дуже високий';
+
+  @override
+  String get muscleGoalsWeek => 'На тиждень';
+
+  @override
+  String get muscleGoalsMonth => 'На місяць';
+
+  @override
+  String get muscleGoalOff => 'Не треную';
+
+  @override
+  String get muscleGoalReset => 'Як у всіх';
+
+  @override
+  String get muscleGoalsEdit => 'Цілі';
+
+  @override
+  String muscleOfGoal(String done, String goal) {
+    return '$done з $goal';
+  }
+
+  @override
+  String muscleGoalsMet(int n, int total) {
+    return '$n з $total м\'язів у цілі';
+  }
+
+  @override
+  String get addMusclesWidget => 'Додати віджет підходів за м\'язами';
+
+  @override
+  String get widgetHintMuscles => 'Твої підходи за тиждень для кожного м\'яза, списком';
+
+  @override
+  String get bodyShareSetting => 'Частка ваги тіла';
+
+  @override
+  String get bodyShareHint =>
+      'Яку частину ваги ти рухаєш. Віджимання близько 65 %, підтягування й присідання 100 %.';
+
+  @override
+  String bodyShareCustom(int percent) {
+    return 'Своє значення · торкнись, щоб повернути $percent %';
+  }
+
+  @override
+  String get recoveryAdjust => 'Налаштувати';
+
+  @override
+  String get recoverySpeedTitle => 'Твоє відновлення';
+
+  @override
+  String get recoverySpeedHint => 'Якщо карта каже, що м\'яз готовий, а він ще болить, обери Повільно.';
+
+  @override
+  String get recoverySpeedLabel => 'Як швидко ти відновлюєшся';
+
+  @override
+  String get recoverySpeedFast => 'Швидко';
+
+  @override
+  String get recoverySpeedNormal => 'Нормально';
+
+  @override
+  String get recoverySpeedSlow => 'Повільно';
+
+  @override
+  String get recoveryHowItWorks =>
+      'Враховується кожен підхід із повтореннями, наскільки важким він був для тебе (порівняно з твоїм найкращим результатом у вправі) і записане зусилля: підхід до відмови втомлює більше, ніж із 3 повтореннями в запасі, а довге тренування минає довше.';
+
+  @override
+  String get trendChange => 'Зміна за період';
+
+  @override
+  String get trendCount => 'Записи';
+
+  @override
+  String get trendLow => 'Мінімум';
+
+  @override
+  String get dayTapHint => 'Торкнись вправи або часу, щоб виправити.';
+
+  @override
+  String get forgotEndTitle => 'Забув завершити?';
+
+  @override
+  String forgotEndBody(String time) {
+    return 'Твій останній підхід був о $time. Якщо ти закінчив тоді, заверши тренування в цей час, щоб тривалість була правильною.';
+  }
+
+  @override
+  String forgotEndAction(String time) {
+    return 'Завершити о $time';
+  }
+
+  @override
+  String get suppProgressTitle => 'Supplement streak';
+
+  @override
+  String get suppProgressAll => 'All supplements';
+
+  @override
+  String get suppStreakNow => 'Streak';
+
+  @override
+  String get suppStreakBest => 'Best streak';
+
+  @override
+  String get suppThisMonth => 'This month';
+
+  @override
+  String suppDaysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get suppLegendAll => 'All taken';
+
+  @override
+  String get suppLegendSome => 'Some';
+
+  @override
+  String get suppLegendNone => 'Missed';
+
+  @override
+  String get suppEachOne => 'Each one, last 30 days';
+
+  @override
+  String get suppSince => 'Taking it since';
+
+  @override
+  String get suppTotalTakes => 'Times taken';
+
+  @override
+  String get suppLast30 => 'Last 30 days';
+
+  @override
+  String get suppNotDueYet => 'Nothing due yet';
+
+  @override
+  String get scanRow => 'Scan a barcode';
+
+  @override
+  String get scanRowHint => 'With Kangtu Scanner';
+
+  @override
+  String get scannerTitle => 'Kangtu Scanner';
+
+  @override
+  String get scannerKicker => 'Community app · not part of Kangtu';
+
+  @override
+  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+
+  @override
+  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+
+  @override
+  String get scannerGet => 'Get Kangtu Scanner';
+
+  @override
+  String get routeDistanceCaps => 'DISTANCE';
+
+  @override
+  String get routeSplits => 'Splits';
+
+  @override
+  String get routePaceCaps => 'PACE';
+
+  @override
+  String get routeLabel => 'Route';
+
+  @override
+  String get routeMoving => 'Moving time';
+
+  @override
+  String get routeClimb => 'Elevation gain';
+
+  @override
+  String get routeHeart => 'Avg heart rate';
+
+  @override
+  String get routeSpeed => 'Avg speed';
+
+  @override
+  String get routeEnergy => 'Calories';
+
+  @override
+  String get routeBpm => 'bpm';
+
+  @override
+  String get routeLook => 'Route style';
+
+  @override
+  String get routeLookNormal => 'Normal';
+
+  @override
+  String get routeLook3d => '3D';
+
+  @override
+  String get routeLookLed => 'LED';
+
+  @override
+  String get routeLineColor => 'Line color';
+
+  @override
+  String get importRoute => 'Import a route';
+
+  @override
+  String get importRouteHint => 'GPX or FIT · Strava, Garmin, Komoot';
+
+  @override
+  String get routeNoneFound => 'No route in that file';
+
+  @override
+  String get routeAlreadyHere => 'Those routes were already here';
+
+  @override
+  String routesAdded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n routes added',
+      one: 'Route added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeAdd => 'Add the route';
+
+  @override
+  String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
+
+  @override
+  String get useRuler => 'Use the ruler';
+
+  @override
+  String get aiSetting => 'Features with AI';
+
+  @override
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Kangtu, JSON or CSV.';
+
+  @override
+  String get momentAddNote => 'Add a note';
+
+  @override
+  String get momentNoteTitle => 'Photo note';
+
+  @override
+  String get momentNoteHint => 'Pump, lighting, time of day…';
+
+  @override
+  String get saveChangesPickBody =>
+      'Pick the changes to keep. Next time you start the routine, it will have them.';
+
+  @override
+  String get stretchStartNow => 'Start now';
+
+  @override
+  String get stretchStartHint => 'A session with just this stretch, to log it';
+
+  @override
+  String get stretchAddToSession => 'Add to the workout';
+
+  @override
+  String get stretchAddHint => 'It goes into the workout you have open';
+
+  @override
+  String get hevyPasteRow => 'Paste a workout from Hevy';
+
+  @override
+  String get hevyPasteHint =>
+      'In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.';
+
+  @override
+  String get hevyPasteNothing => 'No sets in this text yet.';
+
+  @override
+  String get hevyImport => 'Add to history';
+
+  @override
+  String get routesBeta => 'Routes';
+
+  @override
+  String get routesBetaHint => 'Runs, rides and hikes from GPX or FIT files';
+
+  @override
+  String get routesEmpty =>
+      'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n routes', one: '1 route');
+    return '$_temp0 this month · $distance';
+  }
+
+  @override
+  String get routeBestsCaps => 'BESTS';
+
+  @override
+  String get routeRecord => 'Record';
+
+  @override
+  String get routeLongest => 'Longest';
+
+  @override
+  String routeYourBest(String time) {
+    return 'Your best $time';
+  }
+
+  @override
+  String get widgetGlassSetting => 'See-through background';
+
+  @override
+  String get widgetGlassHint =>
+      'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.';
+
+  @override
+  String get widgetOpacity => 'Opacity';
+
+  @override
+  String get saveToMyFoods => 'Save to My foods';
+
+  @override
+  String get savedToMyFoods => 'Saved to My foods';
+
+  @override
+  String get feelTitle => 'How did it go?';
+
+  @override
+  String get feelStars => 'Rating';
+
+  @override
+  String get feelStrain => 'Effort';
+
+  @override
+  String get strainLevel1 => 'Easy';
+
+  @override
+  String get strainLevel2 => 'Comfortable';
+
+  @override
+  String get strainLevel3 => 'Hard';
+
+  @override
+  String get strainLevel4 => 'Very hard';
+
+  @override
+  String get strainLevel5 => 'All out';
+
+  @override
+  String get stickerAdd => 'Add another';
+
+  @override
+  String get inYourRoutines => 'In your routines';
+
+  @override
+  String get progEffortCap => 'Max effort';
+
+  @override
+  String nextTough(String cap) {
+    return 'same weight: last time went past $cap';
+  }
+
+  @override
+  String get colorPickTitle => 'Your colour';
+
+  @override
+  String get colorPickUse => 'Use this colour';
+
+  @override
+  String get tplCalisPush => '5-level bodyweight push progression from negatives to one-arm push-ups';
+
+  @override
+  String get tplCalisPull => 'Warm-up plus 5 levels from rows and hangs to strict pull-ups';
+
+  @override
+  String get tplCalisSquat => 'Warm-up plus 5 levels from deep squats to unassisted pistol squats';
+
+  @override
+  String progLevelReadyTitle(String nextLevel) {
+    return 'Ready for $nextLevel';
+  }
+
+  @override
+  String progLevelReadyBody(String currentLevel) {
+    return 'You hit the target benchmarks in $currentLevel. Try moving up on your next session.';
+  }
+
+  @override
+  String progLevelMasteredTitle(String level) {
+    return '$level complete';
+  }
+
+  @override
+  String get progLevelMasteredBody => 'Top-level targets met. Keep building clean reps or add resistance.';
 }

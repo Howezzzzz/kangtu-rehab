@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -7,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../app/desktop.dart';
 import '../l10n/l10n.dart';
 import '../models/profile.dart';
 import '../services/food_library.dart';
@@ -28,16 +28,11 @@ import 'settings_screen.dart';
 
 const List<String> kProfileBadges = ['gold', 'blue', 'green'];
 
-/// 徽章色（规范 v1.5：**两色一底、不得引入第三组色相**）。
-/// 原为自造蓝/绿/金三色 hex，改为规范 token：brand-ink / success / accent。
-Color badgeColor(String id, [GymColors? colors]) {
-  final c = colors ?? GymColors.light;
-  return switch (id) {
-    'blue' => c.emberDeep,
-    'green' => c.success,
-    _ => c.brass,
-  };
-}
+Color badgeColor(String id) => switch (id) {
+      'blue' => const Color(0xFF4A9EEB),
+      'green' => const Color(0xFF54B979),
+      _ => const Color(0xFFE8B84B),
+    };
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -48,7 +43,10 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProviderStateMixin {
   bool _busy = false;
-  static const _reach = 210.0;
+  double get _reach {
+    final h = MediaQuery.sizeOf(context).height / 873;
+    return (210 * h * h).clamp(110.0, 210.0);
+  }
   final _scroll = ScrollController();
   final _pull = ValueNotifier<double>(0);
   late final AnimationController _back;
@@ -116,7 +114,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
       final shot = await ImagePicker()
           .pickImage(source: source, maxWidth: 1600, maxHeight: 900, imageQuality: 82);
       if (shot == null) return;
-      fit.setProfileBanner(await File(shot.path).readAsBytes());
+      fit.setProfileBanner(await shot.readAsBytes());
     } catch (_) {
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -175,9 +173,11 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
               const SizedBox(height: 6),
               Rise(index: 0, child: _pills(gc)),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 26, 20, 110),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                padding: DesktopScope.of(context)
+                    ? const EdgeInsets.fromLTRB(32, 26, 32, 48)
+                    : const EdgeInsets.fromLTRB(20, 26, 20, 110),
+                child: _boxes(
+                  context,
                   children: [
                     if (fit.gamification) ...[
                       Rise(
@@ -190,15 +190,18 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                       ),
                       const SizedBox(height: 30),
                     ],
-                    Rise(
-                      index: 2,
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                        _heading(gc, t.snapshots,
-                            count: fit.momentCount > 0 ? '${fit.momentCount}' : null,
-                            onMore: fit.momentCount > 0 ? fit.goMoments : null),
-                        const SizedBox(height: 16),
-                        _photoCards(gc),
-                      ]),
+                    _photosTile(
+                      context,
+                      Rise(
+                        index: 2,
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                          _heading(gc, t.snapshots,
+                              count: fit.momentCount > 0 ? '${fit.momentCount}' : null,
+                              onMore: fit.momentCount > 0 ? fit.goMoments : null),
+                          const SizedBox(height: 16),
+                          _photoCards(context, gc),
+                        ]),
+                      ),
                     ),
                     const SizedBox(height: 30),
                     if (fit.passOn) ...[
@@ -273,6 +276,23 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           ]);
         },
       ),
+    );
+  }
+
+  Widget _photosTile(BuildContext context, Widget tile) =>
+      DesktopScope.of(context) && fit.gamification && MediaQuery.sizeOf(context).width >= 1350
+          ? FlowSlot(lift: 44, child: tile)
+          : tile;
+
+  Widget _boxes(BuildContext context, {required List<Widget> children}) {
+    if (!DesktopScope.of(context)) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+    }
+    return CardFlow(
+      minColumn: 370,
+      maxColumns: 2,
+      gap: 30,
+      children: [for (final c in children) if (c is! SizedBox) c],
     );
   }
 
@@ -505,7 +525,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: dark
-                    ? [gc.backdrop, gc.bgRaised]
+                    ? [Color.lerp(gc.bg, Colors.black, 0.5)!, Color.lerp(gc.bg, gc.bgRaised, 0.4)!]
                     : [gc.bgRaised2, gc.bg],
               ),
             ),
@@ -541,6 +561,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     return SizedBox(
       height: 36,
       child: ListView.separated(
+        key: const PageStorageKey('h-profile_screen-561'),
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         itemCount: cells.length,
@@ -569,9 +590,13 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
 
   static const _turns = [-0.06, 0.045, -0.03, 0.055];
 
-  Widget _photoCards(GymColors gc) {
+  Widget _photoCards(BuildContext context, GymColors gc) {
+    return LayoutBuilder(builder: (context, outer) => _photoFan(gc, DesktopScope.of(context) && outer.maxWidth < 640));
+  }
+
+  Widget _photoFan(GymColors gc, bool big) {
     final shots = fit.momentsNewest.take(4).map((m) => m.file).toList();
-    const w = 104.0, h = 136.0;
+    final w = big ? 168.0 : 104.0, h = big ? 222.0 : 136.0;
     return Semantics(
       button: true,
       label: shots.isEmpty ? t.addPhoto : t.photosCard,
@@ -583,12 +608,13 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           child: LayoutBuilder(builder: (context, box) {
             const n = 4;
             final step = math.min(w * 0.8, (box.maxWidth - w) / (n - 1));
+            final pad = math.max(0.0, (box.maxWidth - w - step * (n - 1)) / 2);
             return Stack(
               clipBehavior: Clip.none,
               children: [
                 for (var i = 0; i < n; i++)
                   Positioned(
-                    left: i * step,
+                    left: pad + i * step,
                     top: i.isOdd ? 12 : 6,
                     width: w,
                     height: h,
@@ -742,11 +768,21 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
               if (p <= 0) return Opacity(opacity: 1 - gone, child: child);
               final sigma = 14 * p;
               final zoomed = Transform.scale(scale: 1 + 0.35 * p, alignment: Alignment.topCenter, child: child);
+              final edge = math.max(0.45 * Curves.easeOutCubic.transform(p), 0.001);
               return Opacity(
                 opacity: ((1 - gone) * (1 - p)).clamp(0.0, 1.0),
-                child: blurEffects
-                    ? ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma), child: zoomed)
-                    : zoomed,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: const [Color(0x00000000), Color(0x8C000000), Color(0xFF000000)],
+                    stops: [0, edge * 0.55, edge],
+                  ).createShader(rect),
+                  child: blurEffects
+                      ? ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma), child: zoomed)
+                      : zoomed,
+                ),
               );
             },
             child: GestureDetector(
@@ -905,7 +941,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
         ),
         if (p.badge.isNotEmpty) ...[
           const SizedBox(width: 5),
-          Icon(PhosphorIconsFill.sealCheck, size: 14, color: badgeColor(p.badge, gc), textDirection: TextDirection.ltr),
+          Icon(PhosphorIconsFill.sealCheck, size: 14, color: badgeColor(p.badge), textDirection: TextDirection.ltr),
         ],
       ],
     );
@@ -926,7 +962,7 @@ class _ProfileHeader extends SliverPersistentHeaderDelegate {
             ),
             if (p.badge.isNotEmpty) ...[
               const SizedBox(width: 7),
-              Icon(PhosphorIconsFill.sealCheck, size: 19, color: badgeColor(p.badge, gc), textDirection: TextDirection.ltr),
+              Icon(PhosphorIconsFill.sealCheck, size: 19, color: badgeColor(p.badge), textDirection: TextDirection.ltr),
             ],
           ],
         ),

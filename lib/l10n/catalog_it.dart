@@ -1,4 +1,3 @@
-
 const Map<String, String> kExerciseNameIt = {
   'EIeI8Vf': 'Panca piana con bilanciere',
   'SpYC0Kp': 'Panca piana con manubri',
@@ -446,6 +445,9 @@ const Map<String, String> kExerciseNameIt = {
   'bench-leg-raise': 'Sollevamento gambe su panca',
   'hack-squat-machine': 'Hack squat alla macchina',
   'straight-arm-pulldown': 'Pulldown a braccia tese',
+  'handgrip': 'Handgrip',
+  'cable-rear-delt-row': 'Rematore deltoidi posteriori al cavo',
+  'bayesian-cable-curl': 'Curl bayesiano al cavo',
 };
 
 const Map<String, List<String>> kExerciseStepsIt = {
@@ -2099,11 +2101,11 @@ const Map<String, List<String>> kExerciseStepsIt = {
     'Ripeti per il numero di ripetizioni voluto.',
   ],
   'bZq4bwK': [
-    'Siediti sul bordo di una panca o di una sedia con le mani aggrappate al bordo vicino ai fianchi.',
-    'Fai scivolare i glutei oltre il bordo anteriore della panca con le gambe tese davanti a te.',
-    'Tieni la schiena vicina alla panca e i gomiti leggermente piegati.',
-    'Abbassa il corpo piegando i gomiti finché la parte alta delle braccia è parallela al pavimento.',
-    "Spingiti di nuovo verso l'alto raddrizzando le braccia.",
+    'Fissa un disco a una cintura da zavorra in vita o tieni un manubrio tra le caviglie.',
+    'Afferra le parallele e spingiti in appoggio con le braccia tese e il busto eretto.',
+    'Tieni i gomiti vicini ai fianchi e abbassa il corpo in modo controllato.',
+    'Scendi finché la parte alta delle braccia è parallela al pavimento o poco sotto.',
+    'Spingi con forza sulle barre per distendere le braccia e tornare in alto.',
   ],
   'OTgkHwR': [
     "Sdraiati su una panca declinata con la testa più in basso dei piedi e tieni un manubrio in ogni mano, palmi uno di fronte all'altro.",
@@ -2594,10 +2596,10 @@ const Map<String, List<String>> kExerciseStepsIt = {
     'Ripeti per il numero di ripetizioni voluto',
   ],
   '7xeukSt': [
-    'Parti in piedi con i piedi alla larghezza delle spalle e le braccia tese davanti a te',
-    'Piega leggermente le ginocchia e piegati in avanti sui fianchi tenendo la schiena dritta',
-    'Abbassa il corpo piegando i gomiti e retraendo le scapole, come per stringere una matita tra di esse',
-    'Fai una pausa in basso, poi spingi sulle mani per estendere i gomiti e tornare alla posizione iniziale',
+    'Sostieniti sulle parallele con le braccia completamente tese e il core contratto',
+    'Mantieni i gomiti bloccati e dritti per tutta la durata del movimento',
+    'Abbassa lentamente il busto tra le spalle lasciando che le scapole salgano verso le orecchie',
+    'Fai una breve pausa in basso, poi spingi forte sulle barre per abbassare le spalle lontano dalle orecchie e sollevare il petto',
     'Ripeti per il numero di ripetizioni voluto',
   ],
   'uTBt1HV': [
@@ -2971,5 +2973,26 @@ const Map<String, List<String>> kExerciseStepsIt = {
     'Porta le spalle in avanti oltre le mani e mantieni questa inclinazione.',
     'Abbassa il petto a terra senza lasciare cadere il bacino.',
     'Spingi per risalire mantenendo la stessa inclinazione in avanti.',
+  ],
+  'handgrip': [
+    "Tieni un handgrip in una mano: un manico contro il palmo e le dita attorno all'altro.",
+    'Tieni il polso dritto e il braccio rilassato lungo il fianco.',
+    'Stringi finché i due manici si toccano.',
+    'Mantieni un attimo, poi apri la mano lentamente e con controllo.',
+    'Fai tutte le ripetizioni, poi cambia mano.',
+  ],
+  'cable-rear-delt-row': [
+    "Regola la puleggia all'altezza del petto e aggancia una corda.",
+    "In piedi di fronte alla macchina, tieni un'estremità della corda in ogni mano con le braccia tese.",
+    "Tira la corda verso il petto sollevando i gomiti lateralmente all'altezza delle spalle.",
+    'Alla fine stringi le scapole, con le mani separate davanti al petto.',
+    "Distendi lentamente le braccia fino a tornare all'inizio.",
+  ],
+  'bayesian-cable-curl': [
+    'Regola la puleggia nella posizione più bassa e aggancia una maniglia singola.',
+    'Dai le spalle alla macchina, fai un passo avanti e tieni la maniglia con il braccio teso e un po’ dietro il corpo.',
+    'Tieni fermo il gomito e porta la maniglia verso la spalla.',
+    'Contrai il bicipite in alto.',
+    'Scendi lentamente finché il braccio torna teso e dietro il corpo, poi cambia braccio.',
   ],
 };

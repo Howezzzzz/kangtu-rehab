@@ -36,7 +36,7 @@ class _FastingCardState extends State<_FastingCard> {
   void initState() {
     super.initState();
     _tick = Timer.periodic(const Duration(seconds: 20), (_) {
-      if (mounted && fit.fasting) setState(() {});
+      if (mounted && (fit.fasting || fit.ramadan)) setState(() {});
     });
   }
 
@@ -53,6 +53,7 @@ class _FastingCardState extends State<_FastingCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (fit.ramadan) return _ramadan(context);
     final gc = context.gc;
     final start = fit.fastStart;
     final goal = Duration(hours: fit.fastGoalHours);
@@ -126,7 +127,7 @@ class _FastingCardState extends State<_FastingCard> {
               Text(line,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.s(12, color: reached ? gc.successInk : gc.textSecondary, height: 1.3)),
+                  style: AppTheme.s(12, color: reached ? gc.sage : gc.textSecondary, height: 1.3)),
             ]),
           ),
         ]),
@@ -186,7 +187,20 @@ class _FastingCardState extends State<_FastingCard> {
                 fg: reached ? null : gc.text,
                 onTap: () {
                   HapticFeedback.mediumImpact();
-                  fit.endFast();
+                  final saved = fit.endFast();
+                  if (saved == null) return;
+                  showNotchToast(
+                    context,
+                    t.fastSaved,
+                    subtitle: _span(saved.length),
+                    icon: PhosphorIconsFill.hourglassMedium,
+                    accent: saved.reached ? gc.sage : gc.brass,
+                    action: t.fastAdjust,
+                    onTap: () {
+                      final kept = fit.fasts.where((r) => identical(r, saved));
+                      if (kept.isNotEmpty) showFastEditor(context, record: kept.first);
+                    },
+                  );
                 },
               ),
             ),
@@ -194,6 +208,186 @@ class _FastingCardState extends State<_FastingCard> {
       ]),
     );
   }
+}
+
+extension on _FastingCardState {
+  Widget _ramadan(BuildContext context) {
+    final gc = context.gc;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final suhoor = fit.ramadanAt(today, fit.suhoorMinute);
+    final iftar = fit.ramadanAt(today, fit.iftarMinute);
+    final skipped = fit.ramadanSkippedOn(today);
+    final fasting = !skipped && !now.isBefore(suhoor) && now.isBefore(iftar);
+    final nextSuhoor = now.isBefore(suhoor) ? suhoor : fit.ramadanAt(shiftDays(today, 1), fit.suhoorMinute);
+    final count = fit.ramadanCount;
+    final total = iftar.difference(suhoor);
+    final progress = !fasting || total.inSeconds <= 0 ? 0.0 : (now.difference(suhoor).inSeconds / total.inSeconds).clamp(0.0, 1.0);
+    final String label, big, line;
+    if (skipped) {
+      label = t.ramadanSkippedHint;
+      big = t.ramadanSkippedToday;
+      line = t.ramadanSuhoorUntil(t.clockTime(nextSuhoor));
+    } else if (fasting) {
+      label = t.ramadanUntilIftar;
+      big = _span(iftar.difference(now));
+      line = t.ramadanIftarAt(t.clockTime(iftar));
+    } else {
+      label = t.ramadanEatWindow;
+      big = _span(nextSuhoor.difference(now));
+      line = t.ramadanSuhoorUntil(t.clockTime(nextSuhoor));
+    }
+    final tally = [t.ramadanFasted(count.fasted), if (count.owed > 0) t.ramadanOwed(count.owed)].join(' · ');
+    return SoftCard(
+      radius: 26,
+      padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Icon(PhosphorIconsRegular.moonStars, size: 16, color: fasting ? gc.brass : gc.textSecondary),
+          const SizedBox(width: 8),
+          Expanded(child: _kicker(gc, t.ramadanDay(fit.ramadanDay).toUpperCase())),
+          _roundIcon(PhosphorIconsBold.dotsThree, gc.textSecondary, () => showFastingSheet(context), label: t.fastOptions),
+        ]),
+        const SizedBox(height: 10),
+        Row(children: [
+          SizedBox(
+            width: 74,
+            height: 74,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: progress),
+              duration: const Duration(milliseconds: 520),
+              curve: Curves.easeOutCubic,
+              builder: (_, v, _) => CustomPaint(
+                painter: _FastRing(v, track: gc.bgRaised2, color: gc.brass),
+                child: Center(
+                  child: Icon(
+                    fasting ? PhosphorIconsRegular.moonStars : PhosphorIconsRegular.forkKnife,
+                    size: 22,
+                    color: fasting ? gc.brass : gc.textTertiary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(label, style: AppTheme.f(11.5, weight: FontWeight.w600, color: gc.textSecondary)),
+              const SizedBox(height: 2),
+              FitText(big, style: AppTheme.d(26, weight: FontWeight.w800, color: gc.text, height: 1.15)),
+              const SizedBox(height: 2),
+              Text(line,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.s(12, color: gc.textSecondary, height: 1.3)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 14),
+        Row(children: [
+          Expanded(
+            child: Text(tally,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.f(12.5, weight: FontWeight.w600, color: gc.textSecondary)),
+          ),
+          const SizedBox(width: 8),
+          _Chip(
+            label: skipped ? t.ramadanSkipUndo : t.ramadanSkip,
+            icon: skipped ? PhosphorIconsBold.moonStars : PhosphorIconsBold.x,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              fit.toggleRamadanSkip(today);
+            },
+          ),
+        ]),
+      ]),
+    );
+  }
+}
+
+Future<int?> _pickMinute(BuildContext context, int minute, String help) async {
+  final picked = await showTimePicker(
+    context: context,
+    initialTime: TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
+    initialEntryMode: TimePickerEntryMode.inputOnly,
+    helpText: help,
+  );
+  return picked == null ? null : picked.hour * 60 + picked.minute;
+}
+
+Widget _ramadanSection(BuildContext context) {
+  final gc = context.gc;
+  final today = DateTime.now();
+  Widget time(String label, int minute, ValueChanged<int> set) => Expanded(
+        child: Pressable(
+          scale: 0.97,
+          onTap: () async {
+            HapticFeedback.selectionClick();
+            final v = await _pickMinute(context, minute, label);
+            if (v != null) set(v);
+          },
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 10, 12, 10),
+            decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  FitText(label, style: AppTheme.f(10.5, weight: FontWeight.w600, color: gc.textSecondary)),
+                  const SizedBox(height: 2),
+                  Ltr(child: FitText(t.clockTime(fit.ramadanAt(today, minute)), style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text))),
+                ]),
+              ),
+              Icon(PhosphorIconsRegular.pencilSimple, size: 14, color: gc.textTertiary),
+            ]),
+          ),
+        ),
+      );
+  return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    OptionGroup([
+      OptionItem(
+        t.ramadanMode,
+        icon: PhosphorIconsRegular.moonStars,
+        detail: t.ramadanModeHint,
+        trailing: TinySwitch(on: fit.ramadan),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          fit.setRamadan(!fit.ramadan);
+        },
+      ),
+    ]),
+    AnimatedSize(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: !fit.ramadan
+          ? const SizedBox(width: double.infinity)
+          : Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  time(t.ramadanSuhoor, fit.suhoorMinute, (v) => fit.setRamadanTimes(suhoor: v)),
+                  const SizedBox(width: 8),
+                  time(t.ramadanIftar, fit.iftarMinute, (v) => fit.setRamadanTimes(iftar: v)),
+                ]),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                  child: Text(t.ramadanTimesHint, style: AppTheme.s(11.5, color: gc.textTertiary, height: 1.35)),
+                ),
+                const SizedBox(height: 10),
+                GhostButton(
+                  label: t.ramadanRestart,
+                  icon: PhosphorIconsRegular.arrowCounterClockwise,
+                  onTap: () async {
+                    final ok = await askConfirm(context,
+                        title: t.ramadanRestart, body: t.ramadanRestartBody, confirmLabel: t.ramadanRestart);
+                    if (ok) fit.restartRamadan();
+                  },
+                ),
+              ]),
+            ),
+    ),
+  ]);
 }
 
 class _FastRing extends CustomPainter {
@@ -232,6 +426,14 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
         builder: (context, _) {
           final week = fit.fastWeek;
           final recent = fit.fasts.reversed.take(10).toList();
+          if (fit.ramadan) {
+            return _sheetFrame(context, [
+              SheetTitle(t.fastOptions),
+              const SizedBox(height: 16),
+              _ramadanSection(context),
+              const SizedBox(height: 6),
+            ]);
+          }
           return _sheetFrame(context, [
             SheetTitle(t.fastPlan, subtitle: t.fastPlanHint),
             const SizedBox(height: 16),
@@ -260,7 +462,13 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
               for (final r in recent)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
-                  child: Container(
+                  child: Pressable(
+                    scale: 0.98,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      showFastEditor(context, record: r);
+                    },
+                    child: Container(
                     padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
                     decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(16)),
                     child: Row(children: [
@@ -280,11 +488,20 @@ Future<void> showFastingSheet(BuildContext context) => _sheet<void>(context, (co
                         child: Icon(PhosphorIconsRegular.trash, size: 15, color: gc.textTertiary),
                       ),
                     ]),
+                    ),
                   ),
                 ),
             ],
+            const SizedBox(height: 22),
+            _ramadanSection(context),
+            const SizedBox(height: 14),
+            GhostButton(
+              label: t.fastAdd,
+              icon: PhosphorIconsRegular.plus,
+              onTap: () => showFastEditor(context),
+            ),
             if (fit.fasting) ...[
-              const SizedBox(height: 14),
+              const SizedBox(height: 8),
               GhostButton(
                 label: t.fastCancel,
                 icon: PhosphorIconsRegular.x,
@@ -309,3 +526,102 @@ Widget _fastStat(GymColors gc, String label, String value) => Container(
         FitText(value, style: AppTheme.f(16, weight: FontWeight.w800, color: gc.text)),
       ]),
     );
+
+Future<void> showFastEditor(BuildContext context, {FastRecord? record}) =>
+    _sheet<void>(context, (_) => _FastEditSheet(record: record));
+
+class _FastEditSheet extends StatefulWidget {
+  const _FastEditSheet({this.record});
+
+  final FastRecord? record;
+
+  @override
+  State<_FastEditSheet> createState() => _FastEditSheetState();
+}
+
+class _FastEditSheetState extends State<_FastEditSheet> {
+  late DateTime _end = widget.record?.end ?? _now();
+  late DateTime _start = widget.record?.start ?? _end.subtract(Duration(hours: fit.fastGoalHours));
+
+  static DateTime _now() {
+    final n = DateTime.now();
+    return DateTime(n.year, n.month, n.day, n.hour, n.minute);
+  }
+
+  String? _problemText(String? p) => switch (p) {
+        'future' => t.fastErrFuture,
+        'order' => t.fastErrOrder,
+        'short' => t.fastErrShort,
+        'overlap' => t.fastErrOverlap,
+        _ => null,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final gc = context.gc;
+    final problem = fit.fastProblem(_start, _end, editing: widget.record);
+    final goal = widget.record?.goalHours ?? fit.fastGoalHours;
+    final length = _end.difference(_start);
+    final reached = problem == null && length.inMinutes >= goal * 60;
+    return _sheetFrame(context, [
+      SheetTitle(widget.record == null ? t.fastAddTitle : t.fastEditTitle),
+      const SizedBox(height: 16),
+      WhenRow(
+        label: t.fastStartRow,
+        at: _start,
+        help: t.fastStartedAt,
+        onChanged: (v) => setState(() => _start = v),
+      ),
+      const SizedBox(height: 8),
+      WhenRow(
+        label: t.fastEndRow,
+        at: _end,
+        help: t.fastEndedAt,
+        onChanged: (v) => setState(() => _end = v),
+      ),
+      const SizedBox(height: 14),
+      AnimatedSwitcher(
+        duration: const Duration(milliseconds: 180),
+        child: Row(
+          key: ValueKey(problem ?? '${length.inMinutes}'),
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              problem != null
+                  ? PhosphorIconsRegular.warningCircle
+                  : reached
+                      ? PhosphorIconsBold.check
+                      : PhosphorIconsRegular.hourglassMedium,
+              size: 14,
+              color: problem != null ? gc.danger : (reached ? gc.sage : gc.textTertiary),
+            ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                _problemText(problem) ?? t.fastLasted(_span(length)),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppTheme.f(12.5, weight: FontWeight.w600, color: problem != null ? gc.danger : gc.textSecondary),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 16),
+      PrimaryButton(
+        label: t.save,
+        onTap: () {
+          if (problem != null) {
+            HapticFeedback.heavyImpact();
+            return;
+          }
+          HapticFeedback.mediumImpact();
+          fit.saveFast(_start, _end, replacing: widget.record);
+          Navigator.of(context).pop();
+        },
+      ),
+      const SizedBox(height: 6),
+    ]);
+  }
+}

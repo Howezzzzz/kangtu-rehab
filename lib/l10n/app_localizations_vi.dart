@@ -470,6 +470,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get muscleMap => 'BẢN ĐỒ CƠ';
 
   @override
+  String get bodyMap => 'Bản đồ cơ thể';
+
+  @override
   String get days7 => '7 ngày';
 
   @override
@@ -1744,11 +1747,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get freeForeverWhy => 'Không thuê bao, không quảng cáo, không có gì bị khóa sau tường phí.';
 
   @override
-  String get fullyOffline => 'Offline first';
+  String get fullyOffline => 'Hoàn toàn ngoại tuyến';
 
   @override
   String get fullyOfflineWhy =>
-      'No account, no servers. The only thing that uses the network is \"Check for updates\" — it reads version info only and never sends your data.';
+      'Không tài khoản, không máy chủ. Dữ liệu tập luyện không bao giờ rời khỏi điện thoại này.';
 
   @override
   String get yoursToTake => 'Dữ liệu là của bạn';
@@ -1798,7 +1801,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get welcomeBlurb =>
-      'Everything stays on your phone. No account, nothing to pay; only \"Check for updates\" uses the network.';
+      'Mọi thứ đều ở trên điện thoại của bạn. Không tài khoản, không cần internet, không phải trả tiền.';
 
   @override
   String get welcomeStart => 'BẮT ĐẦU';
@@ -2166,6 +2169,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get supersetHint => 'Không nghỉ giữa các bài được nối, bạn chuyển thẳng sang bài tiếp theo.';
+
+  @override
+  String get jumpSet => 'Jump set';
+
+  @override
+  String get jumpSetHint => 'Nghỉ sau mỗi bài tập nối tiếp, rồi mới chuyển sang bài kế tiếp.';
+
+  @override
+  String get jumpSetLink => 'Đặt làm jump set';
 
   @override
   String get aiRoutine => 'Giáo án tập với AI';
@@ -2957,6 +2969,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stickerSaved => 'Đã lưu vào thư viện ảnh';
 
   @override
+  String get stickerAnimated => 'Animated';
+
+  @override
+  String get stickerMakingVideo => 'Making the video…';
+
+  @override
+  String get stickerVideoSaved => 'Video saved to your gallery';
+
+  @override
+  String get stickerMotionDraw => 'Trace';
+
+  @override
+  String get stickerMotionComet => 'Comet';
+
+  @override
   String get stickerWeek => 'Tuần này';
 
   @override
@@ -3039,6 +3066,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get weekStartSetting => 'Tuần bắt đầu vào';
+
+  @override
+  String get streakByGoalSetting => 'Streak by weekly goal';
 
   @override
   String get stepOutOfWorkout => 'Tạm dừng và thoát';
@@ -3128,10 +3158,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepsInfoRead =>
-      'This card only reads your step count. Other Health Connect reads and writes are described under Health data.';
+      'Chỉ đọc số bước của bạn. Không bao giờ đọc gì khác hay ghi vào Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Your steps stay on your phone. Kangtu only goes online to check for updates.';
+  String get stepsInfoLocal =>
+      'Số bước chỉ nằm trên điện thoại của bạn. Kangtu không bao giờ kết nối internet.';
 
   @override
   String get stepsInfoOff => 'Tắt bất cứ lúc nào trong Cài đặt hoặc trong Health Connect.';
@@ -3481,6 +3512,177 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get exerciseSettings => 'Cài đặt cho bài tập này';
+
+  @override
+  String get exerciseSettingsHint => 'Nghỉ, tăng tiến, khởi động và hơn nữa';
+
+  @override
+  String get appIcon => 'Biểu tượng ứng dụng';
+
+  @override
+  String get appIconHint => 'Kangtu trông thế nào trên màn hình chính';
+
+  @override
+  String get appIconColors => 'Màu sắc';
+
+  @override
+  String get appIconDesigns => 'Thiết kế';
+
+  @override
+  String get appIconNote => 'Màn hình chính có thể mất vài giây để hiện thay đổi.';
+
+  @override
+  String get appIconDefault => 'Gốc';
+
+  @override
+  String get appIconLight => 'Sáng';
+
+  @override
+  String get appIconSand => 'Cát';
+
+  @override
+  String get appIconGraphite => 'Than chì';
+
+  @override
+  String get appIconSage => 'Xô thơm';
+
+  @override
+  String get appIconNight => 'Đêm';
+
+  @override
+  String get appIconMaterial => 'Material';
+
+  @override
+  String get appIconMedal => 'Huy chương';
+
+  @override
+  String get appIconGlass => 'Kính';
+
+  @override
+  String get appIconStopwatch => 'Đồng hồ bấm giờ';
+
+  @override
+  String get appIconMarble => 'Đá cẩm thạch';
+
+  @override
+  String get nfcRow => 'Nhãn NFC';
+
+  @override
+  String get nfcRowHint => 'Chạm điện thoại vào để xem buổi tập hôm nay';
+
+  @override
+  String get nfcTitle => 'Nhãn NFC';
+
+  @override
+  String get nfcSubtitle => 'Một nhãn cho cả tuần';
+
+  @override
+  String get nfcPoint1 => 'Buổi tập hôm nay, sẵn sàng';
+
+  @override
+  String get nfcPoint1Body =>
+      'Chạm điện thoại vào và giáo án hôm nay mở ra cùng các bài tập. Bạn bắt đầu khi đã sẵn sàng.';
+
+  @override
+  String get nfcPoint2 => 'Ngày nghỉ, nó sẽ báo';
+
+  @override
+  String get nfcPoint2Body => 'Nếu hôm nay là ngày nghỉ bạn sẽ thấy, và vẫn có thể tập nếu muốn.';
+
+  @override
+  String get nfcPoint3 => 'Chỉ ghi một lần';
+
+  @override
+  String get nfcPoint3Body => 'Đổi kế hoạch bất cứ lúc nào: nhãn luôn mở đúng buổi đã lên lịch cho ngày đó.';
+
+  @override
+  String get nfcUse => 'Dùng nhãn';
+
+  @override
+  String get nfcUseHint => 'Khi tắt, chạm vào nhãn sẽ không có gì xảy ra';
+
+  @override
+  String get nfcWrite => 'Ghi nhãn';
+
+  @override
+  String get nfcOn => 'Bật';
+
+  @override
+  String get nfcOff => 'Tắt';
+
+  @override
+  String get todayRestBody => 'Nghỉ ngơi cũng là một phần của kế hoạch. Cơ bắp phát triển khi bạn hồi phục.';
+
+  @override
+  String get todayNotNow => 'Để sau';
+
+  @override
+  String get nfcWaitTitle => 'Áp nhãn vào điện thoại';
+
+  @override
+  String get nfcWaitBody => 'Áp vào mặt sau điện thoại, gần camera, cho đến khi rung.';
+
+  @override
+  String get nfcTip => 'Nhãn NTAG213, 215 hoặc 216 nào cũng được. Đây là loại phổ biến nhất và rất rẻ.';
+
+  @override
+  String get nfcDoneTitle => 'Nhãn đã sẵn sàng';
+
+  @override
+  String get nfcDoneBody => 'Dán ở chỗ bạn thấy khi đến: túi tập, bình nước hoặc tủ đồ.';
+
+  @override
+  String get nfcOffTitle => 'NFC đang tắt';
+
+  @override
+  String get nfcOffBody => 'Bật NFC trong cài đặt điện thoại để ghi nhãn.';
+
+  @override
+  String get nfcOpenSettings => 'Mở cài đặt';
+
+  @override
+  String get nfcFailTitle => 'Không ghi được';
+
+  @override
+  String get nfcErrLocked => 'Nhãn này đã bị khóa, không thể ghi.';
+
+  @override
+  String get nfcErrSmall => 'Không vừa nhãn này. Dùng NTAG213 hoặc lớn hơn.';
+
+  @override
+  String get nfcErrLost => 'Nhãn bị xê dịch trước khi xong. Giữ yên và thử lại.';
+
+  @override
+  String get nfcErrUnsupported => 'Nhãn này không được hỗ trợ. Dùng NTAG213, 215 hoặc 216.';
+
+  @override
+  String get nfcRetry => 'Thử lại';
+
+  @override
+  String get raceTitle => 'So với buổi tập trước';
+
+  @override
+  String raceSince(String date) {
+    return 'So với $date';
+  }
+
+  @override
+  String get raceAhead => 'Bạn đang dẫn trước';
+
+  @override
+  String get raceBehind => 'Vẫn đang đuổi theo';
+
+  @override
+  String get raceEven => 'Ngang ngửa';
+
+  @override
+  String get raceToday => 'Hôm nay';
+
+  @override
+  String get raceThen => 'Hôm đó';
+
+  @override
+  String get raceHint => 'Chỉ so các hiệp giống nhau: nếu bạn đã tập 2 hiệp, so với 2 hiệp đầu của hôm đó.';
 
   @override
   String get placeActiveNow => 'Bạn đang ở đây';
@@ -5255,6 +5457,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importAsCopy => 'Thêm dưới dạng bản sao';
 
   @override
+  String get routineExerciseNote => 'Ghi chú giáo án';
+
+  @override
+  String get importRoutineNotes => 'Thêm các ghi chú giáo án còn thiếu';
+
+  @override
+  String get routineNotesAdded => 'Đã thêm ghi chú giáo án';
+
+  @override
   String get importOwned => 'Đã có';
 
   @override
@@ -5366,7 +5577,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get healthPickHint =>
-      'Choose what to read from Health Connect. Android asks once per item. Your data never leaves this phone. While Health data is on, your workouts are also written to Health Connect as exercise sessions.';
+      'Chọn những gì cần lấy từ Health Connect. Android sẽ hỏi một lần cho từng mục. Dữ liệu chỉ được đọc và không bao giờ rời khỏi điện thoại của bạn.';
 
   @override
   String get healthGroupHeart => 'Tim';
@@ -6287,6 +6498,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportShareCsv => 'Xuất CSV';
 
   @override
+  String get reportChooseCsv => 'Chọn tệp CSV muốn chia sẻ.';
+
+  @override
+  String get reportWeighIns => 'Lần cân';
+
+  @override
+  String get reportSessionDetails => 'Chi tiết các buổi tập';
+
+  @override
   String get reportShareCsvBoth => 'Xuất CSV (buổi tập và dinh dưỡng)';
 
   @override
@@ -7123,35 +7343,35 @@ class AppLocalizationsVi extends AppLocalizations {
   String get voiceAnd => 'và';
 
   @override
-  String get repRecordsTitle => 'Best weight by reps';
+  String get repRecordsTitle => 'Mức tạ tốt nhất theo số lần';
 
   @override
   String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'viên nang');
     return '$_temp0';
   }
 
   @override
   String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'pills', one: 'pill');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'viên');
     return '$_temp0';
   }
 
   @override
   String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'scoops', one: 'scoop');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'muỗng');
     return '$_temp0';
   }
 
   @override
   String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'drops', one: 'drop');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'giọt');
     return '$_temp0';
   }
 
   @override
   String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'servings', one: 'serving');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'khẩu phần');
     return '$_temp0';
   }
 
@@ -7159,354 +7379,1897 @@ class AppLocalizationsVi extends AppLocalizations {
   String get suppUnitIu => 'IU';
 
   @override
-  String get suppLeft => 'Left';
+  String get suppLeft => 'Còn lại';
 
   @override
-  String get suppLeftHint => 'Optional';
+  String get suppLeftHint => 'Không bắt buộc';
 
   @override
   String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Left for $n days',
-      one: 'Left for 1 day',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Đủ dùng $n ngày');
     return '$_temp0';
   }
 
   @override
   String suppForDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n ngày');
     return '$_temp0';
   }
 
   @override
-  String get suppRanOut => 'Ran out';
+  String get suppRanOut => 'Đã hết';
 
   @override
-  String get lightSession => 'Light session';
+  String get lightSession => 'Buổi tập nhẹ';
 
   @override
-  String get lightSessionHint => 'Saved in your history and stats, but it won\'t change your next targets.';
+  String get lightSessionHint =>
+      'Được lưu vào lịch sử và thống kê, nhưng không thay đổi mục tiêu tiếp theo của bạn.';
 
   @override
-  String get lightSessionNote => 'Doesn\'t count for progression';
+  String get lightSessionNote => 'Không tính vào tiến độ tăng tạ';
 
   @override
-  String get lightSessionOff => 'Turn off';
+  String get lightSessionOff => 'Tắt';
 
   @override
   String get eachSideRepsHint =>
-      'Log the left and right reps separately. Progression follows the weaker side.';
+      'Ghi riêng số lần bên trái và bên phải. Tiến độ tăng tạ dựa theo bên yếu hơn.';
 
   @override
-  String get repsLeftCol => 'REPS L';
+  String get repsLeftCol => 'LẦN T';
 
   @override
-  String get repsRightCol => 'REPS R';
+  String get repsRightCol => 'LẦN P';
 
   @override
-  String get repsLeftTitle => 'LEFT REPS';
+  String get repsLeftTitle => 'SỐ LẦN BÊN TRÁI';
 
   @override
-  String get repsRightTitle => 'RIGHT REPS';
+  String get repsRightTitle => 'SỐ LẦN BÊN PHẢI';
 
   @override
   String sidesReps(int l, int r) {
-    return 'L$l R$r';
+    return 'T$l P$r';
   }
 
   @override
-  String get progSchemeTitle => 'Weight progression';
+  String get progSchemeTitle => 'Tăng tạ dần';
 
   @override
-  String get groupMoveUp => 'Move group up';
+  String get groupMoveUp => 'Đưa nhóm lên';
 
   @override
-  String get groupMoveDown => 'Move group down';
+  String get groupMoveDown => 'Đưa nhóm xuống';
 
   @override
-  String get mealAiRow => 'Ask an AI';
+  String get mealAiRow => 'Hỏi AI';
 
   @override
-  String get mealAiRowHint => 'Copy a request, paste the answer';
+  String get mealAiRowHint => 'Sao chép yêu cầu, dán câu trả lời';
 
   @override
-  String get mealAiTitle => 'Meals with AI';
+  String get mealAiTitle => 'Bữa ăn với AI';
 
   @override
-  String get mealAiSubtitle => 'Works with any chatbot. The app stays offline.';
+  String get mealAiSubtitle => 'Dùng được với mọi chatbot. Ứng dụng vẫn ngoại tuyến.';
 
   @override
-  String get mealAiStepAsk => 'Ask';
+  String get mealAiStepAsk => 'Hỏi';
 
   @override
-  String get mealAiStepPaste => 'Paste';
+  String get mealAiStepPaste => 'Dán';
 
   @override
-  String get mealAiWholeDay => 'Whole day';
+  String get mealAiWholeDay => 'Cả ngày';
 
   @override
-  String get mealAiTarget => 'Target';
+  String get mealAiTarget => 'Mục tiêu';
 
   @override
   String mealAiLeft(String kcal, int protein) {
-    return 'You have $kcal and $protein g of protein left today';
+    return 'Hôm nay bạn còn $kcal và $protein g đạm';
   }
 
   @override
-  String get mealAiStyle => 'Your taste';
+  String get mealAiStyle => 'Khẩu vị của bạn';
 
   @override
-  String get mealAiTagProtein => 'High protein';
+  String get mealAiTagProtein => 'Nhiều đạm';
 
   @override
-  String get mealAiTagVeggie => 'Vegetarian';
+  String get mealAiTagVeggie => 'Ăn chay';
 
   @override
-  String get mealAiTagVegan => 'Vegan';
+  String get mealAiTagVegan => 'Thuần chay';
 
   @override
-  String get mealAiTagNoGluten => 'Gluten free';
+  String get mealAiTagNoGluten => 'Không gluten';
 
   @override
-  String get mealAiTagNoLactose => 'Lactose free';
+  String get mealAiTagNoLactose => 'Không lactose';
 
   @override
-  String get mealAiTagQuick => 'Quick';
+  String get mealAiTagQuick => 'Nhanh';
 
   @override
-  String get mealAiTagNoCook => 'No cooking';
+  String get mealAiTagNoCook => 'Không cần nấu';
 
   @override
-  String get mealAiTagCheap => 'Budget';
+  String get mealAiTagCheap => 'Tiết kiệm';
 
   @override
-  String get mealAiNotesHint => 'I have at home… I don’t like… allergies…';
+  String get mealAiNotesHint => 'Nhà có sẵn… Không thích… dị ứng…';
 
   @override
-  String get mealAiOptions => 'Options';
+  String get mealAiOptions => 'Lựa chọn';
 
   @override
-  String get mealAiCopy => 'Copy request';
+  String get mealAiCopy => 'Sao chép yêu cầu';
 
   @override
-  String get mealAiCopied => 'Request copied';
+  String get mealAiCopied => 'Đã sao chép yêu cầu';
 
   @override
-  String get mealAiCopiedHint => 'Paste it into your AI and come back here with the answer';
+  String get mealAiCopiedHint => 'Dán vào AI của bạn rồi quay lại đây với câu trả lời';
 
   @override
-  String get mealAiShowText => 'See the request';
+  String get mealAiShowText => 'Xem yêu cầu';
 
   @override
-  String get mealAiHideText => 'Hide the request';
+  String get mealAiHideText => 'Ẩn yêu cầu';
 
   @override
-  String get mealAiPasteHint => 'Paste the AI’s answer here';
+  String get mealAiPasteHint => 'Dán câu trả lời của AI vào đây';
 
   @override
-  String get mealAiReview => 'Review answer';
+  String get mealAiReview => 'Xem lại câu trả lời';
 
   @override
-  String get mealAiUnreadable => 'I couldn’t find any food in that text';
+  String get mealAiUnreadable => 'Mình không tìm thấy món ăn nào trong đoạn văn bản đó';
 
   @override
   String get mealAiUnreadableHint =>
-      'Ask the AI to send only the JSON, in one code block, with the format of the request.';
+      'Hãy nhờ AI chỉ gửi JSON, trong một khối mã, theo đúng định dạng của yêu cầu.';
 
   @override
-  String get mealAiCopyFix => 'Copy that sentence';
+  String get mealAiCopyFix => 'Sao chép câu đó';
 
   @override
   String mealAiOption(int n) {
-    return 'Option $n';
+    return 'Lựa chọn $n';
   }
 
   @override
   String mealAiAddTo(String meal) {
-    return 'Add to $meal';
+    return 'Thêm vào $meal';
   }
 
   @override
-  String get mealAiAddDay => 'Add to today';
+  String get mealAiAddDay => 'Thêm vào hôm nay';
 
   @override
-  String get mealAiAddPick => 'Add';
+  String get mealAiAddPick => 'Thêm';
 
   @override
   String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n foods added',
-      one: '1 food added',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Đã thêm $n món');
     return '$_temp0';
   }
 
   @override
-  String get mealAiSaveRecipe => 'Save as a recipe';
+  String get mealAiSaveRecipe => 'Lưu thành công thức';
 
   @override
-  String get mealAiSavePlan => 'Save as a plan';
+  String get mealAiSavePlan => 'Lưu thành kế hoạch';
 
   @override
-  String get mealAiRecipeSaved => 'Recipe saved';
+  String get mealAiRecipeSaved => 'Đã lưu công thức';
 
   @override
-  String get mealAiPlanSaved => 'Plan saved';
+  String get mealAiPlanSaved => 'Đã lưu kế hoạch';
 
   @override
-  String get mealAiFlagEstimated => 'Estimated by the AI';
+  String get mealAiFlagEstimated => 'AI ước tính';
 
   @override
-  String get mealAiFlagAdjusted => 'Calories fixed to match the macros';
+  String get mealAiFlagAdjusted => 'Đã chỉnh calo cho khớp với macro';
 
   @override
-  String get mealAiFlagDoubtful => 'Doesn’t add up, check it';
+  String get mealAiFlagDoubtful => 'Số liệu không khớp, hãy kiểm tra';
 
   @override
-  String get mealAiFlagNoValues => 'No nutrition values';
+  String get mealAiFlagNoValues => 'Không có giá trị dinh dưỡng';
 
   @override
-  String get mealAiFlagNoAmount => 'No amount given';
+  String get mealAiFlagNoAmount => 'Không có lượng cụ thể';
 
   @override
-  String get mealAiTruncated => 'The answer looks cut off. I kept the complete foods.';
+  String get mealAiTruncated => 'Câu trả lời có vẻ bị cắt. Mình giữ lại các món đầy đủ.';
 
   @override
-  String get mealAiAmount => 'Amount';
+  String get mealAiAmount => 'Lượng';
 
   @override
   String mealAiTargetLine(String kcal) {
-    return 'Target $kcal';
+    return 'Mục tiêu $kcal';
   }
 
   @override
-  String get mealAiNothingChosen => 'Turn on at least one food';
-
-  @override
-  String updateAvailable(Object v) {
-    return 'Version $v is available';
-  }
-
-  @override
-  String get updateChecking => 'Checking for updates…';
-
-  @override
-  String get updateDownloadFailed => 'Download failed. Please try again later.';
-
-  @override
-  String get updateDownloading => 'Downloading update…';
-
-  @override
-  String get updateFailed => 'Update check failed. Please try again later.';
-
-  @override
-  String get updateInstallHint => 'Downloaded. If prompted, allow \"install unknown apps\" to finish.';
-
-  @override
-  String get updateLater => 'Later';
-
-  @override
-  String updateLatest(Object v) {
-    return 'You\'re on the latest version ($v)';
-  }
-
-  @override
-  String get updateNetNote =>
-      'Checking for updates uses the network; otherwise the app stays fully offline and your data never leaves the phone.';
-
-  @override
-  String get updateNow => 'Download & install';
-
-  @override
-  String get updateOpenPage => 'Open releases page';
-
-  @override
-  String get updateTitle => 'Check for updates';
-
-  @override
-  String get updateRetry => 'Retry';
-
-  @override
-  String get updateChecksumFailed =>
-      'The downloaded file failed its integrity check, so it was discarded. Please use the releases page instead.';
-
-  @override
-  String get updateVerifyFailed =>
-      'The downloaded file is not signed by the same key as this app; installation was refused.';
-
-  @override
-  String get updateAvailableShort => 'Update available';
-
-  @override
-  String get appName => 'Kangtu';
-
-  @override
-  String get updateVerifyUnavailable =>
-      'Could not verify the downloaded file signature on this device. Please download from the releases page instead.';
-
-  @override
-  String get amoledHint =>
-      'True black saves power on OLED screens. Avoid long, static sessions to reduce burn-in risk.';
+  String get mealAiNothingChosen => 'Hãy bật ít nhất một món';
 
   @override
   String get cholesterolLabel => 'Cholesterol';
 
   @override
-  String get mealAiFlagMatched => 'Same as a food you saved';
+  String get mealAiFlagMatched => 'Giống một món bạn đã lưu';
 
   @override
-  String get mealAiNotSame => 'Not the same';
+  String get mealAiNotSame => 'Không giống';
 
   @override
-  String get homeOrderRow => 'Order of sections';
+  String get homeOrderRow => 'Thứ tự các mục';
 
   @override
-  String get homeOrderHint => 'Hold and drag to change the order of Home.';
+  String get homeOrderHint => 'Nhấn giữ và kéo để đổi thứ tự trên Trang chủ.';
 
   @override
-  String get homeOrderFolders => 'Shortcuts';
+  String get homeOrderFolders => 'Lối tắt';
 
   @override
-  String get equipNew => 'New';
+  String get equipNew => 'Mới';
 
   @override
-  String get equipNewTitle => 'New equipment';
+  String get equipNewTitle => 'Dụng cụ mới';
 
   @override
-  String get equipNewHint => 'e.g. Weight belt';
+  String get equipNewHint => 'VD: Đai lưng tập tạ';
 
   @override
-  String get homeOrderWeekdays => 'Week checks';
+  String get homeOrderWeekdays => 'Đánh dấu trong tuần';
 
   @override
-  String get repsMaxTitle => 'Reps up to';
+  String get repsMaxTitle => 'Số lần tối đa';
 
   @override
-  String get repsRangeHint => 'Long press the reps to set a range like 8-12.';
+  String get repsRangeHint => 'Nhấn giữ số lần để đặt khoảng như 8-12.';
 
   @override
-  String get repsRangeClear => 'Remove range';
+  String get repsRangeClear => 'Bỏ khoảng';
 
   @override
-  String get noteLinksLabel => 'LINKS';
+  String get noteLinksLabel => 'LIÊN KẾT';
 
   @override
-  String get noteLinkAdd => 'Add link';
+  String get noteLinkAdd => 'Thêm liên kết';
 
   @override
-  String get noteLinkEdit => 'Edit link';
+  String get noteLinkEdit => 'Sửa liên kết';
 
   @override
-  String get noteLinkNameHint => 'Name';
+  String get noteLinkNameHint => 'Tên';
 
   @override
-  String get noteLinkUrlHint => 'Web address';
+  String get noteLinkUrlHint => 'Địa chỉ web';
 
   @override
-  String get noteLinkInvalid => 'That address doesn\'t look right';
+  String get noteLinkInvalid => 'Địa chỉ đó có vẻ không đúng';
+
+  @override
+  String get changeRest => 'Nghỉ giữa các bài tập';
+
+  @override
+  String get changeRestHint => 'Sau hiệp cuối, trước bài tập tiếp theo';
+
+  @override
+  String get notifSuppTake => 'Đã uống';
+
+  @override
+  String get sideRest => 'Nghỉ giữa hai bên';
+
+  @override
+  String get sideRestHint => 'Bài tập từng bên: dấu ✓ đầu tiên kết thúc một bên';
+
+  @override
+  String get gfxCompat => 'Đồ họa tương thích';
+
+  @override
+  String get gfxCompatHint =>
+      'Cho những máy hiển thị chữ bị lỗi. Hiệu ứng mờ vẫn giữ, vài hiệu ứng sẽ đơn giản hơn';
+
+  @override
+  String get gfxRestartTitle => 'Khởi động lại Kangtu?';
+
+  @override
+  String get gfxRestartBody =>
+      'Ứng dụng sẽ đóng rồi mở lại để đổi cách vẽ màn hình. Không mất gì bạn đã lưu.';
+
+  @override
+  String get gfxRestart => 'Khởi động lại';
+
+  @override
+  String get webSynced => 'Đã cập nhật thay đổi từ thiết bị khác';
+
+  @override
+  String get webSyncedPhone => 'Đã có thay đổi từ điện thoại của bạn';
+
+  @override
+  String get webWelcomeBlurb =>
+      'Mọi thứ nằm trên máy chủ của riêng bạn. Không tài khoản, không đám mây, không phải trả tiền.';
+
+  @override
+  String get webOwnServer => 'Máy chủ của bạn, luật của bạn';
+
+  @override
+  String get webOwnServerWhy => 'Không tài khoản, không đám mây bên thứ ba. Dữ liệu nằm ở nơi bạn chạy nó.';
+
+  @override
+  String get webServerSaved => 'Đã lưu trên máy chủ của bạn';
+
+  @override
+  String get webServerOffline => 'Không kết nối được máy chủ của bạn';
+
+  @override
+  String get webServerLocal => 'Đã lưu trong trình duyệt này';
+
+  @override
+  String get webServerTitle => 'Máy chủ của bạn';
+
+  @override
+  String webPhoneLast(String date) {
+    return 'Bản sao gần nhất từ điện thoại: $date';
+  }
+
+  @override
+  String get webPhoneNone => 'Chưa có bản sao nào từ điện thoại';
+
+  @override
+  String get webPhoneScan => 'Lấy từ điện thoại';
+
+  @override
+  String get webPhoneExport => 'Gửi sang điện thoại';
+
+  @override
+  String get webPhoneExportDone => 'Đã để trong thư mục chung. Điện thoại sẽ lấy khi đồng bộ';
+
+  @override
+  String get webPhoneImported => 'Đã có thay đổi từ điện thoại của bạn';
+
+  @override
+  String get webPhoneNothing => 'Không có gì mới từ điện thoại';
+
+  @override
+  String get webPhoneHow =>
+      'Bật sao lưu tự động trên điện thoại vào một thư mục bạn đồng bộ bằng Syncthing. Máy chủ và điện thoại tự lấy thay đổi của nhau, và việc gộp không bao giờ xóa gì cả.';
+
+  @override
+  String get webPhoneGuide => 'Cách thiết lập';
+
+  @override
+  String get webSignOut => 'Đăng xuất';
+
+  @override
+  String get wearSyncTitle => 'Điện thoại';
+
+  @override
+  String get wearSyncNever => 'Chưa đồng bộ';
+
+  @override
+  String wearSyncLast(String when) {
+    return 'Đã đồng bộ $when';
+  }
+
+  @override
+  String wearSyncWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n buổi tập đang chờ gửi sang điện thoại',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wearSyncNow => 'Đồng bộ ngay';
+
+  @override
+  String get wearSyncHow => 'Trên điện thoại, bật Cài đặt › Đồng hồ Wear OS và mở Kangtu trên cả hai.';
+
+  @override
+  String get routinesOrder => 'Sắp xếp giáo án';
+
+  @override
+  String get routinesOrderHint => 'Kéo để đổi thứ tự hiển thị.';
+
+  @override
+  String get webPhoneOff => 'Đồng bộ điện thoại đang tắt trên máy chủ này';
+
+  @override
+  String get toolGroupBody => 'Cơ thể';
+
+  @override
+  String get toolNameProtein => 'Đạm';
+
+  @override
+  String get toolTitleProtein => 'Đạm mỗi ngày';
+
+  @override
+  String get toolDescProtein => 'Bao nhiêu đạm mỗi ngày';
+
+  @override
+  String get toolHintProtein => 'Gam mỗi ngày, chia đều cho các bữa';
+
+  @override
+  String get proteinGoalLabel => 'Mục tiêu';
+
+  @override
+  String get proteinExplain =>
+      'Dựa trên khoảng mà phần lớn nghiên cứu thống nhất cho người tập luyện: nhiều hơn khi bạn giảm cân, để giữ cơ. Vượt qua mức này vẫn an toàn, chỉ là không thêm được bao nhiêu.';
+
+  @override
+  String get toolNameWater => 'Nước';
+
+  @override
+  String get toolTitleWater => 'Nước mỗi ngày';
+
+  @override
+  String get toolDescWater => 'Nên uống bao nhiêu mỗi ngày';
+
+  @override
+  String get toolHintWater => 'Lít mỗi ngày, tính cả thức ăn';
+
+  @override
+  String get waterTrainingLabel => 'Thời gian tập mỗi ngày';
+
+  @override
+  String get waterExplain =>
+      'Khoảng 35 ml cho mỗi kg cân nặng, cộng thêm một chút cho mỗi phút tập. Uống nhiều hơn vào ngày nóng.';
+
+  @override
+  String get autoBackupSync => 'Đồng bộ ngay';
+
+  @override
+  String get autoBackupMerged => 'Đã có thay đổi từ các thiết bị khác của bạn';
+
+  @override
+  String get autoBackupSyncHint =>
+      'Chia sẻ thư mục này bằng Syncthing và mỗi thiết bị sẽ lấy những gì các thiết bị khác để lại. Việc gộp không bao giờ xóa gì cả.';
+
+  @override
+  String get webPhoneFolder => 'Thư mục chung';
+
+  @override
+  String get webPhoneFolderHow =>
+      'Được chọn khi cài máy chủ. Để đổi, đặt GYMMANE_SYNC trong tệp .env của máy chủ rồi khởi động lại.';
+
+  @override
+  String get webPhoneOffHow => 'Để bật, xóa GYMMANE_SYNC=off khỏi tệp .env của máy chủ rồi khởi động lại.';
+
+  @override
+  String webPhoneDevices(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Đã đồng bộ $n điện thoại',
+      zero: 'Chưa có điện thoại nào đồng bộ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String webPhoneError(String error) {
+    return 'Không đọc được thư mục: $error';
+  }
+
+  @override
+  String get duplicateExercise => 'Nhân bản';
+
+  @override
+  String exerciseCopyName(String name) {
+    return '$name (bản sao)';
+  }
+
+  @override
+  String get foodAiRow => 'Điền bằng AI';
+
+  @override
+  String get foodAiRowHint => 'Từ nhãn dinh dưỡng, ảnh chụp màn hình hoặc liên kết';
+
+  @override
+  String get foodAiTitle => 'Thực phẩm với AI';
+
+  @override
+  String get foodAiHow =>
+      'Sao chép yêu cầu và dán vào bất kỳ chatbot nào kèm ảnh nhãn dinh dưỡng, ảnh chụp sản phẩm hoặc liên kết. Sau đó dán câu trả lời vào đây.';
+
+  @override
+  String get foodAiCheck => 'Biểu mẫu sẽ tự động điền. Hãy kiểm tra lại giá trị theo nhãn trước khi lưu.';
+
+  @override
+  String get foodAiFill => 'Điền thông tin thực phẩm';
+
+  @override
+  String get foodAiFilled => 'Đã điền thực phẩm';
+
+  @override
+  String get foodAiFilledHint => 'Kiểm tra lại giá trị trước khi lưu';
+
+  @override
+  String get fastAdd => 'Thêm lần nhịn ăn trước đây';
+
+  @override
+  String get fastAddTitle => 'Thêm lần nhịn ăn';
+
+  @override
+  String get fastEditTitle => 'Chỉnh sửa nhịn ăn';
+
+  @override
+  String get fastStartRow => 'Bắt đầu';
+
+  @override
+  String get fastEndRow => 'Kết thúc';
+
+  @override
+  String get fastEndedAt => 'Bạn kết thúc lúc nào?';
+
+  @override
+  String fastLasted(String time) {
+    return 'Kéo dài $time';
+  }
+
+  @override
+  String get fastErrFuture => 'Thời gian kết thúc không thể sau hiện tại';
+
+  @override
+  String get fastErrOrder => 'Thời gian kết thúc phải sau thời gian bắt đầu';
+
+  @override
+  String get fastErrShort => 'Một lần nhịn ăn kéo dài ít nhất 10 phút';
+
+  @override
+  String get fastErrOverlap => 'Bị trùng với một lần nhịn ăn khác';
+
+  @override
+  String get fastSaved => 'Đã lưu lần nhịn ăn';
+
+  @override
+  String get fastAdjust => 'Điều chỉnh';
+
+  @override
+  String get keepCounting => 'Tiếp tục đếm';
+
+  @override
+  String get keepCountingHint => 'Phát tiếng bíp khi hết giờ và tiếp tục đếm đến khi bạn dừng';
+
+  @override
+  String get holdOvertime => 'Thời gian thêm';
+
+  @override
+  String get pairSetting => 'Cặp tạ đơn';
+
+  @override
+  String get pairSettingHint => 'Ghi mức tạ một bên. Tổng khối lượng tính cả hai tay.';
+
+  @override
+  String get helpCommon => 'Câu hỏi thường gặp';
+
+  @override
+  String get helpQuestions => 'Câu hỏi';
+
+  @override
+  String get helpNoResults => 'Không có kết quả phù hợp. Thử từ khóa khác';
+
+  @override
+  String get helpLbQ => 'Tôi có thể dùng đơn vị lb cho riêng một bài tập không?';
+
+  @override
+  String helpLbA(String option) {
+    return 'Có. Trong lúc tập, mở menu ⋯ của bài tập và chọn “$option”.';
+  }
+
+  @override
+  String get helpSupersetQ => 'Làm sao để tạo superset?';
+
+  @override
+  String get helpSupersetA =>
+      'Trong trình chỉnh sửa bài tập mẫu, chạm vào biểu tượng liên kết giữa hai bài để ghép chuỗi.';
+
+  @override
+  String get helpRangeQ => 'Làm sao để đặt khoảng rep như 8-12?';
+
+  @override
+  String get helpRangeA => 'Trong trình chỉnh sửa bài tập mẫu, nhấn giữ vào số rep.';
+
+  @override
+  String get helpRestQ => 'Mỗi bài tập có thể có thời gian nghỉ riêng không?';
+
+  @override
+  String helpRestA(String settings, String rest, String section) {
+    return 'Có: mở bài tập › $settings › $rest. Thời gian nghỉ mặc định nằm ở Cài đặt › $section.';
+  }
+
+  @override
+  String get helpSidesQ => 'Làm sao để ghi riêng tay/chân trái và phải?';
+
+  @override
+  String helpSidesA(String settings, String sides) {
+    return 'Mở bài tập › $settings › $sides.';
+  }
+
+  @override
+  String get helpPairQ => 'Tạ đơn: ghi một quả hay cả hai?';
+
+  @override
+  String helpPairA(String pair) {
+    return 'Một quả. Bật “$pair” trong cài đặt bài tập, tổng khối lượng sẽ tự tính cả hai.';
+  }
+
+  @override
+  String get helpKeepQ => 'Hiệp tính giờ có thể đếm tiếp sau khi hết giờ không?';
+
+  @override
+  String helpKeepA(String keep) {
+    return 'Có: bật “$keep” trong cài đặt bài tập. Máy sẽ kêu bíp khi hết giờ và đếm tiếp cho đến khi bạn dừng.';
+  }
+
+  @override
+  String get helpDayOffQ => 'Làm sao để đánh dấu ngày nghỉ, ốm hoặc đi công tác?';
+
+  @override
+  String get helpDayOffA =>
+      'Ở Trang chủ, nhấn giữ vào ngày đó trong tuần. Chuỗi ngày tập và nhắc nhở sẽ bỏ qua ngày đó.';
+
+  @override
+  String get helpImportQ => 'Tôi có thể nhập lịch sử tập từ Hevy, Strong hoặc app khác không?';
+
+  @override
+  String helpImportA(String section, String row) {
+    return 'Có: Cài đặt › $section › $row. App cũng đọc được dữ liệu từ FitNotes, Fitbod, JEFIT, StrongLifts, Liftosaur và Lyfta.';
+  }
+
+  @override
+  String get helpPhoneQ => 'Làm sao để chuyển dữ liệu sang điện thoại mới?';
+
+  @override
+  String helpPhoneA(String section, String import) {
+    return 'Xuất bản sao lưu trong Cài đặt › $section và mở trên điện thoại mới bằng “$import”.';
+  }
+
+  @override
+  String get helpSlowQ => 'Ứng dụng chạy hơi chậm trên máy của tôi';
+
+  @override
+  String helpSlowA(String section, String perf, String lite) {
+    return 'Cài đặt › $section › $perf › $lite. Tùy chọn này tắt hiệu ứng làm mờ, phần nặng nhất.';
+  }
+
+  @override
+  String get helpStreakQ => 'Why did my streak break?';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › $section › $row so only your weekly goal counts.';
+  }
+
+  @override
+  String get helpPlatesQ => 'Cần lắp bao nhiêu bánh tạ lên đòn?';
+
+  @override
+  String helpPlatesA(String tool, String places) {
+    return 'Dùng “$tool” trong Công cụ. Bánh tạ và thanh đòn của phòng tập được cài trong “$places”.';
+  }
+
+  @override
+  String get helpRaceQ => 'Làm sao để so sánh với buổi tập trước?';
+
+  @override
+  String helpRaceA(String race) {
+    return 'Trong lúc tập, chạm vào thẻ ở trên cùng: “$race”.';
+  }
+
+  @override
+  String get helpFastQ => 'Tôi quên bấm kết thúc nhịn ăn';
+
+  @override
+  String helpFastA(String adjust) {
+    return 'Hãy kết thúc rồi chạm “$adjust” trên thông báo, hoặc chạm vào lần nhịn ăn trong bảng theo dõi để sửa giờ.';
+  }
+
+  @override
+  String get helpGo => 'Xem thử';
+
+  @override
+  String get helpHomeOrderQ => 'Tôi có thể đổi thứ tự trên Trang chủ không?';
+
+  @override
+  String helpHomeOrderA(String section, String row) {
+    return 'Có: Cài đặt › $section › “$row”. Nhấn giữ và kéo các mục, hoặc tắt những mục bạn không dùng.';
+  }
+
+  @override
+  String get helpCustomQ => 'Tôi có thể tự tạo bài tập riêng không?';
+
+  @override
+  String helpCustomA(String button) {
+    return 'Có: trong mục Bài tập, chạm “$button”. Bạn chọn tên, nhóm cơ và dụng cụ, rồi dùng như mọi bài khác.';
+  }
+
+  @override
+  String get helpWarmupQ => 'Ứng dụng có tự thêm hiệp khởi động cho tôi không?';
+
+  @override
+  String helpWarmupA(String settings, String warm, String tool) {
+    return 'Có: mở bài tập › $settings › “$warm”. Để tự tính thủ công, dùng “$tool” trong Công cụ.';
+  }
+
+  @override
+  String get helpPassQ => 'Tôi có thể lưu thẻ thành viên phòng gym trong app không?';
+
+  @override
+  String helpPassA(String row, String section) {
+    return 'Có: “$row” trong Cài đặt › $section. App sẽ hiển thị mã vạch hoặc mã QR để quét ở cửa.';
+  }
+
+  @override
+  String get helpStepsQ => 'Tại sao tôi không thấy số bước chân?';
+
+  @override
+  String helpStepsA(String row, String section) {
+    return 'Số bước chân được đọc từ Health Connect, có sẵn từ Android 14 trở lên. Máy đời cũ hơn sẽ không có. Nếu máy hỗ trợ, hãy bật “$row” trong Cài đặt › $section.';
+  }
+
+  @override
+  String get helpNfcQ => 'Có thể chạm điện thoại để bắt đầu tập không?';
+
+  @override
+  String helpNfcA(String row, String section) {
+    return 'Có, với thẻ dán NFC: “$row” trong Cài đặt › $section. Dán thẻ ở phòng tập và chạm điện thoại để mở buổi tập hôm nay.';
+  }
+
+  @override
+  String get helpCleanQ => 'Làm sao để màn hình Dinh dưỡng gọn gàng hơn?';
+
+  @override
+  String helpCleanA(String button) {
+    return 'Trong mục Dinh dưỡng, chạm nút thanh trượt ở góc trên (“$button”) và tắt những mục bạn không theo dõi.';
+  }
+
+  @override
+  String alsoWorksMuscles(String muscles) {
+    return 'Cũng tác động vào $muscles';
+  }
+
+  @override
+  String get wearSyncAllow => 'Cho phép Bluetooth';
+
+  @override
+  String get wearSyncSearching => 'Đang tìm điện thoại…';
+
+  @override
+  String get wearSyncNotFound => 'Không thấy điện thoại';
+
+  @override
+  String get wearSyncBluetoothOff => 'Bluetooth đang tắt';
+
+  @override
+  String get watchRow => 'Đồng hồ Wear OS';
+
+  @override
+  String get watchTitle => 'Đồng hồ Wear OS';
+
+  @override
+  String get watchSubtitle => 'Giáo án trên cổ tay, buổi tập quay về điện thoại';
+
+  @override
+  String get watchPoint1 => 'Cài Kangtu lên đồng hồ';
+
+  @override
+  String get watchPoint1Body => 'Cùng một ứng dụng như trên điện thoại. Chạm để xem hướng dẫn cài.';
+
+  @override
+  String get watchPoint2 => 'Mở Kangtu trên cả hai';
+
+  @override
+  String get watchPoint2Body =>
+      'Chúng tự đồng bộ qua Bluetooth vốn đã nối điện thoại và đồng hồ. Không cần Internet.';
+
+  @override
+  String get watchPoint3 => 'Tập với đồng hồ';
+
+  @override
+  String get watchPoint3Body => 'Những gì bạn làm trên đồng hồ sẽ về điện thoại vào lần tới cả hai cùng mở.';
+
+  @override
+  String get watchUse => 'Đồng bộ với đồng hồ';
+
+  @override
+  String get watchUseHint => 'Chỉ khi bạn có đồng hồ. Sẽ xin quyền Bluetooth';
+
+  @override
+  String get watchTurnOnBluetooth => 'Bật Bluetooth';
+
+  @override
+  String get watchSyncNow => 'Đồng bộ ngay';
+
+  @override
+  String get watchSearching => 'Đang tìm đồng hồ…';
+
+  @override
+  String get watchSearchingHint => 'Mở Kangtu trên đồng hồ nếu chưa mở.';
+
+  @override
+  String get watchBluetoothOff => 'Bluetooth đang tắt.';
+
+  @override
+  String get watchNotFound => 'Không thấy đồng hồ. Mở Kangtu trên đồng hồ rồi thử lại.';
+
+  @override
+  String get watchNever => 'Chưa đồng bộ.';
+
+  @override
+  String watchLast(String when) {
+    return 'Đã đồng bộ $when.';
+  }
+
+  @override
+  String watchLastWith(String name, String when) {
+    return 'Đã đồng bộ với $name $when.';
+  }
+
+  @override
+  String get watchTip => 'Beta: chưa thử trên mọi đồng hồ. Nếu lỗi, hãy báo trên GitHub.';
+
+  @override
+  String get mineralsTracker => 'Sắt và kali';
+
+  @override
+  String get ironLabel => 'Sắt';
+
+  @override
+  String get potassiumLabel => 'Kali';
+
+  @override
+  String mineralsCoverage(int known, int total) {
+    return '$known/$total món ăn hôm nay có dữ liệu sắt và kali';
+  }
+
+  @override
+  String get mineralsHint =>
+      'Chỉ một số món trong danh sách có sẵn dữ liệu sắt và kali, nên tổng số chỉ tính những món có thông tin. Bạn có thể tự thêm vào món ăn của mình hoặc dùng AI.';
+
+  @override
+  String get qsRow => 'Ô trong Cài đặt nhanh';
+
+  @override
+  String get qsRowHint => 'Buổi tập hôm nay hoặc thẻ phòng tập, từ bảng phía trên';
+
+  @override
+  String get qsTitle => 'Ô trong Cài đặt nhanh';
+
+  @override
+  String get qsSubtitle => 'Kéo Cài đặt nhanh xuống và vào ngay bằng một chạm, không cần tìm ứng dụng';
+
+  @override
+  String get qsToday => 'Buổi tập hôm nay';
+
+  @override
+  String get qsTodayHint => 'Giống nhãn NFC: mở những gì đã lên lịch hôm nay';
+
+  @override
+  String get qsPass => 'Thẻ phòng tập';
+
+  @override
+  String qsPassHint(String name) {
+    return 'Mở $name để quét ở cửa vào';
+  }
+
+  @override
+  String get qsPassNone => 'Hãy thêm thẻ phòng tập trước';
+
+  @override
+  String get qsRest => 'Ngày nghỉ';
+
+  @override
+  String get qsAdd => 'Thêm';
+
+  @override
+  String get qsAdded => 'Đã thêm';
+
+  @override
+  String get qsManual => 'Kéo Cài đặt nhanh xuống, chạm vào bút chì và kéo ô Kangtu vào các ô của bạn.';
+
+  @override
+  String get qsPassUse => 'Mở từ Cài đặt nhanh';
+
+  @override
+  String get qsPassUseHint => 'Ô trong Cài đặt nhanh sẽ mở thẻ này';
+
+  @override
+  String get measureAbdomen => 'Bụng';
+
+  @override
+  String get bfNeckBelow => 'Cổ (dưới yết hầu)';
+
+  @override
+  String get bfAbdomen => 'Bụng (ngang rốn)';
+
+  @override
+  String get bfWaistNarrow => 'Eo (chỗ nhỏ nhất)';
+
+  @override
+  String get bfHipWide => 'Hông (chỗ rộng nhất)';
+
+  @override
+  String get measureBp => 'Huyết áp';
+
+  @override
+  String get measureLeft => 'Trái';
+
+  @override
+  String get measureRight => 'Phải';
+
+  @override
+  String get measureLeftShort => 'T';
+
+  @override
+  String get measureRightShort => 'P';
+
+  @override
+  String get measureOneValue => 'Một giá trị';
+
+  @override
+  String get measureNoteHint => 'Ghi chú (không bắt buộc)';
+
+  @override
+  String get bpHigh => 'Tâm thu';
+
+  @override
+  String get bpLow => 'Tâm trương';
+
+  @override
+  String get bpPulse => 'Nhịp tim';
+
+  @override
+  String get bpPulseAdd => '+ Nhịp tim';
+
+  @override
+  String get autoHold => 'Tự nối hiệp đếm giờ';
+
+  @override
+  String get autoHoldHint => 'Sau khi hết giờ nghỉ, hiệp đếm giờ tiếp theo sẽ tự động bắt đầu';
+
+  @override
+  String get recoveryTitle => 'Phục hồi';
+
+  @override
+  String get recoverySettingHint => 'Xông hơi, ngâm lạnh và hít thở, tách riêng khỏi các buổi tập tạ';
+
+  @override
+  String get recoveryKindSauna => 'Xông hơi';
+
+  @override
+  String get recoveryKindCold => 'Ngâm lạnh';
+
+  @override
+  String get recoveryKindContrast => 'Nóng lạnh xen kẽ';
+
+  @override
+  String get recoveryKindBreath => 'Hít thở';
+
+  @override
+  String get recoveryDescSauna => 'Thời gian, nhiệt độ và số hiệp';
+
+  @override
+  String get recoveryDescCold => 'Tắm nước đá hoặc vòi sen lạnh';
+
+  @override
+  String get recoveryDescContrast => 'Nóng và lạnh luân phiên từng hiệp';
+
+  @override
+  String get recoveryDescBreath => 'Có hướng dẫn nhịp để thư giãn sâu';
+
+  @override
+  String get recoveryThisWeek => 'Tuần này';
+
+  @override
+  String get recoveryHeat => 'Nhiệt nóng';
+
+  @override
+  String get recoveryCold => 'Ngâm lạnh';
+
+  @override
+  String get recoveryLog => 'Ghi lại';
+
+  @override
+  String get recoveryRecent => 'Gần nhất';
+
+  @override
+  String get recoveryEmpty =>
+      'Chưa có dữ liệu. Hãy ghi lại buổi xông hơi, ngâm lạnh hoặc vài phút tập thở: mọi thứ được tách riêng khỏi lịch tập của bạn.';
+
+  @override
+  String get recoveryMinutes => 'Phút';
+
+  @override
+  String get recoveryTemp => 'Nhiệt độ';
+
+  @override
+  String get recoveryRounds => 'Số hiệp';
+
+  @override
+  String get recoveryAdd => 'Thêm';
+
+  @override
+  String get recoveryNoteHint => 'Cảm giác thế nào? (tùy chọn)';
+
+  @override
+  String get recoveryTimer => 'Bấm giờ';
+
+  @override
+  String get recoveryTimerStop => 'Dừng';
+
+  @override
+  String get recoveryDeleteTitle => 'Xóa mục này?';
+
+  @override
+  String recoveryRoundsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n hiệp', one: '1 hiệp');
+    return '$_temp0';
+  }
+
+  @override
+  String recoveryHomeDetail(int min) {
+    return '$min phút tuần này';
+  }
+
+  @override
+  String get breathIn => 'Hít vào';
+
+  @override
+  String get breathHold => 'Nín thở';
+
+  @override
+  String get breathOut => 'Thở ra';
+
+  @override
+  String get breathRest => 'Nghỉ';
+
+  @override
+  String get breathBox => 'Thở vuông';
+
+  @override
+  String get breathRelax => 'Thư giãn';
+
+  @override
+  String get breathEven => 'Đều nhịp';
+
+  @override
+  String get breathStart => 'Bắt đầu';
+
+  @override
+  String get breathAgain => 'Lặp lại';
+
+  @override
+  String get breathDone => 'Xong';
+
+  @override
+  String get mealAiNoData => 'AI chỉ trả lời bằng chữ, không có dữ liệu';
+
+  @override
+  String get mealAiNoDataHint =>
+      'Hãy dán lại toàn bộ yêu cầu. Một số trợ lý từ chối khi không thấy rõ ảnh hoặc món ăn: hãy mô tả món ăn bằng một câu ngắn.';
+
+  @override
+  String get mealAiCutOff => 'Câu trả lời bị cắt giữa chừng';
+
+  @override
+  String get mealAiCutOffHint => 'Hãy yêu cầu AI gửi nốt phần còn lại, hoặc trả lời với ít món ăn hơn.';
+
+  @override
+  String get recoveryGoal => 'Mục tiêu';
+
+  @override
+  String get recoveryRest => 'Nghỉ';
+
+  @override
+  String get recoveryStart => 'Bắt đầu bấm giờ';
+
+  @override
+  String get recoveryJustLog => 'Chỉ ghi lại, không bấm giờ';
+
+  @override
+  String get recoveryWhen => 'When';
+
+  @override
+  String get recoveryWhenHelp => 'When was the session?';
+
+  @override
+  String get recoveryErrFuture => 'That time hasn\'t come yet';
+
+  @override
+  String recoveryRoundOf(int n, int total) {
+    return 'Hiệp $n / $total';
+  }
+
+  @override
+  String get recoveryPause => 'Tạm dừng';
+
+  @override
+  String get recoveryResume => 'Tiếp tục';
+
+  @override
+  String get recoveryNext => 'Tiếp theo';
+
+  @override
+  String get recoveryFinish => 'Hoàn thành';
+
+  @override
+  String get recoveryOvertime => 'Thêm giờ';
+
+  @override
+  String get recoveryFeel => 'Bạn cảm thấy thế nào?';
+
+  @override
+  String get recoveryFeelLow => 'Kém hơn';
+
+  @override
+  String get recoveryFeelHigh => 'Tốt hơn';
+
+  @override
+  String get recoveryGoalHeat => 'Mục tiêu xông nóng (phút/tuần)';
+
+  @override
+  String get recoveryGoalCold => 'Mục tiêu ngâm lạnh (phút/tuần)';
+
+  @override
+  String recoveryOfGoal(int min) {
+    return 'trên $min phút tuần này';
+  }
+
+  @override
+  String recoveryBestCold(String time) {
+    return 'Ngâm lạnh lâu nhất: $time';
+  }
+
+  @override
+  String recoveryBestHold(String time) {
+    return 'Nín thở lâu nhất: $time';
+  }
+
+  @override
+  String get recoveryMobility => 'Linh hoạt và giãn cơ';
+
+  @override
+  String get recoveryMobilityHint => 'Mở các bài giãn cơ trong thư viện';
+
+  @override
+  String get recoveryTipTitle => 'Trước khi bắt đầu';
+
+  @override
+  String get recoveryTipBody =>
+      'Uống đủ nước, bước ra ngay nếu thấy chóng mặt và không bao giờ ngâm lạnh sâu một mình. Nếu bạn có bệnh tim mạch hoặc huyết áp, hãy hỏi ý kiến bác sĩ trước.';
+
+  @override
+  String get recoveryTipOk => 'Đã hiểu';
+
+  @override
+  String get breathRetention => 'Giữ hơi';
+
+  @override
+  String breathRetentionHow(int breaths, int rounds) {
+    return 'Hít sâu $breaths nhịp, sau đó thở ra và nín thở lâu nhất ở mức thoải mái. $rounds hiệp.';
+  }
+
+  @override
+  String get breathRetentionSafe =>
+      'Ngồi hoặc nằm xuống, tuyệt đối không tập dưới nước hoặc khi đang lái xe.';
+
+  @override
+  String get breathFast => 'Hít thở sâu';
+
+  @override
+  String get breathHoldOut => 'Thở ra và giữ hơi';
+
+  @override
+  String get breathRelease => 'Thở bình thường';
+
+  @override
+  String get breathRecover => 'Hít vào và giữ hơi';
+
+  @override
+  String get bodyLoadSetting => 'Tính cả trọng lượng cơ thể';
+
+  @override
+  String get bodyLoadSettingHint =>
+      'Tổng khối lượng (volume) sẽ tính trọng lượng cơ thể ngày hôm đó cộng thêm tạ đeo thêm (hoặc trừ lực hỗ trợ). Kỷ lục vẫn tính theo mức tạ đeo thêm.';
+
+  @override
+  String get lengthUnitsLabel => 'Số đo cơ thể';
+
+  @override
+  String get workoutFullView => 'Xem chi tiết';
+
+  @override
+  String routineRepeatTag(int n, int total) {
+    return 'Lượt $n / $total';
+  }
+
+  @override
+  String get routineAddAgain => 'Thêm lần nữa';
+
+  @override
+  String get routineAddAgainHint => 'Tập lại bài này ở phần sau của buổi tập, với các hiệp riêng';
+
+  @override
+  String get routineAddedAgain => 'Đã thêm vào cuối buổi tập';
+
+  @override
+  String get routineAddedAgainHint => 'Kéo bài tập đến vị trí bạn muốn tập';
+
+  @override
+  String get restGlowSetting => 'Sáng viền màn hình khi hết giờ nghỉ';
+
+  @override
+  String get restGlowHint =>
+      'Viền màn hình sẽ phát sáng khi kết thúc thời gian nghỉ để bạn nhận biết ngay cả khi không nghe thấy tiếng chuông';
+
+  @override
+  String bodyweightRatio(String x) {
+    return '1RM ước tính của bạn bằng $x× trọng lượng cơ thể';
+  }
+
+  @override
+  String get healthAddReading => 'Thêm chỉ số';
+
+  @override
+  String get healthFromYours => 'Từ Health Connect và các lần đo của bạn · 30 ngày qua';
+
+  @override
+  String get reportKindSummary => 'Tóm tắt';
+
+  @override
+  String get reportKindSummaryHint => 'Tổng quan giai đoạn: tổng số, kỷ lục và mức trung bình';
+
+  @override
+  String get reportKindTraining => 'Tập luyện';
+
+  @override
+  String get reportKindTrainingHint => 'Dành cho HLV: mọi buổi tập kèm số hiệp, RPE và ghi chú';
+
+  @override
+  String get reportKindNutrition => 'Dinh dưỡng';
+
+  @override
+  String get reportKindNutritionHint => 'Dành cho chuyên gia dinh dưỡng: mục tiêu, tổng ngày và từng bữa ăn';
+
+  @override
+  String get reportKindFull => 'Toàn bộ';
+
+  @override
+  String get reportKindFullHint => 'Tập luyện, dinh dưỡng, cơ thể và sức khỏe theo từng ngày';
+
+  @override
+  String get reportKindFullNoFoodHint => 'Tập luyện, cơ thể và sức khỏe theo từng ngày';
+
+  @override
+  String get reportKickerTraining => 'BÁO CÁO TẬP LUYỆN CHI TIẾT';
+
+  @override
+  String get reportKickerNutrition => 'BÁO CÁO DINH DƯỠNG';
+
+  @override
+  String get reportKickerFull => 'BÁO CÁO TOÀN DIỆN';
+
+  @override
+  String get reportWorkoutLog => 'Nhật ký tập luyện';
+
+  @override
+  String get reportFoodLog => 'Nhật ký ăn uống';
+
+  @override
+  String get reportDayByDay => 'Chi tiết từng ngày';
+
+  @override
+  String get reportGoalsLabel => 'Mục tiêu hàng ngày';
+
+  @override
+  String get reportGoalsRest => 'Mục tiêu ngày nghỉ';
+
+  @override
+  String get reportKcalOnTarget => 'Số ngày đạt trong khoảng 10% mục tiêu calo';
+
+  @override
+  String get reportProteinMet => 'Số ngày đạt mục tiêu đạm (protein)';
+
+  @override
+  String get reportDailyTotals => 'Tổng hợp theo ngày';
+
+  @override
+  String get reportDateCol => 'NGÀY';
+
+  @override
+  String reportReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n lần đo', one: '1 lần đo');
+    return '$_temp0';
+  }
+
+  @override
+  String get reportHealthAvg => 'Sức khỏe · trung bình ngày';
+
+  @override
+  String get reportBodyHealth => 'Cơ thể và sức khỏe';
+
+  @override
+  String get reportCopyMarkdown => 'Sao chép dạng Markdown';
+
+  @override
+  String reportDetailCap(int n) {
+    return 'Báo cáo chi tiết bao gồm tối đa $n ngày, tính đến ngày cuối cùng bạn chọn.';
+  }
+
+  @override
+  String get nutritionCopyDay => 'Sao chép dữ liệu ngày';
+
+  @override
+  String get nutritionCopyFood => 'Chỉ bữa ăn';
+
+  @override
+  String get nutritionCopyFoodHint => 'Các bữa ăn, thực phẩm, calo và dinh dưỡng đa lượng';
+
+  @override
+  String get nutritionCopyAll => 'Toàn bộ trong ngày';
+
+  @override
+  String get nutritionCopyAllHint => 'Bao gồm cả buổi tập, cân nặng và dữ liệu sức khỏe';
+
+  @override
+  String get routineGroupHint => 'Nhóm là một thư mục để sắp xếp các giáo án. Bài tập vẫn nằm trong giáo án.';
+
+  @override
+  String get ramadanSuhoor => 'Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanMode => 'Ramadan mode';
+
+  @override
+  String get ramadanModeHint =>
+      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+
+  @override
+  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+
+  @override
+  String ramadanDay(int n) {
+    return 'Ramadan · day $n';
+  }
+
+  @override
+  String get ramadanUntilIftar => 'Until iftar';
+
+  @override
+  String get ramadanEatWindow => 'You can eat';
+
+  @override
+  String ramadanIftarAt(String time) {
+    return 'Iftar at $time';
+  }
+
+  @override
+  String ramadanSuhoorUntil(String time) {
+    return 'Suhoor until $time';
+  }
+
+  @override
+  String get ramadanSkippedToday => 'Not fasting today';
+
+  @override
+  String get ramadanSkippedHint => 'It counts as a day to make up';
+
+  @override
+  String ramadanFasted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanOwed(int n) {
+    return '$n to make up';
+  }
+
+  @override
+  String get ramadanSkip => 'Not fasting today';
+
+  @override
+  String get ramadanSkipUndo => 'Fasting today';
+
+  @override
+  String get ramadanRestart => 'Start a new Ramadan';
+
+  @override
+  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+
+  @override
+  String get trendFullView => 'Xem đầy đủ';
+
+  @override
+  String get trendTop => 'Hiệp nặng nhất';
+
+  @override
+  String get trendTopAssisted => 'Ít hỗ trợ nhất';
+
+  @override
+  String get trendReps => 'Nhiều lần lặp nhất';
+
+  @override
+  String get trendVolume => 'Khối lượng';
+
+  @override
+  String get trendTotalReps => 'Tổng số lần lặp';
+
+  @override
+  String get trendSlope => 'Xu hướng';
+
+  @override
+  String get trendFlat => 'Ổn định';
+
+  @override
+  String trendUpMonth(String v) {
+    return 'Tăng khoảng $v mỗi tháng';
+  }
+
+  @override
+  String trendDownMonth(String v) {
+    return 'Giảm khoảng $v mỗi tháng';
+  }
+
+  @override
+  String trendUpWeek(String v) {
+    return 'Tăng khoảng $v mỗi tuần';
+  }
+
+  @override
+  String trendDownWeek(String v) {
+    return 'Giảm khoảng $v mỗi tuần';
+  }
+
+  @override
+  String get trendFlatLine => 'Ổn định trong giai đoạn này';
+
+  @override
+  String trendPerMonth(String v) {
+    return '$v/tháng';
+  }
+
+  @override
+  String trendPerWeek(String v) {
+    return '$v/tuần';
+  }
+
+  @override
+  String get trendLineHint => 'Đường nét đứt là xu hướng của bạn. Kéo trên biểu đồ để xem từng ngày.';
+
+  @override
+  String get trendNeedMore => 'Ghi thêm vài lần trong giai đoạn này để thấy xu hướng.';
+
+  @override
+  String get muscleGoalsHint =>
+      'Bạn muốn bao nhiêu hiệp nặng cho mỗi nhóm cơ. Chọn một mức cho tất cả, rồi chỉnh từng nhóm cơ.';
+
+  @override
+  String get muscleGoalsAll => 'Tất cả nhóm cơ';
+
+  @override
+  String get muscleLevelKeep => 'Duy trì';
+
+  @override
+  String get muscleLevelLight => 'Nhẹ';
+
+  @override
+  String get muscleLevelStandard => 'Tiêu chuẩn';
+
+  @override
+  String get muscleLevelHigh => 'Cao';
+
+  @override
+  String get muscleLevelMax => 'Rất cao';
+
+  @override
+  String get muscleGoalsWeek => 'Mỗi tuần';
+
+  @override
+  String get muscleGoalsMonth => 'Mỗi tháng';
+
+  @override
+  String get muscleGoalOff => 'Không tập';
+
+  @override
+  String get muscleGoalReset => 'Giống tất cả';
+
+  @override
+  String get muscleGoalsEdit => 'Mục tiêu';
+
+  @override
+  String muscleOfGoal(String done, String goal) {
+    return '$done / $goal';
+  }
+
+  @override
+  String muscleGoalsMet(int n, int total) {
+    return '$n / $total nhóm cơ đạt mục tiêu';
+  }
+
+  @override
+  String get addMusclesWidget => 'Thêm widget hiệp theo nhóm cơ';
+
+  @override
+  String get widgetHintMuscles => 'Số hiệp tuần này của từng nhóm cơ, dạng danh sách';
+
+  @override
+  String get bodyShareSetting => 'Tỷ lệ cân nặng cơ thể';
+
+  @override
+  String get bodyShareHint => 'Bạn nâng bao nhiêu phần cân nặng. Hít đất khoảng 65 %, kéo xà và squat 100 %.';
+
+  @override
+  String bodyShareCustom(int percent) {
+    return 'Giá trị riêng · chạm để về $percent %';
+  }
+
+  @override
+  String get recoveryAdjust => 'Điều chỉnh';
+
+  @override
+  String get recoverySpeedTitle => 'Khả năng phục hồi';
+
+  @override
+  String get recoverySpeedHint => 'Nếu bản đồ nói cơ đã sẵn sàng mà vẫn còn đau, hãy chọn Chậm.';
+
+  @override
+  String get recoverySpeedLabel => 'Bạn phục hồi nhanh thế nào';
+
+  @override
+  String get recoverySpeedFast => 'Nhanh';
+
+  @override
+  String get recoverySpeedNormal => 'Bình thường';
+
+  @override
+  String get recoverySpeedSlow => 'Chậm';
+
+  @override
+  String get recoveryHowItWorks =>
+      'Nó tính mỗi hiệp với số lần lặp, mức nặng với bạn (so với kỷ lục của bạn ở bài đó) và mức gắng sức bạn ghi: hiệp đến kiệt sức mệt hơn hiệp còn 3 lần dự trữ, và buổi tập dài cần lâu hơn để hồi lại.';
+
+  @override
+  String get trendChange => 'Thay đổi trong giai đoạn';
+
+  @override
+  String get trendCount => 'Mục';
+
+  @override
+  String get trendLow => 'Thấp nhất';
+
+  @override
+  String get dayTapHint => 'Chạm vào bài tập hoặc thời gian để sửa.';
+
+  @override
+  String get forgotEndTitle => 'Quên kết thúc?';
+
+  @override
+  String forgotEndBody(String time) {
+    return 'Hiệp cuối của bạn lúc $time. Nếu bạn dừng ở đó, hãy kết thúc buổi tập vào giờ đó để thời lượng đúng.';
+  }
+
+  @override
+  String forgotEndAction(String time) {
+    return 'Kết thúc lúc $time';
+  }
+
+  @override
+  String get suppProgressTitle => 'Supplement streak';
+
+  @override
+  String get suppProgressAll => 'All supplements';
+
+  @override
+  String get suppStreakNow => 'Streak';
+
+  @override
+  String get suppStreakBest => 'Best streak';
+
+  @override
+  String get suppThisMonth => 'This month';
+
+  @override
+  String suppDaysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get suppLegendAll => 'All taken';
+
+  @override
+  String get suppLegendSome => 'Some';
+
+  @override
+  String get suppLegendNone => 'Missed';
+
+  @override
+  String get suppEachOne => 'Each one, last 30 days';
+
+  @override
+  String get suppSince => 'Taking it since';
+
+  @override
+  String get suppTotalTakes => 'Times taken';
+
+  @override
+  String get suppLast30 => 'Last 30 days';
+
+  @override
+  String get suppNotDueYet => 'Nothing due yet';
+
+  @override
+  String get scanRow => 'Scan a barcode';
+
+  @override
+  String get scanRowHint => 'With Kangtu Scanner';
+
+  @override
+  String get scannerTitle => 'Kangtu Scanner';
+
+  @override
+  String get scannerKicker => 'Community app · not part of Kangtu';
+
+  @override
+  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+
+  @override
+  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+
+  @override
+  String get scannerGet => 'Get Kangtu Scanner';
+
+  @override
+  String get routeDistanceCaps => 'DISTANCE';
+
+  @override
+  String get routeSplits => 'Splits';
+
+  @override
+  String get routePaceCaps => 'PACE';
+
+  @override
+  String get routeLabel => 'Route';
+
+  @override
+  String get routeMoving => 'Moving time';
+
+  @override
+  String get routeClimb => 'Elevation gain';
+
+  @override
+  String get routeHeart => 'Avg heart rate';
+
+  @override
+  String get routeSpeed => 'Avg speed';
+
+  @override
+  String get routeEnergy => 'Calories';
+
+  @override
+  String get routeBpm => 'bpm';
+
+  @override
+  String get routeLook => 'Route style';
+
+  @override
+  String get routeLookNormal => 'Normal';
+
+  @override
+  String get routeLook3d => '3D';
+
+  @override
+  String get routeLookLed => 'LED';
+
+  @override
+  String get routeLineColor => 'Line color';
+
+  @override
+  String get importRoute => 'Import a route';
+
+  @override
+  String get importRouteHint => 'GPX or FIT · Strava, Garmin, Komoot';
+
+  @override
+  String get routeNoneFound => 'No route in that file';
+
+  @override
+  String get routeAlreadyHere => 'Those routes were already here';
+
+  @override
+  String routesAdded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n routes added',
+      one: 'Route added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeAdd => 'Add the route';
+
+  @override
+  String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
+
+  @override
+  String get useRuler => 'Use the ruler';
+
+  @override
+  String get aiSetting => 'Features with AI';
+
+  @override
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Kangtu, JSON or CSV.';
+
+  @override
+  String get momentAddNote => 'Add a note';
+
+  @override
+  String get momentNoteTitle => 'Photo note';
+
+  @override
+  String get momentNoteHint => 'Pump, lighting, time of day…';
+
+  @override
+  String get saveChangesPickBody =>
+      'Pick the changes to keep. Next time you start the routine, it will have them.';
+
+  @override
+  String get stretchStartNow => 'Start now';
+
+  @override
+  String get stretchStartHint => 'A session with just this stretch, to log it';
+
+  @override
+  String get stretchAddToSession => 'Add to the workout';
+
+  @override
+  String get stretchAddHint => 'It goes into the workout you have open';
+
+  @override
+  String get hevyPasteRow => 'Paste a workout from Hevy';
+
+  @override
+  String get hevyPasteHint =>
+      'In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.';
+
+  @override
+  String get hevyPasteNothing => 'No sets in this text yet.';
+
+  @override
+  String get hevyImport => 'Add to history';
+
+  @override
+  String get routesBeta => 'Routes';
+
+  @override
+  String get routesBetaHint => 'Runs, rides and hikes from GPX or FIT files';
+
+  @override
+  String get routesEmpty =>
+      'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n routes', one: '1 route');
+    return '$_temp0 this month · $distance';
+  }
+
+  @override
+  String get routeBestsCaps => 'BESTS';
+
+  @override
+  String get routeRecord => 'Record';
+
+  @override
+  String get routeLongest => 'Longest';
+
+  @override
+  String routeYourBest(String time) {
+    return 'Your best $time';
+  }
+
+  @override
+  String get widgetGlassSetting => 'See-through background';
+
+  @override
+  String get widgetGlassHint =>
+      'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.';
+
+  @override
+  String get widgetOpacity => 'Opacity';
+
+  @override
+  String get saveToMyFoods => 'Save to My foods';
+
+  @override
+  String get savedToMyFoods => 'Saved to My foods';
+
+  @override
+  String get feelTitle => 'How did it go?';
+
+  @override
+  String get feelStars => 'Rating';
+
+  @override
+  String get feelStrain => 'Effort';
+
+  @override
+  String get strainLevel1 => 'Easy';
+
+  @override
+  String get strainLevel2 => 'Comfortable';
+
+  @override
+  String get strainLevel3 => 'Hard';
+
+  @override
+  String get strainLevel4 => 'Very hard';
+
+  @override
+  String get strainLevel5 => 'All out';
+
+  @override
+  String get stickerAdd => 'Add another';
+
+  @override
+  String get inYourRoutines => 'In your routines';
+
+  @override
+  String get progEffortCap => 'Max effort';
+
+  @override
+  String nextTough(String cap) {
+    return 'same weight: last time went past $cap';
+  }
+
+  @override
+  String get colorPickTitle => 'Your colour';
+
+  @override
+  String get colorPickUse => 'Use this colour';
+
+  @override
+  String get tplCalisPush => 'Lộ trình 5 cấp độ từ hít đất hạ chậm đến hít đất một tay';
+
+  @override
+  String get tplCalisPull => 'Khởi động và 5 cấp độ từ kéo lưng, treo xà đến kéo xà đơn chuẩn';
+
+  @override
+  String get tplCalisSquat => 'Khởi động và 5 cấp độ từ squat sâu đến pistol squat một chân';
+
+  @override
+  String progLevelReadyTitle(String nextLevel) {
+    return 'Sẵn sàng lên $nextLevel';
+  }
+
+  @override
+  String progLevelReadyBody(String currentLevel) {
+    return 'Bạn đã đạt đủ mục tiêu của $currentLevel. Hãy thử nâng cấp ở buổi tập tiếp theo.';
+  }
+
+  @override
+  String progLevelMasteredTitle(String level) {
+    return 'Hoàn thành $level';
+  }
+
+  @override
+  String get progLevelMasteredBody =>
+      'Bạn đã chạm mốc cấp cao nhất. Tiếp tục tăng số lần lặp chuẩn hoặc thêm tạ.';
 }

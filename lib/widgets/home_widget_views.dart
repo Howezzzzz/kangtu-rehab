@@ -21,10 +21,26 @@ Color _heat(int level, GymColors gc) => level < 0
         : heatLevelColor(gc, level);
 
 BoxDecoration _card(GymColors gc, bool framed, double radius) => BoxDecoration(
-      color: gc.bgRaised,
+      color: fit.widgetGlass ? gc.bgRaised.withValues(alpha: fit.widgetOpacity / 100) : gc.bgRaised,
       borderRadius: framed ? BorderRadius.circular(radius) : null,
-      border: framed ? Border.all(color: gc.border, width: _kBorder) : null,
+      border: framed
+          ? Border.all(color: fit.widgetGlass || gc.bgRaised.a == 0 ? Colors.transparent : gc.border, width: _kBorder)
+          : null,
     );
+
+GymColors glassWidgetColors(GymColors gc) {
+  final dark = gc.text.computeLuminance() > 0.5;
+  final ink = dark ? Colors.white : const Color(0xFF14141A);
+  return gc.copyWith(
+    text: ink,
+    textSecondary: ink.withValues(alpha: 0.78),
+    textTertiary: ink.withValues(alpha: 0.6),
+    bgRaised2: ink.withValues(alpha: 0.14),
+    mutedFill: ink.withValues(alpha: 0.14),
+    heatEmpty: ink.withValues(alpha: 0.12),
+    border: ink.withValues(alpha: 0.22),
+  );
+}
 
 class HeatmapWidgetView extends StatelessWidget {
   const HeatmapWidgetView({
@@ -78,7 +94,7 @@ class HeatmapWidgetView extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(t.appName,
+                  child: Text('康途',
                       maxLines: 1,
                       overflow: TextOverflow.clip,
                       softWrap: false,
@@ -283,7 +299,7 @@ class TodayWidgetView extends StatelessWidget {
           ),
           child: Center(
             child: done
-                ? Icon(Icons.check_rounded, size: side * 0.34, color: gc.bgRaised)
+                ? Icon(Icons.check_rounded, size: side * 0.34, color: gc.bg)
                 : rest
                     ? Icon(Icons.local_cafe_rounded, size: side * 0.24, color: gc.sage)
                     : Icon(Icons.fitness_center_rounded, size: side * 0.22, color: tone),
@@ -499,6 +515,119 @@ class BodyWidgetView extends StatelessWidget {
             child: Center(
               child: BodyHeatArt(gc: gc, intensity: intensity, width: artW),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class MusclesWidgetView extends StatelessWidget {
+  const MusclesWidgetView({
+    super.key,
+    required this.gc,
+    required this.rows,
+    this.size = const Size(320, 220),
+    this.framed = true,
+  });
+
+  final GymColors gc;
+  final List<({String id, double sets, double target})> rows;
+  final Size size;
+  final bool framed;
+
+  static String _n(double v) => fmt((v * 2).round() / 2);
+
+  @override
+  Widget build(BuildContext context) {
+    const pad = 16.0;
+    final shown = rows.take(14).toList();
+    final half = (shown.length / 2).ceil();
+    Widget row(({String id, double sets, double target}) r) {
+      final pct = r.target <= 0 ? 0.0 : (r.sets / r.target).clamp(0.0, 1.0);
+      final done = r.target > 0 && r.sets >= r.target - 0.01;
+      return Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Expanded(
+            child: Text(t.muscle(r.id),
+                maxLines: 1,
+                overflow: TextOverflow.clip,
+                softWrap: false,
+                style: TextStyle(fontFamily: _kBody, fontSize: 11.5, fontWeight: FontWeight.w700, color: gc.text)),
+          ),
+          const SizedBox(width: 4),
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                  text: _n(r.sets),
+                  style: TextStyle(fontFamily: _kDisplay, fontSize: 11.5, fontWeight: FontWeight.w800, color: gc.text)),
+              if (r.target > 0)
+                TextSpan(
+                    text: '/${_n(r.target)}',
+                    style: TextStyle(fontFamily: _kBody, fontSize: 10, fontWeight: FontWeight.w600, color: gc.textTertiary)),
+            ]),
+            textDirection: TextDirection.ltr,
+          ),
+        ]),
+        const SizedBox(height: 3),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(100),
+          child: SizedBox(
+            height: 3,
+            child: Stack(children: [
+              Positioned.fill(child: ColoredBox(color: gc.bgRaised2)),
+              FractionallySizedBox(
+                widthFactor: pct,
+                heightFactor: 1,
+                alignment: AlignmentDirectional.centerStart,
+                child: ColoredBox(color: done ? gc.sage : gc.text),
+              ),
+            ]),
+          ),
+        ),
+      ]);
+    }
+
+    Widget column(Iterable<({String id, double sets, double target})> list) => Column(children: [
+          for (final r in list) Expanded(child: row(r)),
+          for (var i = list.length; i < half; i++) const Expanded(child: SizedBox()),
+        ]);
+
+    return Container(
+      width: size.width,
+      height: size.height,
+      padding: const EdgeInsets.all(pad),
+      decoration: _card(gc, framed, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 20,
+            child: Row(children: [
+              Expanded(
+                child: Text(t.muscleSetsList,
+                    maxLines: 1,
+                    overflow: TextOverflow.clip,
+                    softWrap: false,
+                    style: TextStyle(fontFamily: _kDisplay, fontSize: 15, fontWeight: FontWeight.w800, color: gc.text)),
+              ),
+              Text(titleCase(t.weekTab),
+                  style: TextStyle(fontFamily: _kBody, fontSize: 10.5, color: gc.textSecondary)),
+            ]),
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: shown.isEmpty
+                ? Center(
+                    child: Text(t.muscleMapEmpty,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontFamily: _kBody, fontSize: 12, color: gc.textSecondary)),
+                  )
+                : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Expanded(child: column(shown.take(half))),
+                    const SizedBox(width: 16),
+                    Expanded(child: column(shown.skip(half))),
+                  ]),
           ),
         ],
       ),

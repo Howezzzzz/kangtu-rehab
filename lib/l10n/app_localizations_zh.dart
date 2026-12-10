@@ -470,6 +470,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get muscleMap => '肌肉受训热力图';
 
   @override
+  String get bodyMap => '身体图';
+
+  @override
   String get days7 => '7天';
 
   @override
@@ -635,7 +638,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clearFilters => '清除筛选';
 
   @override
-  String get quickAddAmount => '记录了多少';
+  String get quickAddAmount => '吃了多少';
 
   @override
   String get homeCardsTitle => '首页卡片';
@@ -1724,10 +1727,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get freeForeverWhy => '无订阅、无广告、无付费功能。';
 
   @override
-  String get fullyOffline => '离线优先';
+  String get fullyOffline => '完全离线';
 
   @override
-  String get fullyOfflineWhy => '无账号、无服务器。唯一联网的是「检查更新」，只读版本信息、不发送你的任何数据。';
+  String get fullyOfflineWhy => '无账号、无服务器。';
 
   @override
   String get yoursToTake => '数据归你所有';
@@ -1774,7 +1777,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get welcomeKicker => '欢迎使用';
 
   @override
-  String get welcomeBlurb => '所有数据均保存在你的手机上。无账号、无任何费用；只有「检查更新」会用到网络。';
+  String get welcomeBlurb => '所有数据均保存在你的手机上。无账号、无网络连接要求、无任何费用。';
 
   @override
   String get welcomeStart => '立即开始';
@@ -1891,7 +1894,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String daysShort(int n) {
-    return '$n天';
+    return '${n}d';
   }
 
   @override
@@ -2132,6 +2135,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get supersetHint => '相连的动作之间不休息，直接进入下一个。';
+
+  @override
+  String get jumpSet => '跳组';
+
+  @override
+  String get jumpSetHint => '每个串联动作之后也休息，然后再做下一个。';
+
+  @override
+  String get jumpSetLink => '设为跳组';
 
   @override
   String get aiRoutine => '用 AI 生成计划';
@@ -2895,6 +2907,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stickerSaved => '已保存到相册';
 
   @override
+  String get stickerAnimated => 'Animated';
+
+  @override
+  String get stickerMakingVideo => 'Making the video…';
+
+  @override
+  String get stickerVideoSaved => 'Video saved to your gallery';
+
+  @override
+  String get stickerMotionDraw => 'Trace';
+
+  @override
+  String get stickerMotionComet => 'Comet';
+
+  @override
   String get stickerWeek => '本周';
 
   @override
@@ -2975,6 +3002,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get weekStartSetting => '每周开始于';
+
+  @override
+  String get streakByGoalSetting => 'Streak by weekly goal';
 
   @override
   String get stepOutOfWorkout => '暂停并离开';
@@ -3063,10 +3093,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stepsGrant => '点按以在 Health Connect 中允许';
 
   @override
-  String get stepsInfoRead => '这一项只读取步数。应用对 Health Connect 的其他读取与写入，见「健康数据」里的说明。';
+  String get stepsInfoRead => '只读取步数。不读取其他任何内容，也不会写入 Health Connect。';
 
   @override
-  String get stepsInfoLocal => '步数只保存在手机上。康途仅在检查更新时联网。';
+  String get stepsInfoLocal => '步数只保存在手机上。康途 从不联网。';
 
   @override
   String get stepsInfoOff => '可随时在设置或 Health Connect 中关闭。';
@@ -3403,6 +3433,176 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exerciseSettings => '此动作的设置';
 
   @override
+  String get exerciseSettingsHint => '休息、渐进、热身等';
+
+  @override
+  String get appIcon => '应用图标';
+
+  @override
+  String get appIconHint => '康途 在主屏幕上的样子';
+
+  @override
+  String get appIconColors => '颜色';
+
+  @override
+  String get appIconDesigns => '设计';
+
+  @override
+  String get appIconNote => '主屏幕可能需要几秒钟才会显示变化。';
+
+  @override
+  String get appIconDefault => '原版';
+
+  @override
+  String get appIconLight => '浅色';
+
+  @override
+  String get appIconSand => '沙色';
+
+  @override
+  String get appIconGraphite => '石墨';
+
+  @override
+  String get appIconSage => '鼠尾草';
+
+  @override
+  String get appIconNight => '夜色';
+
+  @override
+  String get appIconMaterial => 'Material';
+
+  @override
+  String get appIconMedal => '奖牌';
+
+  @override
+  String get appIconGlass => '玻璃';
+
+  @override
+  String get appIconStopwatch => '秒表';
+
+  @override
+  String get appIconMarble => '大理石';
+
+  @override
+  String get nfcRow => 'NFC 贴纸';
+
+  @override
+  String get nfcRowHint => '手机靠近即可查看今天的训练';
+
+  @override
+  String get nfcTitle => 'NFC 贴纸';
+
+  @override
+  String get nfcSubtitle => '一张贴纸管一整周';
+
+  @override
+  String get nfcPoint1 => '今天的训练，马上就绪';
+
+  @override
+  String get nfcPoint1Body => '把手机靠近，今天的训练计划就会连同动作一起打开。准备好了再开始。';
+
+  @override
+  String get nfcPoint2 => '休息日会告诉你';
+
+  @override
+  String get nfcPoint2Body => '如果今天是休息日你会看到，想练也照样可以练。';
+
+  @override
+  String get nfcPoint3 => '只需写入一次';
+
+  @override
+  String get nfcPoint3Body => '随时修改计划：贴纸总会打开当天安排的内容。';
+
+  @override
+  String get nfcUse => '使用贴纸';
+
+  @override
+  String get nfcUseHint => '关闭时，靠近贴纸不会有任何反应';
+
+  @override
+  String get nfcWrite => '写入贴纸';
+
+  @override
+  String get nfcOn => '开启';
+
+  @override
+  String get nfcOff => '关闭';
+
+  @override
+  String get todayRestBody => '休息也是计划的一部分。肌肉在你恢复时生长。';
+
+  @override
+  String get todayNotNow => '以后再说';
+
+  @override
+  String get nfcWaitTitle => '把贴纸靠近手机';
+
+  @override
+  String get nfcWaitBody => '贴在手机背面靠近摄像头的位置，直到手机振动。';
+
+  @override
+  String get nfcTip => '任何 NTAG213、215 或 216 贴纸都可以。它们最常见，价格也很便宜。';
+
+  @override
+  String get nfcDoneTitle => '贴纸已就绪';
+
+  @override
+  String get nfcDoneBody => '贴在你到达时能看到的地方：健身包、水瓶或储物柜。';
+
+  @override
+  String get nfcOffTitle => 'NFC 已关闭';
+
+  @override
+  String get nfcOffBody => '请在手机设置中打开 NFC 以写入贴纸。';
+
+  @override
+  String get nfcOpenSettings => '打开设置';
+
+  @override
+  String get nfcFailTitle => '无法写入';
+
+  @override
+  String get nfcErrLocked => '这张贴纸已锁定，无法写入。';
+
+  @override
+  String get nfcErrSmall => '这张贴纸放不下。请使用 NTAG213 或更大的贴纸。';
+
+  @override
+  String get nfcErrLost => '贴纸在完成前移动了。请保持不动再试一次。';
+
+  @override
+  String get nfcErrUnsupported => '不支持这张贴纸。请使用 NTAG213、215 或 216。';
+
+  @override
+  String get nfcRetry => '再试一次';
+
+  @override
+  String get raceTitle => '与上次训练相比';
+
+  @override
+  String raceSince(String date) {
+    return '与 $date 相比';
+  }
+
+  @override
+  String get raceAhead => '你领先了';
+
+  @override
+  String get raceBehind => '还在追赶';
+
+  @override
+  String get raceEven => '不相上下';
+
+  @override
+  String get raceToday => '今天';
+
+  @override
+  String get raceThen => '当时';
+
+  @override
+  String get raceHint => '只比较相同的组：如果你做了 2 组，就和那天的前 2 组比较。';
+
+  @override
   String get placeActiveNow => '你在这里';
 
   @override
@@ -3661,7 +3861,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get suppVitaminD => '维生素 D';
 
   @override
-  String get suppOmega3 => '欧米伽-3';
+  String get suppOmega3 => 'Omega-3';
 
   @override
   String get suppMagnesium => '镁';
@@ -4319,21 +4519,21 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get proteinAnimalShort => '动物';
+  String get proteinAnimalShort => '动物性';
 
   @override
-  String get proteinPlantShort => '植物';
+  String get proteinPlantShort => '植物性';
 
   @override
   String kcalFromMacros(String value) {
-    return '这些宏量营养素合计约 $value';
+    return '这些宏量营养素约合 $value';
   }
 
   @override
   String get useValue => '使用';
 
   @override
-  String get suppRowHint => '轻点标记 · 长按查看详情';
+  String get suppRowHint => '点按打勾 · 长按查看详情';
 
   @override
   String get suppPhoto => '照片';
@@ -4342,7 +4542,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get suppDose => '剂量';
 
   @override
-  String get suppDoseHint => '5 克、2 粒…';
+  String get suppDoseHint => '5 g、2 粒胶囊…';
 
   @override
   String get suppRemind => '提醒我';
@@ -4356,7 +4556,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealPlansTitle => '饮食计划';
 
   @override
-  String get mealPlanNew => '新建计划';
+  String get mealPlanNew => '新计划';
 
   @override
   String fromPlan(String name) {
@@ -4370,14 +4570,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planFromDay => '复制这一天';
 
   @override
-  String get planNewHint => '像排例程一样安排每天的饮食，之后一键记录一整餐。';
+  String get planNewHint => '像安排训练计划一样安排每一天，然后一键记录整顿饭。';
 
   @override
-  String get planLogDay => '记录空着的餐';
+  String get planLogDay => '记录空着的餐次';
 
   @override
   String planLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已记录 $n 种食物', one: '已记录 1 种食物');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已记录 $n 种食物');
     return '$_temp0';
   }
 
@@ -4385,7 +4585,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planNoPlan => '无计划';
 
   @override
-  String get planWeekHint => '轻点某天为它设一个计划。';
+  String get planWeekHint => '点按某一天来为它安排计划。';
 
   @override
   String get planDuplicate => '复制';
@@ -4454,12 +4654,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String planImported(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已导入 $n 个计划', one: '已导入 1 个计划');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已导入 $n 个计划');
     return '$_temp0';
   }
 
   @override
-  String get planImportNone => '该文件里没有饮食计划。';
+  String get planImportNone => '这个文件里没有饮食计划。';
 
   @override
   String get planMoveUp => '上移';
@@ -4471,13 +4671,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cutoutEdit => '修整抠图';
 
   @override
-  String get cutoutEditHint => '拖动可擦除或还原。轻点某区域整块移除或还原。双指缩放。';
+  String get cutoutEditHint => '拖动来擦除或恢复。点按某个区域可整块去掉或恢复。双指缩放。';
 
   @override
   String get cutoutErase => '擦除';
 
   @override
-  String get cutoutRestore => '还原';
+  String get cutoutRestore => '恢复';
 
   @override
   String get cutoutReset => '恢复自动';
@@ -4487,14 +4687,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String notifSuppTitleFor(String names) {
-    return '该服用了：$names';
+    return '该吃了：$names';
   }
 
   @override
-  String get notifSuppTap => '服用后在康途里勾掉。';
+  String get notifSuppTap => '吃完后在 康途 里打勾。';
 
   @override
-  String get suppNoneToday => '今天没有要服的。';
+  String get suppNoneToday => '今天没有要吃的。';
 
   @override
   String get suppOtherDays => '其他日子';
@@ -4515,24 +4715,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String suppUntilDate(String date) {
-    return '到 $date 止';
+    return '到 $date 为止';
   }
 
   @override
-  String get suppSomeDays => '某些日子';
+  String get suppSomeDays => '部分日子';
 
   @override
   String get suppEveryShort => '每 X 天';
 
   @override
-  String get suppWhen => '何时';
+  String get suppWhen => '时间';
 
   @override
   String get suppEveryLead => '每';
 
   @override
   String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '天', one: '天');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '天');
     return '$_temp0';
   }
 
@@ -4558,21 +4758,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get suppOneMonth => '1 个月后';
 
   @override
-  String get planPickHint => '为这一天选择计划，或新建一个。';
+  String get planPickHint => '为这一天选个计划，或新建一个。';
 
   @override
   String planSetForDay(String day) {
-    return '已为 $day 设好计划';
+    return '已为$day设定计划';
   }
 
   @override
   String get planSaved => '计划已保存';
 
   @override
-  String get planDiscardTitle => '放弃修改？';
+  String get planDiscardTitle => '放弃更改？';
 
   @override
-  String get planDiscardBody => '你的改动不会被保存。';
+  String get planDiscardBody => '你做的更改不会保存。';
 
   @override
   String get planDiscard => '放弃';
@@ -4584,16 +4784,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planNameHint => '夏天、旅行…';
 
   @override
-  String get planDaysQuestion => '哪些天？';
+  String get planDaysQuestion => '哪几天？';
 
   @override
-  String get planDaysHint => '这些天会出现在营养里，方便一键记录。';
+  String get planDaysHint => '这些天它会出现在饮食里，一键就能记录。';
 
   @override
-  String get planDaysNone => '至少选一天，否则哪儿都不会显示。';
+  String get planDaysNone => '至少选一天，否则它不会出现在任何地方。';
 
   @override
-  String get planNothingToLog => '这些餐都已经记录过了';
+  String get planNothingToLog => '这些餐次已经记录过了';
 
   @override
   String get planSave => '保存计划';
@@ -4602,48 +4802,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planToday => '今天的计划';
 
   @override
-  String get planLogRest => '记录剩余';
+  String get planLogRest => '记录其余的';
 
   @override
   String get dishNew => '创建我的菜品';
 
   @override
-  String get dishNewHint => '选食材和份量，保存后一键记录。';
+  String get dishNewHint => '选好食材和分量，保存后一键记录。';
 
   @override
   String get dishEdit => '编辑菜品';
 
   @override
-  String get dishNameHint => '例如：妈妈的扁豆';
+  String get dishNameHint => '例如：妈妈做的扁豆';
 
   @override
   String get dishIngredients => '食材';
 
   @override
-  String get dishEmptyHint => '按平时吃的量，把用料加进去。';
+  String get dishEmptyHint => '按你平时吃的分量，添加里面的东西。';
 
   @override
   String get dishSave => '保存菜品';
 
   @override
-  String get dishNeedsName => '起个名字';
+  String get dishNeedsName => '给它起个名字';
 
   @override
-  String get dishNeedsItems => '至少加一种食材';
+  String get dishNeedsItems => '至少添加一种食材';
 
   @override
   String get suppHistory => '最近 14 天';
 
   @override
   String suppTakenOf(int n, int total) {
-    return '已服 $n/$total';
+    return '已吃 $n/$total';
   }
 
   @override
   String get suppNoReminder => '不提醒';
 
   @override
-  String get suppMarkTaken => '标记为已服用';
+  String get suppMarkTaken => '标记为已吃';
 
   @override
   String get suppUnmark => '取消标记';
@@ -4655,19 +4855,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealMoveTo => '移到';
 
   @override
-  String get mealClear => '清空这餐';
+  String get mealClear => '清空这一餐';
 
   @override
-  String get mealCleared => '已清空该餐';
+  String get mealCleared => '这一餐已清空';
 
   @override
   String movedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已移动 $count 种食物',
-      one: '已移动 1 种食物',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '已移动 $count 种食物');
     return '$_temp0';
   }
 
@@ -4676,29 +4871,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String createFoodNamed(String name) {
-    return '新建“$name”';
+    return '创建“$name”';
   }
 
   @override
-  String get entryDay => '日';
+  String get entryDay => '日期';
 
   @override
   String get movedToDay => '已移动';
 
   @override
-  String get favFoodsHint => '轻点食物上的 ☆';
+  String get favFoodsHint => '点按食物上的 ☆';
 
   @override
-  String get favFoodsEmpty => '轻点任意食物的星标就能把它留在这里，一键可达。';
+  String get favFoodsEmpty => '点按任意食物上的星标，就能把它留在这里，随手可用。';
 
   @override
   String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 餐', one: '1 餐');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 餐');
     return '$_temp0';
   }
 
   @override
-  String get savedMealsEmpty => '从某餐的 ••• 菜单里保存，或自己建一个菜品。';
+  String get savedMealsEmpty => '从餐次的 ••• 菜单保存，或者自己做一道菜品。';
 
   @override
   String get sugarLimitLabel => '糖上限';
@@ -4710,7 +4905,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get waterOptions => '饮水选项';
 
   @override
-  String get waterNone => '还没记录饮水。';
+  String get waterNone => '还没有记录饮水。';
 
   @override
   String get waterDailyGoal => '每日饮水';
@@ -4719,10 +4914,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trackersScreen => '屏幕';
 
   @override
-  String get vesselMotion => '水面晃动与摇杯';
+  String get vesselMotion => '晃动的水和摇摇杯';
 
   @override
-  String get vesselMotionHint => '屏幕卡顿的话可以关掉：水杯照样会装满，只是不再晃动。';
+  String get vesselMotionHint => '如果屏幕感觉卡顿就关掉：杯子照样会满，只是不再晃动。';
 
   @override
   String get planFixedWeek => '固定每周';
@@ -4842,10 +5037,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moveDown => '下移';
 
   @override
-  String get widgetNutritionOff => '在设置 › 测试版里打开营养就能用这个小组件。';
+  String get widgetNutritionOff => '在 设置 › 测试版 中打开饮食，才能使用这个小组件。';
 
   @override
-  String get widgetPickShake => '选择你的摇杯饮品';
+  String get widgetPickShake => '选择你的奶昔';
 
   @override
   String get heatRangeSetting => '活动日历';
@@ -4872,22 +5067,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pdfFooter => '免费、开源、离线可用';
 
   @override
-  String get shakeTag => '这是摇杯饮品';
+  String get shakeTag => '这是奶昔';
 
   @override
-  String get shakeTagHint => '它会出现在「你的摇杯」里';
+  String get shakeTagHint => '会出现在“你的奶昔”里';
 
   @override
-  String get shakeNone => '标记你的摇杯饮品，只有它们会显示在这里。';
+  String get shakeNone => '给你的奶昔做上标记，这里就只显示它们。';
 
   @override
-  String get shakeMarkLabel => '标记为摇杯饮品';
+  String get shakeMarkLabel => '标记为奶昔';
 
   @override
-  String get shakeNew => '新建摇杯饮品';
+  String get shakeNew => '新奶昔';
 
   @override
-  String get shakeUntag => '不是摇杯饮品';
+  String get shakeUntag => '不是奶昔';
 
   @override
   String get pdfKicker => '训练计划';
@@ -5122,17 +5317,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fillDay(String amount) {
-    return '填满这一天 · $amount';
+    return '补齐今天 · $amount';
   }
 
   @override
   String leftAfterKcal(String kcal) {
-    return '还能吃 $kcal';
+    return '还剩 $kcal';
   }
 
   @override
   String leftAfterBoth(String kcal, String grams) {
-    return '还能吃 $kcal 和 $grams 克蛋白质';
+    return '还剩 $kcal 和 $grams g 蛋白质';
   }
 
   @override
@@ -5153,6 +5348,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get importAsCopy => '添加为副本';
+
+  @override
+  String get routineExerciseNote => '训练计划备注';
+
+  @override
+  String get importRoutineNotes => '添加缺少的训练计划备注';
+
+  @override
+  String get routineNotesAdded => '已添加训练计划备注';
 
   @override
   String get importOwned => '已拥有';
@@ -5263,8 +5467,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get healthPickTitle => '健康数据';
 
   @override
-  String get healthPickHint =>
-      '选择要从 Health Connect 读取的项目。Android 会为每一项询问一次。数据不会离开手机。开启「健康数据」后，你的训练也会作为运动记录写回 Health Connect。';
+  String get healthPickHint => '选择要从 Health Connect 读取的项目。Android 会为每一项询问一次。数据只读取，永远不会离开手机。';
 
   @override
   String get healthGroupHeart => '心脏';
@@ -5491,10 +5694,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get countsAsWater => '计入饮水';
 
   @override
-  String get countsAsWaterHint => '用水调的摇杯饮品：记录它也会计入饮水';
+  String get countsAsWaterHint => '适用于用水冲的奶昔：记录时也会计入饮水';
 
   @override
-  String get waterPerServing => '每份用水';
+  String get waterPerServing => '每份含水';
 
   @override
   String get estOneRm => '估算 1RM';
@@ -5929,20 +6132,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get circuitUpNext => '接下来';
 
   @override
-  String get foodGroupNew => '新建分类';
+  String get foodGroupNew => '新分类';
 
   @override
   String get foodGroupHint => '即食餐、冷冻…';
 
   @override
   String foodGroupCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n 种食物',
-      one: '1 种食物',
-      zero: '还没有食物',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 种食物', zero: '还没有食物');
     return '$_temp0';
   }
 
@@ -5952,7 +6149,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get foodGroupDeleteBody => '你的食物会保留，只是不再属于这个分类。';
+  String get foodGroupDeleteBody => '你的食物都会保留，只是不再属于这个分类。';
 
   @override
   String onbHello(String name) {
@@ -6165,6 +6362,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportShareCsv => '导出 CSV';
 
   @override
+  String get reportChooseCsv => '选择要分享的 CSV 文件。';
+
+  @override
+  String get reportWeighIns => '体重记录';
+
+  @override
+  String get reportSessionDetails => '训练详情';
+
+  @override
   String get reportShareCsvBoth => '导出 CSV（训练与营养）';
 
   @override
@@ -6179,7 +6385,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fastHoursMinutes(int h, int m) {
-    return '$h 小时 $m 分';
+    return '$h 小时 $m 分钟';
   }
 
   @override
@@ -6191,7 +6397,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fastOptions => '断食设置';
+  String get fastOptions => '断食选项';
 
   @override
   String get fastWindowOpen => '进食窗口已开启';
@@ -6200,10 +6406,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fastLeft => '剩余';
 
   @override
-  String get fastDoneLabel => '已达标';
+  String get fastDoneLabel => '目标达成';
 
   @override
-  String get fastIdle => '在最后一餐后开始';
+  String get fastIdle => '在最后一餐之后开始';
 
   @override
   String fastLast(String time) {
@@ -6217,7 +6423,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String fastReached(String time) {
-    return '超出目标 $time';
+    return '超过目标 $time';
   }
 
   @override
@@ -6248,10 +6454,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fastCancel => '取消这次断食';
 
   @override
-  String get fastPlan => '断食方案';
+  String get fastPlan => '断食计划';
 
   @override
-  String get fastPlanHint => '断食小时 : 进食小时';
+  String get fastPlanHint => '断食小时数 : 进食小时数';
 
   @override
   String get fastThisWeek => '最近 7 天';
@@ -6260,7 +6466,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fastCount => '断食次数';
 
   @override
-  String get fastReachedCount => '达标';
+  String get fastReachedCount => '达成';
 
   @override
   String get fastAverage => '平均';
@@ -6272,20 +6478,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifFastLiveChannel => '断食进行中';
 
   @override
-  String get notifFastLiveChannelWhy => '断食期间安静地倒计时。';
+  String get notifFastLiveChannelWhy => '断食期间安静的倒计时。';
 
   @override
   String get notifFastChannel => '断食';
 
   @override
-  String get notifFastChannelWhy => '断食结束时通知你。';
+  String get notifFastChannelWhy => '断食结束时告诉你。';
 
   @override
-  String get notifFastLiveTitle => '断食';
+  String get notifFastLiveTitle => '断食中';
 
   @override
   String notifFastLiveBody(String time) {
-    return '你的进食窗口将在 $time 开启';
+    return '进食窗口将在 $time 开启';
   }
 
   @override
@@ -6310,30 +6516,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perfSetting => '性能';
 
   @override
-  String get perfSheetHint => '康途占用手机资源的程度。下面各部分都可以单独调整。';
+  String get perfSheetHint => '康途 占用手机多少性能。下面每一项都可以单独调整。';
 
   @override
   String get perfLite => '省电';
 
   @override
-  String get perfLiteHint => '无模糊、动画更克制。适合吃力的手机。';
+  String get perfLiteHint => '没有模糊，动效更平缓。适合吃力的手机。';
 
   @override
   String get perfBalanced => '均衡';
 
   @override
-  String get perfBalancedHint => '有模糊和动画，但不太耗电。';
+  String get perfBalancedHint => '有模糊和动画，又不费电。';
 
   @override
-  String get perfMax => '最高';
+  String get perfMax => '极致';
 
   @override
   String perfMaxHint(int hz) {
-    return '更细腻的模糊，屏幕以 $hz Hz 运行。适合高端手机。';
+    return '更细腻的模糊，屏幕 $hz Hz。适合高端手机。';
   }
 
   @override
-  String get perfMaxHintNoHz => '全局更细腻的模糊。适合高端手机。';
+  String get perfMaxHintNoHz => '处处更细腻的模糊。适合高端手机。';
 
   @override
   String get perfCustom => '自定义';
@@ -6342,10 +6548,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perfTweak => '微调';
 
   @override
-  String get perfFine => '精细模糊';
+  String get perfFine => '细腻模糊';
 
   @override
-  String get perfFineHint => '边缘更柔和，弹层背后的背景更清晰';
+  String get perfFineHint => '面板后方边缘更柔和、背景更清晰';
 
   @override
   String perfHz(int hz) {
@@ -6353,25 +6559,25 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get perfHzHint => '滚动更顺滑，稍微更耗电';
+  String get perfHzHint => '滚动全都更流畅，只多费一点电';
 
   @override
-  String get lowEndLiteBody => '省电模式（无模糊、动画更克制）在它上面会更顺。可在 设置 → 通用 → 性能 里更改。';
+  String get lowEndLiteBody => '省电模式（没有模糊，动效更平缓）在这台手机上会更流畅。可以在 设置 → 通用 → 性能 中更改。';
 
   @override
   String get lowEndLiteOn => '打开省电';
 
   @override
-  String get dayOffHint => '连续记录和提醒都会跳过这一天';
+  String get dayOffHint => '连续打卡和提醒都不会打扰这一天';
 
   @override
-  String get dayOffTrained => '我训练了，只是没记录';
+  String get dayOffTrained => '我练了，只是没记录';
 
   @override
   String get dayOffSick => '生病';
 
   @override
-  String get dayOffTravel => '出行';
+  String get dayOffTravel => '旅行';
 
   @override
   String get dayOffInjury => '受伤';
@@ -6380,21 +6586,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dayOffRest => '休息';
 
   @override
-  String get altsTitle => '备选';
+  String get altsTitle => '替代动作';
 
   @override
   String get altsHint => '以防器械被占用';
 
   @override
   String altsPickHint(int count) {
-    return '最多选 $count 个。器械被占了就一键替换。';
+    return '最多选 $count 个。器械被占用时，一键换掉。';
   }
 
   @override
   String get placeDumbbells => '哑铃';
 
   @override
-  String get dumbbellsHint => '单只哑铃的重量。进阶和 + / − 按钮只会落在这里列出的重量上。';
+  String get dumbbellsHint => '单只哑铃的重量。在这里，渐进加重和 + − 按钮只会落在这些数值上。';
 
   @override
   String get dumbbellOther => '其他重量';
@@ -6403,7 +6609,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tuneTitle => '今天的训练量';
 
   @override
-  String get tuneHint => '告诉我每块肌肉的感受，我来调整下次的组数。';
+  String get tuneHint => '告诉我每块肌肉的感觉，我会为下次调整组数。';
 
   @override
   String get tuneLess => '太少';
@@ -6416,41 +6622,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String tuneNext(String sets, String name) {
-    return '下次：$name $sets 组';
+    return '下次：$name $sets';
   }
 
   @override
   String get tuneSame => '下次保持不变';
 
   @override
-  String get tuneSetting => '按肌肉微调组数';
+  String get tuneSetting => '按肌肉调整组数';
 
   @override
-  String get tuneSettingHint => '每次例程后给每块肌肉打分，组数会自动调整';
+  String get tuneSettingHint => '练完一个训练计划后给每块肌肉打分，组数会自动调整';
 
   @override
   String insightLoad(int pct) {
-    return '比平常一周多 $pct% 的组数。注意恢复。';
+    return '比你平常一周多 $pct % 的组数。注意恢复。';
   }
 
   @override
   String insightMuscle(String muscle, int days) {
-    return '$muscle：已 $days 天没练。';
+    return '$muscle：已经 $days 天没练了。';
   }
 
   @override
   String insightPushHeavy(int a, int b) {
-    return '推多于拉：四周内推 $a 组、拉 $b 组。';
+    return '你推多于拉：四周里 $a 组对 $b 组。';
   }
 
   @override
   String insightPullHeavy(int a, int b) {
-    return '拉多于推：四周内拉 $a 组、推 $b 组。';
+    return '你拉多于推：四周里 $a 组对 $b 组。';
   }
 
   @override
   String insightStronger(String name, int pct) {
-    return '$name：比上个月强 $pct%。';
+    return '$name：比上个月强了 $pct %。';
   }
 
   @override
@@ -6749,67 +6955,67 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recapFoodStarKicker => '本月食物';
 
   @override
-  String get onbSpeedTitle => '让它更流畅';
+  String get onbSpeedTitle => '让它运行流畅';
 
   @override
-  String get onbSpeedWhy => '你的手机似乎有点吃力。关掉这些会更流畅：可先试试并看预览。';
+  String get onbSpeedWhy => '你的手机好像有点吃力。把这些关掉，一切都会更顺：试一试，看看预览。';
 
   @override
   String get onbSpeedMotion => '动画';
 
   @override
-  String get onbSpeedBlurHint => '弹层和栏背后的磨砂玻璃';
+  String get onbSpeedBlurHint => '面板和栏后面的磨砂玻璃';
 
   @override
-  String get onbSpeedMotionHint => '滑入的页面和弹层';
+  String get onbSpeedMotionHint => '滑入的页面和面板';
 
   @override
-  String get onbSpeedLater => '你随时可以在 设置 › 通用 › 性能 里更改。';
+  String get onbSpeedLater => '随时可以在 设置 › 通用 › 性能 中更改。';
 
   @override
-  String get notifSoundSetting => '通知音';
+  String get notifSoundSetting => '通知声音';
 
   @override
-  String get notifSoundRowHint => '每类提醒的提示音';
+  String get notifSoundRowHint => '每种提醒的声音';
 
   @override
-  String get notifSoundHint => '为每类提醒选一个提示音。「来自手机」会打开系统铃声，多数手机可以在那里添加自己的歌。';
+  String get notifSoundHint => '为每种提醒选一个声音。“手机铃声”会打开手机里的声音，大多数手机还能在那里添加你自己的歌。';
 
   @override
   String get notifSoundTrain => '训练';
 
   @override
-  String get notifSoundFood => '饮食、补剂与断食';
+  String get notifSoundFood => '饮食、补剂和断食';
 
   @override
-  String get notifSoundOther => '照片与测量';
+  String get notifSoundOther => '照片和围度';
 
   @override
-  String get notifSoundNormal => '普通';
+  String get notifSoundNormal => '默认';
 
   @override
-  String get notifSoundPhone => '来自手机';
+  String get notifSoundPhone => '手机铃声';
 
   @override
   String get notifSoundSilent => '静音';
 
   @override
-  String get notifSoundPhoneHint => '轻点可试听。会自动保存。';
+  String get notifSoundPhoneHint => '点按试听，立即保存。';
 
   @override
   String get notifSoundMore => '其他文件…';
 
   @override
-  String get notifSoundChange => '更换';
+  String get notifSoundChange => '更改';
 
   @override
-  String get workoutNoteAdd => '固定备注：座椅、握法、器械…';
+  String get workoutNoteAdd => '置顶备注：座椅、握法、器械…';
 
   @override
-  String get autoProgressSetting => '自动进阶';
+  String get autoProgressSetting => '自动渐进';
 
   @override
-  String get autoProgressRowHint => '下次建议什么';
+  String get autoProgressRowHint => '它为下次给出的建议';
 
   @override
   String get autoProgressOff => '关闭';
@@ -6821,31 +7027,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get autoProgressReps => '加次数';
 
   @override
-  String get autoProgressHint => '开始训练时，康途会为你填好每个动作的下一步。选「加次数」时，每组加 1 次直到 12 次，然后加重并从 8 次重新开始。你仍可在动作页里单独调整。';
+  String get autoProgressHint =>
+      '开始训练时，康途 会为每个动作填好下一步。选“加次数”时，每组每次加一次，加到 12 次后加重量，再从 8 次重新开始。每个动作仍可在它自己的页面里调整。';
 
   @override
   String get noteFolders => '文件夹';
 
   @override
-  String get noteFolderNew => '新建文件夹';
+  String get noteFolderNew => '新文件夹';
 
   @override
   String get noteFolderEdit => '编辑文件夹';
 
   @override
-  String get noteFolderName => '文件夹名';
+  String get noteFolderName => '文件夹名称';
 
   @override
   String get noteFolderLabel => '文件夹';
 
   @override
-  String get noteFolderNone => '无文件夹';
+  String get noteFolderNone => '不放入文件夹';
 
   @override
-  String get noteFolderDelete => '删除该文件夹？';
+  String get noteFolderDelete => '删除文件夹？';
 
   @override
-  String get noteFolderDeleteBody => '备忘会保留，只是移出文件夹。';
+  String get noteFolderDeleteBody => '笔记都会保留，只是移出这个文件夹。';
 
   @override
   String get foodArchivedToast => '食物已归档';
@@ -6860,7 +7067,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceSetting => '训练语音';
 
   @override
-  String get voiceSettingHint => '用手机语音播报下一组，并在休息结束时倒计时';
+  String get voiceSettingHint => '用手机的语音播报下一组，并为休息结束倒数';
 
   @override
   String get voiceHello => '语音已开启';
@@ -6877,7 +7084,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String voiceLoad(int reps, String weight) {
-    return '$weight $reps 次';
+    return '$weight 做 $reps 次';
   }
 
   @override
@@ -6886,10 +7093,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get voiceGo => '开始吧！';
+  String get voiceGo => '开始！';
 
   @override
-  String get deloadSetting => '减载周';
+  String get deloadSetting => '减量周';
 
   @override
   String get deloadOff => '从不';
@@ -6900,16 +7107,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get deloadHint => '每隔几周安排一个轻松周来恢复：组数减半、重量降 10%。这一周不计入进阶。';
+  String get deloadHint => '每隔几周安排轻松一周来恢复：组数减半，重量减 10 %。这一周不计入渐进。';
 
   @override
-  String get deloadRowHint => '每隔几周的一个轻松周';
+  String get deloadRowHint => '每隔几周轻松一周';
 
   @override
-  String get deloadNow => '减载周';
+  String get deloadNow => '减量周';
 
   @override
-  String get deloadNowHint => '今天组数减半、重量降 10%';
+  String get deloadNowHint => '今天组数减半，重量减 10 %';
 
   @override
   String deloadIn(int weeks) {
@@ -6927,16 +7134,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deloadSkip => '照常训练';
 
   @override
-  String get voiceSheetTitle => '语音怎么工作';
+  String get voiceSheetTitle => '语音如何工作';
 
   @override
-  String get voicePointRest => '勾掉一组后，它会告诉你休息多久以及下一个是什么。';
+  String get voicePointRest => '勾选一组后，它会告诉你休息时间和接下来做什么。';
 
   @override
-  String get voicePointCount => '休息结束前的 3、2、1 会把你叫回来。';
+  String get voicePointCount => '休息快结束时它会数 3、2、1，叫你回来。';
 
   @override
-  String get voicePointPhone => '用手机的语音，并盖在音乐上播放。';
+  String get voicePointPhone => '它使用手机的语音，在你的音乐上方播放。';
 
   @override
   String get voiceTry => '试听语音';
@@ -6945,56 +7152,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceNoEngine => '你的手机没有开启语音引擎。';
 
   @override
-  String get voiceNoLang => '缺少你语言的语音包。请在手机语音设置里下载。';
+  String get voiceNoLang => '缺少你所用语言的语音。请在手机的语音设置里下载。';
 
   @override
   String get voiceOpenSettings => '语音设置';
 
   @override
   String voiceMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 分钟', one: '1 分钟');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 分钟');
     return '$_temp0';
   }
 
   @override
   String voiceSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 秒', one: '1 秒');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 秒');
     return '$_temp0';
   }
 
   @override
-  String get voiceAnd => '和';
+  String get voiceAnd => '';
 
   @override
   String get repRecordsTitle => '各次数的最佳重量';
 
   @override
   String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 粒');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '粒胶囊');
     return '$_temp0';
   }
 
   @override
   String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 片');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '片');
     return '$_temp0';
   }
 
   @override
   String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 勺');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '勺');
     return '$_temp0';
   }
 
   @override
   String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 滴');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '滴');
     return '$_temp0';
   }
 
   @override
   String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 份');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '份');
     return '$_temp0';
   }
 
@@ -7002,14 +7209,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get suppUnitIu => 'IU';
 
   @override
-  String get suppLeft => '剩余';
+  String get suppLeft => '余量';
 
   @override
-  String get suppLeftHint => '选填';
+  String get suppLeftHint => '可选';
 
   @override
   String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '还剩 $n 天');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '还够 $n 天');
     return '$_temp0';
   }
 
@@ -7026,7 +7233,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lightSession => '轻量训练';
 
   @override
-  String get lightSessionHint => '会记入历史与统计，但不影响下次的目标。';
+  String get lightSessionHint => '会保存到历史和统计里，但不会改变你接下来的目标。';
 
   @override
   String get lightSessionNote => '不计入渐进';
@@ -7035,13 +7242,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lightSessionOff => '关闭';
 
   @override
-  String get eachSideRepsHint => '左右分开记录次数，渐进以较弱的一侧为准。';
+  String get eachSideRepsHint => '左右两侧的次数分开记录。渐进以较弱的一侧为准。';
 
   @override
-  String get repsLeftCol => '左次数';
+  String get repsLeftCol => '次数 左';
 
   @override
-  String get repsRightCol => '右次数';
+  String get repsRightCol => '次数 右';
 
   @override
   String get repsLeftTitle => '左侧次数';
@@ -7055,25 +7262,25 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get progSchemeTitle => '重量进阶';
+  String get progSchemeTitle => '重量渐进';
 
   @override
-  String get groupMoveUp => '上移分组';
+  String get groupMoveUp => '组合上移';
 
   @override
-  String get groupMoveDown => '下移分组';
+  String get groupMoveDown => '组合下移';
 
   @override
-  String get mealAiRow => '问 AI';
+  String get mealAiRow => '问问 AI';
 
   @override
   String get mealAiRowHint => '复制请求，粘贴回答';
 
   @override
-  String get mealAiTitle => '用 AI 配餐';
+  String get mealAiTitle => '用 AI 安排饮食';
 
   @override
-  String get mealAiSubtitle => '适用于任何聊天机器人。应用始终保持离线。';
+  String get mealAiSubtitle => '适用于任何聊天机器人。应用始终离线。';
 
   @override
   String get mealAiStepAsk => '提问';
@@ -7089,7 +7296,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String mealAiLeft(String kcal, int protein) {
-    return '今天还可以摄入 $kcal 和 $protein 克蛋白质';
+    return '今天你还剩 $kcal 和 $protein g 蛋白质';
   }
 
   @override
@@ -7123,22 +7330,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealAiNotesHint => '家里有… 我不喜欢… 过敏…';
 
   @override
-  String get mealAiOptions => '选项';
+  String get mealAiOptions => '方案';
 
   @override
   String get mealAiCopy => '复制请求';
 
   @override
-  String get mealAiCopied => '已复制请求';
+  String get mealAiCopied => '请求已复制';
 
   @override
-  String get mealAiCopiedHint => '粘贴到你的 AI 里，再带回答回到这里';
+  String get mealAiCopiedHint => '粘贴到你的 AI 里，拿着回答回到这里';
 
   @override
   String get mealAiShowText => '查看请求';
 
   @override
-  String get mealAiHideText => '收起请求';
+  String get mealAiHideText => '隐藏请求';
 
   @override
   String get mealAiPasteHint => '把 AI 的回答粘贴到这里';
@@ -7147,17 +7354,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealAiReview => '检查回答';
 
   @override
-  String get mealAiUnreadable => '这段文字里没找到食物';
+  String get mealAiUnreadable => '我在这段文字里没找到任何食物';
 
   @override
-  String get mealAiUnreadableHint => '让 AI 只发 JSON，放在一个代码块里，用请求里的格式。';
+  String get mealAiUnreadableHint => '请 AI 只发送 JSON，放在一个代码块里，并使用请求中的格式。';
 
   @override
   String get mealAiCopyFix => '复制这句话';
 
   @override
   String mealAiOption(int n) {
-    return '选项 $n';
+    return '方案 $n';
   }
 
   @override
@@ -7173,15 +7380,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已添加 $n 种食物', one: '已添加 1 种食物');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已添加 $n 种食物');
     return '$_temp0';
   }
 
   @override
-  String get mealAiSaveRecipe => '存为食谱';
+  String get mealAiSaveRecipe => '保存为食谱';
 
   @override
-  String get mealAiSavePlan => '存为计划';
+  String get mealAiSavePlan => '保存为计划';
 
   @override
   String get mealAiRecipeSaved => '食谱已保存';
@@ -7193,22 +7400,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealAiFlagEstimated => 'AI 估算';
 
   @override
-  String get mealAiFlagAdjusted => '热量已按宏量营养素修正';
+  String get mealAiFlagAdjusted => '已按宏量营养素修正热量';
 
   @override
-  String get mealAiFlagDoubtful => '对不上，请检查';
+  String get mealAiFlagDoubtful => '数字对不上，请检查';
 
   @override
   String get mealAiFlagNoValues => '没有营养数值';
 
   @override
-  String get mealAiFlagNoAmount => '没给份量';
+  String get mealAiFlagNoAmount => '没有给出分量';
 
   @override
   String get mealAiTruncated => '回答似乎被截断了。我保留了完整的食物。';
 
   @override
-  String get mealAiAmount => '份量';
+  String get mealAiAmount => '分量';
 
   @override
   String mealAiTargetLine(String kcal) {
@@ -7219,101 +7426,40 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mealAiNothingChosen => '至少打开一种食物';
 
   @override
-  String updateAvailable(Object v) {
-    return '发现新版本 $v';
-  }
-
-  @override
-  String get updateChecking => '正在检查更新…';
-
-  @override
-  String get updateDownloadFailed => '下载失败，请稍后再试。';
-
-  @override
-  String get updateDownloading => '正在下载更新包…';
-
-  @override
-  String get updateFailed => '检查更新失败，请稍后再试。';
-
-  @override
-  String get updateInstallHint => '下载完成；若系统提示，请允许「安装未知应用」以完成更新。';
-
-  @override
-  String get updateLater => '稍后';
-
-  @override
-  String updateLatest(Object v) {
-    return '已是最新版本（当前 $v）';
-  }
-
-  @override
-  String get updateNetNote => '检查更新会联网；除此之外，康途全程离线，数据只留在本机。';
-
-  @override
-  String get updateNow => '下载并安装';
-
-  @override
-  String get updateOpenPage => '打开发布页';
-
-  @override
-  String get updateTitle => '检查更新';
-
-  @override
-  String get updateRetry => '重试';
-
-  @override
-  String get updateChecksumFailed => '下载文件校验未通过，已丢弃。请改用发布页下载。';
-
-  @override
-  String get updateVerifyFailed => '下载包的签名与当前应用不一致，已拒绝安装。';
-
-  @override
-  String get updateAvailableShort => '有新版本';
-
-  @override
-  String get appName => '康途';
-
-  @override
-  String get updateVerifyUnavailable => '本机无法校验下载包的签名；请改用发布页下载安装。';
-
-  @override
-  String get amoledHint => '真黑在 OLED 屏上更省电；不建议长时间停留以减少烧屏风险。';
-
-  @override
   String get cholesterolLabel => '胆固醇';
 
   @override
-  String get mealAiFlagMatched => '与你已保存的食物相同';
+  String get mealAiFlagMatched => '和你保存的食物相同';
 
   @override
-  String get mealAiNotSame => '不完全一样';
+  String get mealAiNotSame => '不一样';
 
   @override
   String get homeOrderRow => '板块顺序';
 
   @override
-  String get homeOrderHint => '长按拖动可调整首页板块顺序';
+  String get homeOrderHint => '长按并拖动，调整首页的顺序。';
 
   @override
-  String get homeOrderFolders => '快捷方式';
+  String get homeOrderFolders => '快捷入口';
 
   @override
-  String get equipNew => '新增';
+  String get equipNew => '新建';
 
   @override
   String get equipNewTitle => '新器材';
 
   @override
-  String get equipNewHint => '例如：负重腰带';
+  String get equipNewHint => '例如：举重腰带';
 
   @override
-  String get homeOrderWeekdays => '每周检查';
+  String get homeOrderWeekdays => '本周打卡';
 
   @override
   String get repsMaxTitle => '次数上限';
 
   @override
-  String get repsRangeHint => '长按次数可设置范围，如 8-12';
+  String get repsRangeHint => '长按次数可设置范围，例如 8-12。';
 
   @override
   String get repsRangeClear => '移除范围';
@@ -7335,6 +7481,1597 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noteLinkInvalid => '这个网址看起来不对';
+
+  @override
+  String get changeRest => '动作间休息';
+
+  @override
+  String get changeRestHint => '最后一组之后，下一个动作之前';
+
+  @override
+  String get notifSuppTake => '已吃';
+
+  @override
+  String get sideRest => '左右侧之间休息';
+
+  @override
+  String get sideRestHint => '单侧动作：第一个 ✓ 结束一侧';
+
+  @override
+  String get gfxCompat => '兼容图形';
+
+  @override
+  String get gfxCompatHint => '适用于文字显示错乱的手机。模糊保留，部分效果会简化';
+
+  @override
+  String get gfxRestartTitle => '重启 康途？';
+
+  @override
+  String get gfxRestartBody => '它会关闭再打开，以改变绘制屏幕的方式。你保存的内容都不会丢失。';
+
+  @override
+  String get gfxRestart => '重启';
+
+  @override
+  String get webSynced => '已同步另一台设备的更改';
+
+  @override
+  String get webSyncedPhone => '手机上的更改已同步';
+
+  @override
+  String get webWelcomeBlurb => '所有内容都留在你自己的服务器上。没有账号，没有云，不用付费。';
+
+  @override
+  String get webOwnServer => '你的服务器，你说了算';
+
+  @override
+  String get webOwnServerWhy => '没有账号，也没有第三方云。你的数据就在你运行它的地方。';
+
+  @override
+  String get webServerSaved => '已保存到你的服务器';
+
+  @override
+  String get webServerOffline => '无法连接到你的服务器';
+
+  @override
+  String get webServerLocal => '已保存在此浏览器';
+
+  @override
+  String get webServerTitle => '你的服务器';
+
+  @override
+  String webPhoneLast(String date) {
+    return '手机的最近备份：$date';
+  }
+
+  @override
+  String get webPhoneNone => '还没有来自手机的备份';
+
+  @override
+  String get webPhoneScan => '从手机获取';
+
+  @override
+  String get webPhoneExport => '发送到手机';
+
+  @override
+  String get webPhoneExportDone => '已放入共享文件夹。手机同步时会取走';
+
+  @override
+  String get webPhoneImported => '手机上的更改已同步';
+
+  @override
+  String get webPhoneNothing => '手机没有新内容';
+
+  @override
+  String get webPhoneHow => '在手机上把自动备份打开到一个用 Syncthing 同步的文件夹。服务器和手机会自动取回对方的更改，合并时绝不会删除任何东西。';
+
+  @override
+  String get webPhoneGuide => '如何设置';
+
+  @override
+  String get webSignOut => '退出登录';
+
+  @override
+  String get wearSyncTitle => '手机';
+
+  @override
+  String get wearSyncNever => '尚未同步';
+
+  @override
+  String wearSyncLast(String when) {
+    return '已于 $when 同步';
+  }
+
+  @override
+  String wearSyncWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次训练等待发送到手机');
+    return '$_temp0';
+  }
+
+  @override
+  String get wearSyncNow => '立即同步';
+
+  @override
+  String get wearSyncHow => '在手机上开启 设置 › Wear OS 手表，并在两边都打开 康途。';
+
+  @override
+  String get routinesOrder => '调整训练计划顺序';
+
+  @override
+  String get routinesOrderHint => '拖动以更改显示顺序。';
+
+  @override
+  String get webPhoneOff => '这台服务器关闭了手机同步';
+
+  @override
+  String get toolGroupBody => '身体';
+
+  @override
+  String get toolNameProtein => '蛋白质';
+
+  @override
+  String get toolTitleProtein => '每日蛋白质';
+
+  @override
+  String get toolDescProtein => '每天该吃多少蛋白质';
+
+  @override
+  String get toolHintProtein => '每天的克数，分到各餐';
+
+  @override
+  String get proteinGoalLabel => '目标';
+
+  @override
+  String get proteinExplain => '基于大多数研究对训练人群一致认可的范围：减重时多吃一些，以保住肌肉。超过也很安全，只是额外收益不大。';
+
+  @override
+  String get toolNameWater => '饮水';
+
+  @override
+  String get toolTitleWater => '每日饮水';
+
+  @override
+  String get toolDescWater => '每天该喝多少';
+
+  @override
+  String get toolHintWater => '每天的升数，包含食物';
+
+  @override
+  String get waterTrainingLabel => '每天训练时长';
+
+  @override
+  String get waterExplain => '每公斤体重约 35 ml，每训练一分钟再多喝一点。天热时多喝。';
+
+  @override
+  String get autoBackupSync => '立即同步';
+
+  @override
+  String get autoBackupMerged => '其他设备上的更改已同步';
+
+  @override
+  String get autoBackupSyncHint => '用 Syncthing 共享这个文件夹，每台设备都会取回其他设备留在这里的内容。合并时绝不会删除任何东西。';
+
+  @override
+  String get webPhoneFolder => '共享文件夹';
+
+  @override
+  String get webPhoneFolderHow => '在安装服务器时选定。要更改，请在服务器的 .env 文件中设置 GYMMANE_SYNC 并重启。';
+
+  @override
+  String get webPhoneOffHow => '要开启，请从服务器的 .env 文件中删除 GYMMANE_SYNC=off 并重启。';
+
+  @override
+  String webPhoneDevices(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已同步 $n 台手机', zero: '还没有手机同步过');
+    return '$_temp0';
+  }
+
+  @override
+  String webPhoneError(String error) {
+    return '无法读取文件夹：$error';
+  }
+
+  @override
+  String get duplicateExercise => '复制';
+
+  @override
+  String exerciseCopyName(String name) {
+    return '$name（副本）';
+  }
+
+  @override
+  String get foodAiRow => 'Fill in with an AI';
+
+  @override
+  String get foodAiRowHint => 'From a label, a screenshot or a link';
+
+  @override
+  String get foodAiTitle => 'Food with AI';
+
+  @override
+  String get foodAiHow =>
+      'Copy the request and paste it into any chatbot together with a photo of the nutrition label, a screenshot of the product or a link to it. Then paste its answer here.';
+
+  @override
+  String get foodAiCheck => 'The form fills itself in. Check the values against the label before saving.';
+
+  @override
+  String get foodAiFill => 'Fill in the food';
+
+  @override
+  String get foodAiFilled => 'Food filled in';
+
+  @override
+  String get foodAiFilledHint => 'Check the values before saving';
+
+  @override
+  String get fastAdd => 'Add a past fast';
+
+  @override
+  String get fastAddTitle => 'Add a fast';
+
+  @override
+  String get fastEditTitle => 'Edit fast';
+
+  @override
+  String get fastStartRow => 'Start';
+
+  @override
+  String get fastEndRow => 'End';
+
+  @override
+  String get fastEndedAt => 'When did you end it?';
+
+  @override
+  String fastLasted(String time) {
+    return 'Lasted $time';
+  }
+
+  @override
+  String get fastErrFuture => 'The end can\'t be later than now';
+
+  @override
+  String get fastErrOrder => 'The end has to come after the start';
+
+  @override
+  String get fastErrShort => 'A fast lasts at least 10 minutes';
+
+  @override
+  String get fastErrOverlap => 'It overlaps another fast';
+
+  @override
+  String get fastSaved => 'Fast saved';
+
+  @override
+  String get fastAdjust => 'Adjust';
+
+  @override
+  String get keepCounting => '继续计时';
+
+  @override
+  String get keepCountingHint => '到时间会响，一直走到你停下';
+
+  @override
+  String get holdOvertime => '超时';
+
+  @override
+  String get pairSetting => '一对哑铃';
+
+  @override
+  String get pairSettingHint => '记录一只的重量，训练量按两只算。';
+
+  @override
+  String get helpCommon => '常见问题';
+
+  @override
+  String get helpQuestions => '问题';
+
+  @override
+  String get helpNoResults => '没有匹配的内容，换个词试试';
+
+  @override
+  String get helpLbQ => '可以只给一个动作用 lb 吗？';
+
+  @override
+  String helpLbA(String option) {
+    return '可以。训练时打开该动作的 ⋯ 菜单，选择“$option”。';
+  }
+
+  @override
+  String get helpSupersetQ => '怎么做超级组？';
+
+  @override
+  String get helpSupersetA => '在训练计划编辑器里，点两个动作之间的链接把它们连起来。';
+
+  @override
+  String get helpRangeQ => '怎么设置 8-12 这样的次数范围？';
+
+  @override
+  String get helpRangeA => '在训练计划编辑器里长按次数。';
+
+  @override
+  String get helpRestQ => '每个动作可以有自己的休息时间吗？';
+
+  @override
+  String helpRestA(String settings, String rest, String section) {
+    return '可以：打开动作 › $settings › $rest。默认休息在 设置 › $section。';
+  }
+
+  @override
+  String get helpSidesQ => '怎么分开记录左右两边？';
+
+  @override
+  String helpSidesA(String settings, String sides) {
+    return '打开动作 › $settings › $sides。';
+  }
+
+  @override
+  String get helpPairQ => '哑铃：记一只还是两只？';
+
+  @override
+  String helpPairA(String pair) {
+    return '记一只。在动作设置里开启“$pair”，训练量会按两只算。';
+  }
+
+  @override
+  String get helpKeepQ => '计时组可以超过设定时间吗？';
+
+  @override
+  String helpKeepA(String keep) {
+    return '可以：在动作设置里开启“$keep”。到时间会响，并继续计时直到你停下。';
+  }
+
+  @override
+  String get helpDayOffQ => '怎么标记休息日、生病或出行的日子？';
+
+  @override
+  String get helpDayOffA => '在首页长按本周里的那一天。连续记录和提醒都不会受影响。';
+
+  @override
+  String get helpImportQ => '能从 Hevy、Strong 或其他应用导入训练吗？';
+
+  @override
+  String helpImportA(String section, String row) {
+    return '可以：设置 › $section › $row。还能读取 FitNotes、Fitbod、JEFIT、StrongLifts、Liftosaur 和 Lyfta。';
+  }
+
+  @override
+  String get helpPhoneQ => '怎么把数据搬到新手机？';
+
+  @override
+  String helpPhoneA(String section, String import) {
+    return '在 设置 › $section 导出一份副本，在新手机上用“$import”打开。';
+  }
+
+  @override
+  String get helpSlowQ => '应用在我的手机上很卡';
+
+  @override
+  String helpSlowA(String section, String perf, String lite) {
+    return '设置 › $section › $perf › $lite。会关掉最耗性能的模糊效果。';
+  }
+
+  @override
+  String get helpStreakQ => 'Why did my streak break?';
+
+  @override
+  String helpStreakA(String section, String row) {
+    return 'With a weekly plan, a planned day without a workout breaks it. Mark the day off with a long press on Home, or turn on Settings › $section › $row so only your weekly goal counts.';
+  }
+
+  @override
+  String get helpPlatesQ => '杠铃上要放几片杠铃片？';
+
+  @override
+  String helpPlatesA(String tool, String places) {
+    return '用工具里的“$tool”。你健身房的杠铃片和杠铃在“$places”里设置。';
+  }
+
+  @override
+  String get helpRaceQ => '怎么和上次训练比较？';
+
+  @override
+  String helpRaceA(String race) {
+    return '训练时点顶部的胶囊：“$race”。';
+  }
+
+  @override
+  String get helpFastQ => '我忘了结束断食';
+
+  @override
+  String helpFastA(String adjust) {
+    return '结束它并点通知上的“$adjust”，或在断食面板里点那次断食来修改时间。';
+  }
+
+  @override
+  String get helpGo => '带我去';
+
+  @override
+  String get helpHomeOrderQ => '可以调整首页的顺序吗？';
+
+  @override
+  String helpHomeOrderA(String section, String row) {
+    return '可以：设置 › $section › “$row”。按住拖动各个板块，或关掉不用的。';
+  }
+
+  @override
+  String get helpCustomQ => '可以创建自己的动作吗？';
+
+  @override
+  String helpCustomA(String button) {
+    return '可以：在动作里点“$button”。选好名称、肌肉和器械，用起来和其他动作一样。';
+  }
+
+  @override
+  String get helpWarmupQ => '应用能帮我加热身组吗？';
+
+  @override
+  String helpWarmupA(String settings, String warm, String tool) {
+    return '可以：打开动作 › $settings › “$warm”。想手动算，用工具里的“$tool”。';
+  }
+
+  @override
+  String get helpPassQ => '能把健身房会员卡放进应用吗？';
+
+  @override
+  String helpPassA(String row, String section) {
+    return '可以：设置 › $section 里的“$row”。会显示门口扫描用的条形码或二维码。';
+  }
+
+  @override
+  String get helpStepsQ => '为什么看不到我的步数？';
+
+  @override
+  String helpStepsA(String row, String section) {
+    return '步数来自 Health Connect，Android 14 及以上自带。较旧的手机上没有。如果你有，在 设置 › $section 里开启“$row”。';
+  }
+
+  @override
+  String get helpNfcQ => '能用手机碰一下开始训练吗？';
+
+  @override
+  String helpNfcA(String row, String section) {
+    return '可以，用 NFC 贴纸：设置 › $section 里的“$row”。贴在健身房，碰一下就打开今天的训练。';
+  }
+
+  @override
+  String get helpCleanQ => '怎么让营养页面更简洁？';
+
+  @override
+  String helpCleanA(String button) {
+    return '在营养页面点顶部的滑块按钮（“$button”），关掉你不记录的项目。';
+  }
+
+  @override
+  String alsoWorksMuscles(String muscles) {
+    return '也练到 $muscles';
+  }
+
+  @override
+  String get wearSyncAllow => '允许蓝牙';
+
+  @override
+  String get wearSyncSearching => '正在寻找手机…';
+
+  @override
+  String get wearSyncNotFound => '未找到手机';
+
+  @override
+  String get wearSyncBluetoothOff => '蓝牙已关闭';
+
+  @override
+  String get watchRow => 'Wear OS 手表';
+
+  @override
+  String get watchTitle => 'Wear OS 手表';
+
+  @override
+  String get watchSubtitle => '训练计划戴在手腕上，训练记录回到手机里';
+
+  @override
+  String get watchPoint1 => '在手表上安装 康途';
+
+  @override
+  String get watchPoint1Body => '和手机上是同一个应用。点击查看安装指南。';
+
+  @override
+  String get watchPoint2 => '在两边都打开 康途';
+
+  @override
+  String get watchPoint2Body => '它们通过手机和手表之间已有的蓝牙自动同步。无需联网。';
+
+  @override
+  String get watchPoint3 => '用手表训练';
+
+  @override
+  String get watchPoint3Body => '你在手表上的训练，会在下次两边都打开时传到手机。';
+
+  @override
+  String get watchUse => '与手表同步';
+
+  @override
+  String get watchUseHint => '有手表才需要。会请求蓝牙权限';
+
+  @override
+  String get watchTurnOnBluetooth => '打开蓝牙';
+
+  @override
+  String get watchSyncNow => '立即同步';
+
+  @override
+  String get watchSearching => '正在寻找手表…';
+
+  @override
+  String get watchSearchingHint => '如果还没打开，请在手表上打开 康途。';
+
+  @override
+  String get watchBluetoothOff => '蓝牙已关闭。';
+
+  @override
+  String get watchNotFound => '未找到手表。请在手表上打开 康途 后重试。';
+
+  @override
+  String get watchNever => '尚未同步。';
+
+  @override
+  String watchLast(String when) {
+    return '已于 $when 同步。';
+  }
+
+  @override
+  String watchLastWith(String name, String when) {
+    return '已于 $when 与 $name 同步。';
+  }
+
+  @override
+  String get watchTip => '测试版：还没在所有手表上试过。如有问题，请在 GitHub 上告诉我们。';
+
+  @override
+  String get mineralsTracker => 'Iron and potassium';
+
+  @override
+  String get ironLabel => 'Iron';
+
+  @override
+  String get potassiumLabel => 'Potassium';
+
+  @override
+  String mineralsCoverage(int known, int total) {
+    return '$known of $total foods today have iron and potassium';
+  }
+
+  @override
+  String get mineralsHint =>
+      'Few foods in the list come with iron and potassium, so the total only counts the ones that do. Add them to your own foods or with the AI.';
+
+  @override
+  String get qsRow => '快捷设置磁贴';
+
+  @override
+  String get qsRowHint => '从顶部面板打开今天的训练或健身房会员卡';
+
+  @override
+  String get qsTitle => '快捷设置磁贴';
+
+  @override
+  String get qsSubtitle => '下拉快捷设置，一点就到，不用找应用';
+
+  @override
+  String get qsToday => '今天的训练';
+
+  @override
+  String get qsTodayHint => '和 NFC 贴纸一样：打开今天的安排';
+
+  @override
+  String get qsPass => '健身房会员卡';
+
+  @override
+  String qsPassHint(String name) {
+    return '打开 $name，方便在门口刷卡';
+  }
+
+  @override
+  String get qsPassNone => '请先添加健身房会员卡';
+
+  @override
+  String get qsRest => '休息日';
+
+  @override
+  String get qsAdd => '添加';
+
+  @override
+  String get qsAdded => '已添加';
+
+  @override
+  String get qsManual => '下拉快捷设置，点铅笔，把 康途 磁贴拖到你的磁贴里。';
+
+  @override
+  String get qsPassUse => '从快捷设置打开';
+
+  @override
+  String get qsPassUseHint => '快捷设置磁贴会打开这张卡';
+
+  @override
+  String get measureAbdomen => '腹围';
+
+  @override
+  String get bfNeckBelow => '颈围（喉结下方）';
+
+  @override
+  String get bfAbdomen => '腹围（肚脐高度）';
+
+  @override
+  String get bfWaistNarrow => '腰围（最细处）';
+
+  @override
+  String get bfHipWide => '臀围（最宽处）';
+
+  @override
+  String get measureBp => '血压';
+
+  @override
+  String get measureLeft => '左';
+
+  @override
+  String get measureRight => '右';
+
+  @override
+  String get measureLeftShort => '左';
+
+  @override
+  String get measureRightShort => '右';
+
+  @override
+  String get measureOneValue => '单个数值';
+
+  @override
+  String get measureNoteHint => '备注（可选）';
+
+  @override
+  String get bpHigh => '收缩压';
+
+  @override
+  String get bpLow => '舒张压';
+
+  @override
+  String get bpPulse => '脉搏';
+
+  @override
+  String get bpPulseAdd => '+ 脉搏';
+
+  @override
+  String get autoHold => '计时组连续进行';
+
+  @override
+  String get autoHoldHint => '休息结束后，下一个计时组自动开始';
+
+  @override
+  String get recoveryTitle => '恢复';
+
+  @override
+  String get recoverySettingHint => '桑拿、冷水和呼吸，与力量训练分开';
+
+  @override
+  String get recoveryKindSauna => '桑拿';
+
+  @override
+  String get recoveryKindCold => '冷水浴';
+
+  @override
+  String get recoveryKindContrast => '冷热交替';
+
+  @override
+  String get recoveryKindBreath => '呼吸';
+
+  @override
+  String get recoveryDescSauna => '时间、温度和轮数';
+
+  @override
+  String get recoveryDescCold => '冰浴或冷水淋浴';
+
+  @override
+  String get recoveryDescContrast => '冷热交替，一轮接一轮';
+
+  @override
+  String get recoveryDescBreath => '有引导，让一切慢下来';
+
+  @override
+  String get recoveryThisWeek => '本周';
+
+  @override
+  String get recoveryHeat => '热';
+
+  @override
+  String get recoveryCold => '冷';
+
+  @override
+  String get recoveryLog => '记录';
+
+  @override
+  String get recoveryRecent => '最近';
+
+  @override
+  String get recoveryEmpty => '还没有记录。记录一次桑拿、冷水浴或几分钟呼吸练习：它与训练分开保存。';
+
+  @override
+  String get recoveryMinutes => '分钟';
+
+  @override
+  String get recoveryTemp => '温度';
+
+  @override
+  String get recoveryRounds => '轮数';
+
+  @override
+  String get recoveryAdd => '添加';
+
+  @override
+  String get recoveryNoteHint => '感觉如何？（可选）';
+
+  @override
+  String get recoveryTimer => '计时';
+
+  @override
+  String get recoveryTimerStop => '停止';
+
+  @override
+  String get recoveryDeleteTitle => '删除这条记录？';
+
+  @override
+  String recoveryRoundsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 轮', one: '1 轮');
+    return '$_temp0';
+  }
+
+  @override
+  String recoveryHomeDetail(int min) {
+    return '本周 $min 分钟';
+  }
+
+  @override
+  String get breathIn => '吸气';
+
+  @override
+  String get breathHold => '屏住';
+
+  @override
+  String get breathOut => '呼气';
+
+  @override
+  String get breathRest => '休息';
+
+  @override
+  String get breathBox => '方块';
+
+  @override
+  String get breathRelax => '放松';
+
+  @override
+  String get breathEven => '均匀';
+
+  @override
+  String get breathStart => '开始';
+
+  @override
+  String get breathAgain => '再来';
+
+  @override
+  String get breathDone => '完成';
+
+  @override
+  String get mealAiNoData => 'The AI answered in words, with no data';
+
+  @override
+  String get mealAiNoDataHint =>
+      'Paste the whole request again. Some assistants refuse when they can’t see the photo or the meal isn’t clear: describe it in one sentence.';
+
+  @override
+  String get mealAiCutOff => 'The answer got cut off';
+
+  @override
+  String get mealAiCutOffHint => 'Ask it to send the rest, or to answer with fewer foods.';
+
+  @override
+  String get recoveryGoal => '目标';
+
+  @override
+  String get recoveryRest => '休息';
+
+  @override
+  String get recoveryStart => '开始计时';
+
+  @override
+  String get recoveryJustLog => '不计时直接记录';
+
+  @override
+  String get recoveryWhen => 'When';
+
+  @override
+  String get recoveryWhenHelp => 'When was the session?';
+
+  @override
+  String get recoveryErrFuture => 'That time hasn\'t come yet';
+
+  @override
+  String recoveryRoundOf(int n, int total) {
+    return '第 $n 轮，共 $total 轮';
+  }
+
+  @override
+  String get recoveryPause => '暂停';
+
+  @override
+  String get recoveryResume => '继续';
+
+  @override
+  String get recoveryNext => '下一步';
+
+  @override
+  String get recoveryFinish => '结束';
+
+  @override
+  String get recoveryOvertime => '超时';
+
+  @override
+  String get recoveryFeel => '感觉如何？';
+
+  @override
+  String get recoveryFeelLow => '更差';
+
+  @override
+  String get recoveryFeelHigh => '更好';
+
+  @override
+  String get recoveryGoalHeat => '热的目标（每周分钟）';
+
+  @override
+  String get recoveryGoalCold => '冷的目标（每周分钟）';
+
+  @override
+  String recoveryOfGoal(int min) {
+    return '本周目标 $min 分钟';
+  }
+
+  @override
+  String recoveryBestCold(String time) {
+    return '最长冷水：$time';
+  }
+
+  @override
+  String recoveryBestHold(String time) {
+    return '最长屏息：$time';
+  }
+
+  @override
+  String get recoveryMobility => '灵活性与拉伸';
+
+  @override
+  String get recoveryMobilityHint => '在动作库中打开拉伸';
+
+  @override
+  String get recoveryTipTitle => '开始之前';
+
+  @override
+  String get recoveryTipBody => '多喝水，感到头晕就出来，不要独自进行高强度冷水。如果有心脏或血压问题，请先咨询医生。';
+
+  @override
+  String get recoveryTipOk => '知道了';
+
+  @override
+  String get breathRetention => '屏息';
+
+  @override
+  String breathRetentionHow(int breaths, int rounds) {
+    return '深呼吸 $breaths 次，然后呼气并在舒适的范围内屏住。$rounds 轮。';
+  }
+
+  @override
+  String get breathRetentionSafe => '坐着或躺着进行，绝不要在水中或开车时进行。';
+
+  @override
+  String get breathFast => '深呼吸';
+
+  @override
+  String get breathHoldOut => '呼气并屏住';
+
+  @override
+  String get breathRelease => '呼吸';
+
+  @override
+  String get breathRecover => '吸气并屏住';
+
+  @override
+  String get bodyLoadSetting => '计入体重';
+
+  @override
+  String get bodyLoadSettingHint => '训练量使用你当天的体重加上额外负重（辅助动作减去辅助）。纪录仍按额外负重计算。';
+
+  @override
+  String get lengthUnitsLabel => '身体围度';
+
+  @override
+  String get workoutFullView => '完整视图';
+
+  @override
+  String routineRepeatTag(int n, int total) {
+    return '第 $n 块，共 $total 块';
+  }
+
+  @override
+  String get routineAddAgain => '再次添加';
+
+  @override
+  String get routineAddAgainHint => '在本次训练稍后再做一次，有自己的组';
+
+  @override
+  String get routineAddedAgain => '已再次添加到末尾';
+
+  @override
+  String get routineAddedAgainHint => '拖到你做它的位置';
+
+  @override
+  String get restGlowSetting => '休息结束时亮光';
+
+  @override
+  String get restGlowHint => '休息结束时屏幕边缘会发光，即使听不到提示音也能注意到';
+
+  @override
+  String bodyweightRatio(String x) {
+    return '你的预估 1RM 是体重的 $x×';
+  }
+
+  @override
+  String get healthAddReading => '添加读数';
+
+  @override
+  String get healthFromYours => '来自 Health Connect 和你自己的读数 · 最近 30 天';
+
+  @override
+  String get reportKindSummary => '概览';
+
+  @override
+  String get reportKindSummaryHint => '一眼看清这段时间：总计、纪录和平均值';
+
+  @override
+  String get reportKindTraining => '训练';
+
+  @override
+  String get reportKindTrainingHint => '给教练：每次训练及其组数、RPE 和备注';
+
+  @override
+  String get reportKindNutrition => '营养';
+
+  @override
+  String get reportKindNutritionHint => '给营养师：目标、每日总计和每一餐';
+
+  @override
+  String get reportKindFull => '全部';
+
+  @override
+  String get reportKindFullHint => '训练、营养、身体和健康，逐日记录';
+
+  @override
+  String get reportKindFullNoFoodHint => '训练、身体和健康，逐日记录';
+
+  @override
+  String get reportKickerTraining => '详细训练报告';
+
+  @override
+  String get reportKickerNutrition => '营养报告';
+
+  @override
+  String get reportKickerFull => '完整报告';
+
+  @override
+  String get reportWorkoutLog => '训练日志';
+
+  @override
+  String get reportFoodLog => '饮食日志';
+
+  @override
+  String get reportDayByDay => '逐日';
+
+  @override
+  String get reportGoalsLabel => '每日目标';
+
+  @override
+  String get reportGoalsRest => '休息日目标';
+
+  @override
+  String get reportKcalOnTarget => '热量在目标 10 % 以内的天数';
+
+  @override
+  String get reportProteinMet => '达到蛋白质目标的天数';
+
+  @override
+  String get reportDailyTotals => '每日总计';
+
+  @override
+  String get reportDateCol => '日期';
+
+  @override
+  String reportReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次读数', one: '1 次读数');
+    return '$_temp0';
+  }
+
+  @override
+  String get reportHealthAvg => '健康 · 每日平均';
+
+  @override
+  String get reportBodyHealth => '身体与健康';
+
+  @override
+  String get reportCopyMarkdown => '复制为 Markdown';
+
+  @override
+  String reportDetailCap(int n) {
+    return '详细报告最多涵盖 $n 天，截至你选择的最后一天。';
+  }
+
+  @override
+  String get nutritionCopyDay => '复制这一天';
+
+  @override
+  String get nutritionCopyFood => '仅饮食';
+
+  @override
+  String get nutritionCopyFoodHint => '餐次、食物、热量和宏量营养素';
+
+  @override
+  String get nutritionCopyAll => '整天';
+
+  @override
+  String get nutritionCopyAllHint => '还包括训练、体重和健康数据';
+
+  @override
+  String get routineGroupHint => '分组是整理训练计划的文件夹。动作仍保留在计划中。';
+
+  @override
+  String get ramadanSuhoor => 'Suhoor';
+
+  @override
+  String get ramadanIftar => 'Iftar';
+
+  @override
+  String get ramadanMode => 'Ramadan mode';
+
+  @override
+  String get ramadanModeHint =>
+      'Fast from suhoor to iftar every day, count your fasts and the days to make up. Breakfast and dinner become Suhoor and Iftar.';
+
+  @override
+  String get ramadanTimesHint => 'Use your city\'s times and adjust them every few days.';
+
+  @override
+  String ramadanDay(int n) {
+    return 'Ramadan · day $n';
+  }
+
+  @override
+  String get ramadanUntilIftar => 'Until iftar';
+
+  @override
+  String get ramadanEatWindow => 'You can eat';
+
+  @override
+  String ramadanIftarAt(String time) {
+    return 'Iftar at $time';
+  }
+
+  @override
+  String ramadanSuhoorUntil(String time) {
+    return 'Suhoor until $time';
+  }
+
+  @override
+  String get ramadanSkippedToday => 'Not fasting today';
+
+  @override
+  String get ramadanSkippedHint => 'It counts as a day to make up';
+
+  @override
+  String ramadanFasted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n fasts', one: '1 fast');
+    return '$_temp0';
+  }
+
+  @override
+  String ramadanOwed(int n) {
+    return '$n to make up';
+  }
+
+  @override
+  String get ramadanSkip => 'Not fasting today';
+
+  @override
+  String get ramadanSkipUndo => 'Fasting today';
+
+  @override
+  String get ramadanRestart => 'Start a new Ramadan';
+
+  @override
+  String get ramadanRestartBody => 'Your fasts and days to make up go back to zero.';
+
+  @override
+  String get trendFullView => '完整视图';
+
+  @override
+  String get trendTop => '最重的一组';
+
+  @override
+  String get trendTopAssisted => '辅助最少';
+
+  @override
+  String get trendReps => '次数最多';
+
+  @override
+  String get trendVolume => '训练量';
+
+  @override
+  String get trendTotalReps => '总次数';
+
+  @override
+  String get trendSlope => '趋势';
+
+  @override
+  String get trendFlat => '平稳';
+
+  @override
+  String trendUpMonth(String v) {
+    return '每月约增加 $v';
+  }
+
+  @override
+  String trendDownMonth(String v) {
+    return '每月约减少 $v';
+  }
+
+  @override
+  String trendUpWeek(String v) {
+    return '每周约增加 $v';
+  }
+
+  @override
+  String trendDownWeek(String v) {
+    return '每周约减少 $v';
+  }
+
+  @override
+  String get trendFlatLine => '这段时间保持平稳';
+
+  @override
+  String trendPerMonth(String v) {
+    return '$v/月';
+  }
+
+  @override
+  String trendPerWeek(String v) {
+    return '$v/周';
+  }
+
+  @override
+  String get trendLineHint => '虚线是你的趋势。在图表上滑动可查看每一天。';
+
+  @override
+  String get trendNeedMore => '在这段时间再多记录几次才能看到趋势。';
+
+  @override
+  String get muscleGoalsHint => '你希望每块肌肉做多少个高强度组。先为所有肌肉选一个等级，再逐个微调。';
+
+  @override
+  String get muscleGoalsAll => '所有肌肉';
+
+  @override
+  String get muscleLevelKeep => '维持';
+
+  @override
+  String get muscleLevelLight => '轻量';
+
+  @override
+  String get muscleLevelStandard => '标准';
+
+  @override
+  String get muscleLevelHigh => '较高';
+
+  @override
+  String get muscleLevelMax => '很高';
+
+  @override
+  String get muscleGoalsWeek => '每周';
+
+  @override
+  String get muscleGoalsMonth => '每月';
+
+  @override
+  String get muscleGoalOff => '不练';
+
+  @override
+  String get muscleGoalReset => '与全部相同';
+
+  @override
+  String get muscleGoalsEdit => '目标';
+
+  @override
+  String muscleOfGoal(String done, String goal) {
+    return '$done/$goal';
+  }
+
+  @override
+  String muscleGoalsMet(int n, int total) {
+    return '$total 块肌肉中 $n 块达标';
+  }
+
+  @override
+  String get addMusclesWidget => '添加各肌肉组数小组件';
+
+  @override
+  String get widgetHintMuscles => '本周每块肌肉的组数，以列表显示';
+
+  @override
+  String get bodyShareSetting => '体重占比';
+
+  @override
+  String get bodyShareHint => '你移动了多少体重。俯卧撑约 65 %，引体向上和深蹲 100 %。';
+
+  @override
+  String bodyShareCustom(int percent) {
+    return '自定义值 · 点按恢复为 $percent %';
+  }
+
+  @override
+  String get recoveryAdjust => '调整';
+
+  @override
+  String get recoverySpeedTitle => '你的恢复';
+
+  @override
+  String get recoverySpeedHint => '如果图上显示肌肉已恢复但仍然酸痛，请选择慢。';
+
+  @override
+  String get recoverySpeedLabel => '你恢复得多快';
+
+  @override
+  String get recoverySpeedFast => '快';
+
+  @override
+  String get recoverySpeedNormal => '正常';
+
+  @override
+  String get recoverySpeedSlow => '慢';
+
+  @override
+  String get recoveryHowItWorks =>
+      '它会计算每组的次数、这组对你有多重（与你该动作的最佳成绩相比）以及你记录的用力程度：做到力竭的一组比保留 3 次余力的一组更累，长时间的训练也需要更久才能恢复。';
+
+  @override
+  String get trendChange => '这段时间的变化';
+
+  @override
+  String get trendCount => '记录数';
+
+  @override
+  String get trendLow => '最低';
+
+  @override
+  String get dayTapHint => '点按动作或时间即可修改。';
+
+  @override
+  String get forgotEndTitle => '忘记结束了？';
+
+  @override
+  String forgotEndBody(String time) {
+    return '你的最后一组在 $time。如果你在那时就停了，请在那个时间结束训练，这样时长才正确。';
+  }
+
+  @override
+  String forgotEndAction(String time) {
+    return '在 $time 结束';
+  }
+
+  @override
+  String get suppProgressTitle => 'Supplement streak';
+
+  @override
+  String get suppProgressAll => 'All supplements';
+
+  @override
+  String get suppStreakNow => 'Streak';
+
+  @override
+  String get suppStreakBest => 'Best streak';
+
+  @override
+  String get suppThisMonth => 'This month';
+
+  @override
+  String suppDaysN(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get suppLegendAll => 'All taken';
+
+  @override
+  String get suppLegendSome => 'Some';
+
+  @override
+  String get suppLegendNone => 'Missed';
+
+  @override
+  String get suppEachOne => 'Each one, last 30 days';
+
+  @override
+  String get suppSince => 'Taking it since';
+
+  @override
+  String get suppTotalTakes => 'Times taken';
+
+  @override
+  String get suppLast30 => 'Last 30 days';
+
+  @override
+  String get suppNotDueYet => 'Nothing due yet';
+
+  @override
+  String get scanRow => 'Scan a barcode';
+
+  @override
+  String get scanRowHint => 'With 康途 Scanner';
+
+  @override
+  String get scannerTitle => '康途 Scanner';
+
+  @override
+  String get scannerKicker => 'Community app · not part of 康途';
+
+  @override
+  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+
+  @override
+  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+
+  @override
+  String get scannerGet => 'Get 康途 Scanner';
+
+  @override
+  String get routeDistanceCaps => 'DISTANCE';
+
+  @override
+  String get routeSplits => 'Splits';
+
+  @override
+  String get routePaceCaps => 'PACE';
+
+  @override
+  String get routeLabel => 'Route';
+
+  @override
+  String get routeMoving => 'Moving time';
+
+  @override
+  String get routeClimb => 'Elevation gain';
+
+  @override
+  String get routeHeart => 'Avg heart rate';
+
+  @override
+  String get routeSpeed => 'Avg speed';
+
+  @override
+  String get routeEnergy => 'Calories';
+
+  @override
+  String get routeBpm => 'bpm';
+
+  @override
+  String get routeLook => 'Route style';
+
+  @override
+  String get routeLookNormal => 'Normal';
+
+  @override
+  String get routeLook3d => '3D';
+
+  @override
+  String get routeLookLed => 'LED';
+
+  @override
+  String get routeLineColor => 'Line color';
+
+  @override
+  String get importRoute => 'Import a route';
+
+  @override
+  String get importRouteHint => 'GPX or FIT · Strava, Garmin, Komoot';
+
+  @override
+  String get routeNoneFound => 'No route in that file';
+
+  @override
+  String get routeAlreadyHere => 'Those routes were already here';
+
+  @override
+  String routesAdded(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n routes added',
+      one: 'Route added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeAdd => 'Add the route';
+
+  @override
+  String get routeAddHint => 'GPX or FIT from your watch, Strava or Komoot';
+
+  @override
+  String get useRuler => 'Use the ruler';
+
+  @override
+  String get aiSetting => 'Features with AI';
+
+  @override
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from 康途, JSON or CSV.';
+
+  @override
+  String get momentAddNote => 'Add a note';
+
+  @override
+  String get momentNoteTitle => 'Photo note';
+
+  @override
+  String get momentNoteHint => 'Pump, lighting, time of day…';
+
+  @override
+  String get saveChangesPickBody =>
+      'Pick the changes to keep. Next time you start the routine, it will have them.';
+
+  @override
+  String get stretchStartNow => 'Start now';
+
+  @override
+  String get stretchStartHint => 'A session with just this stretch, to log it';
+
+  @override
+  String get stretchAddToSession => 'Add to the workout';
+
+  @override
+  String get stretchAddHint => 'It goes into the workout you have open';
+
+  @override
+  String get hevyPasteRow => 'Paste a workout from Hevy';
+
+  @override
+  String get hevyPasteHint =>
+      'In Hevy, share the workout as text, copy it and paste it here. Exercises are matched to the library by name.';
+
+  @override
+  String get hevyPasteNothing => 'No sets in this text yet.';
+
+  @override
+  String get hevyImport => 'Add to history';
+
+  @override
+  String get routesBeta => 'Routes';
+
+  @override
+  String get routesBetaHint => 'Runs, rides and hikes from GPX or FIT files';
+
+  @override
+  String get routesEmpty =>
+      'Import a run, ride or hike from Strava, Garmin, Komoot or your watch (GPX or FIT) and it shows up here with its map, splits and bests.';
+
+  @override
+  String routesHomeDetail(int n, String distance) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n routes', one: '1 route');
+    return '$_temp0 this month · $distance';
+  }
+
+  @override
+  String get routeBestsCaps => 'BESTS';
+
+  @override
+  String get routeRecord => 'Record';
+
+  @override
+  String get routeLongest => 'Longest';
+
+  @override
+  String routeYourBest(String time) {
+    return 'Your best $time';
+  }
+
+  @override
+  String get widgetGlassSetting => 'See-through background';
+
+  @override
+  String get widgetGlassHint =>
+      'Lets your wallpaper show behind the widgets. On Samsung with One UI 7 or later it shows blurred.';
+
+  @override
+  String get widgetOpacity => 'Opacity';
+
+  @override
+  String get saveToMyFoods => 'Save to My foods';
+
+  @override
+  String get savedToMyFoods => 'Saved to My foods';
+
+  @override
+  String get feelTitle => 'How did it go?';
+
+  @override
+  String get feelStars => 'Rating';
+
+  @override
+  String get feelStrain => 'Effort';
+
+  @override
+  String get strainLevel1 => 'Easy';
+
+  @override
+  String get strainLevel2 => 'Comfortable';
+
+  @override
+  String get strainLevel3 => 'Hard';
+
+  @override
+  String get strainLevel4 => 'Very hard';
+
+  @override
+  String get strainLevel5 => 'All out';
+
+  @override
+  String get stickerAdd => 'Add another';
+
+  @override
+  String get inYourRoutines => 'In your routines';
+
+  @override
+  String get progEffortCap => 'Max effort';
+
+  @override
+  String nextTough(String cap) {
+    return 'same weight: last time went past $cap';
+  }
+
+  @override
+  String get colorPickTitle => 'Your colour';
+
+  @override
+  String get colorPickUse => 'Use this colour';
+
+  @override
+  String get tplCalisPush => '5-level bodyweight push progression from negatives to one-arm push-ups';
+
+  @override
+  String get tplCalisPull => 'Warm-up plus 5 levels from rows and hangs to strict pull-ups';
+
+  @override
+  String get tplCalisSquat => 'Warm-up plus 5 levels from deep squats to unassisted pistol squats';
+
+  @override
+  String progLevelReadyTitle(String nextLevel) {
+    return 'Ready for $nextLevel';
+  }
+
+  @override
+  String progLevelReadyBody(String currentLevel) {
+    return 'You hit the target benchmarks in $currentLevel. Try moving up on your next session.';
+  }
+
+  @override
+  String progLevelMasteredTitle(String level) {
+    return '$level complete';
+  }
+
+  @override
+  String get progLevelMasteredBody => 'Top-level targets met. Keep building clean reps or add resistance.';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7612,7 +9349,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get gymPassMember => '會員';
 
   @override
-  String get widgetHintActivity => '你的訓練日分佈圖';
+  String get widgetHintActivity => '你的訓練日分布圖';
 
   @override
   String get widgetHintStats => '本週連續天數、訓練量與次數';
@@ -7803,6 +9540,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get muscleMap => '肌肉地圖';
 
   @override
+  String get bodyMap => '身體圖';
+
+  @override
   String get days7 => '7 天';
 
   @override
@@ -7853,7 +9593,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get muscleSplit => '肌群分佈';
+  String get muscleSplit => '肌群分布';
 
   @override
   String get personalRecords => '個人紀錄';
@@ -7968,7 +9708,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get clearFilters => '清除篩選條件';
 
   @override
-  String get quickAddAmount => '記錄了多少';
+  String get quickAddAmount => '吃了多少';
 
   @override
   String get homeCardsTitle => '首頁卡片';
@@ -8013,13 +9753,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get calmMotionHint => '頁面出現時不再滑入';
 
   @override
-  String get dishArchive => '歸檔';
+  String get dishArchive => '封存';
 
   @override
-  String get dishUnarchive => '恢復';
+  String get dishUnarchive => '還原';
 
   @override
-  String get dishArchivedToast => '菜品已歸檔';
+  String get dishArchivedToast => '料理已封存';
 
   @override
   String get filterShowLabel => '顯示';
@@ -8374,7 +10114,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String timelineWindow(String from, String to) {
-    return '$from 至 $to';
+    return '$from – $to';
   }
 
   @override
@@ -8848,10 +10588,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get toolNameRm => '極限重量 (1RM)';
+  String get toolNameRm => '1RM';
 
   @override
-  String get toolNameBmi => 'BMI 指數';
+  String get toolNameBmi => 'BMI';
 
   @override
   String get toolNameCal => '卡路里';
@@ -9057,10 +10797,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get freeForeverWhy => '無訂閱、無廣告、沒有付費鎖定功能。';
 
   @override
-  String get fullyOffline => '離線優先';
+  String get fullyOffline => '100% 離線';
 
   @override
-  String get fullyOfflineWhy => '無賬號、無伺服器。唯一聯網的是「檢查更新」，只讀版本資訊、不發送你的任何資料。';
+  String get fullyOfflineWhy => '不需帳號、不連伺服器。你的訓練資料永遠不會離開這支手機。';
 
   @override
   String get yoursToTake => '資料屬於你';
@@ -9107,7 +10847,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get welcomeKicker => '歡迎使用';
 
   @override
-  String get welcomeBlurb => '所有資料均儲存在你的手機上。無賬號、無任何費用；只有「檢查更新」會用到網路。';
+  String get welcomeBlurb => '所有資料都留在手機上。不需帳號、不需網路、不用付費。';
 
   @override
   String get welcomeStart => '開始';
@@ -9142,7 +10882,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get onbNameWhy => '僅用於稱呼你。永遠不會離開你的手機。';
 
   @override
-  String get onbBodyTitle => '一些資料';
+  String get onbBodyTitle => '一些數據';
 
   @override
   String get onbBodyWhy => '這些資料用於計算器，你可以隨時在設定中修改。';
@@ -9468,6 +11208,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get supersetHint => '連接的動作之間不休息，直接進入下一個動作。';
+
+  @override
+  String get jumpSet => '跳組';
+
+  @override
+  String get jumpSetHint => '每個串聯動作之後也休息，然後再做下一個。';
+
+  @override
+  String get jumpSetLink => '設為跳組';
 
   @override
   String get aiRoutine => 'AI 課表';
@@ -10413,10 +12162,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get stepsGrant => '點按以在 Health Connect 中允許';
 
   @override
-  String get stepsInfoRead => '這一項只讀取步數。應用對 Health Connect 的其他讀取與寫入，見「健康資料」裡的說明。';
+  String get stepsInfoRead => '只讀取步數。不讀取其他任何內容，也不會寫入 Health Connect。';
 
   @override
-  String get stepsInfoLocal => '步數只儲存在手機上。康途僅在檢查更新時聯網。';
+  String get stepsInfoLocal => '步數只保存在手機上。康途 從不連網。';
 
   @override
   String get stepsInfoOff => '可隨時在設定或 Health Connect 中關閉。';
@@ -10753,6 +12502,176 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exerciseSettings => '此動作的設定';
 
   @override
+  String get exerciseSettingsHint => '休息、漸進、熱身等';
+
+  @override
+  String get appIcon => '應用程式圖示';
+
+  @override
+  String get appIconHint => '康途 在主畫面上的樣子';
+
+  @override
+  String get appIconColors => '顏色';
+
+  @override
+  String get appIconDesigns => '設計';
+
+  @override
+  String get appIconNote => '主畫面可能需要幾秒鐘才會顯示變更。';
+
+  @override
+  String get appIconDefault => '原版';
+
+  @override
+  String get appIconLight => '淺色';
+
+  @override
+  String get appIconSand => '沙色';
+
+  @override
+  String get appIconGraphite => '石墨';
+
+  @override
+  String get appIconSage => '鼠尾草';
+
+  @override
+  String get appIconNight => '夜色';
+
+  @override
+  String get appIconMaterial => 'Material';
+
+  @override
+  String get appIconMedal => '獎牌';
+
+  @override
+  String get appIconGlass => '玻璃';
+
+  @override
+  String get appIconStopwatch => '碼錶';
+
+  @override
+  String get appIconMarble => '大理石';
+
+  @override
+  String get nfcRow => 'NFC 貼紙';
+
+  @override
+  String get nfcRowHint => '手機靠近即可查看今天的訓練';
+
+  @override
+  String get nfcTitle => 'NFC 貼紙';
+
+  @override
+  String get nfcSubtitle => '一張貼紙管一整週';
+
+  @override
+  String get nfcPoint1 => '今天的訓練，馬上就緒';
+
+  @override
+  String get nfcPoint1Body => '把手機靠近，今天的訓練計畫就會連同動作一起開啟。準備好了再開始。';
+
+  @override
+  String get nfcPoint2 => '休息日會告訴你';
+
+  @override
+  String get nfcPoint2Body => '如果今天是休息日你會看到，想練也照樣可以練。';
+
+  @override
+  String get nfcPoint3 => '只需寫入一次';
+
+  @override
+  String get nfcPoint3Body => '隨時修改計畫：貼紙總會開啟當天安排的內容。';
+
+  @override
+  String get nfcUse => '使用貼紙';
+
+  @override
+  String get nfcUseHint => '關閉時，靠近貼紙不會有任何反應';
+
+  @override
+  String get nfcWrite => '寫入貼紙';
+
+  @override
+  String get nfcOn => '開啟';
+
+  @override
+  String get nfcOff => '關閉';
+
+  @override
+  String get todayRestBody => '休息也是計畫的一部分。肌肉在你恢復時生長。';
+
+  @override
+  String get todayNotNow => '以後再說';
+
+  @override
+  String get nfcWaitTitle => '把貼紙靠近手機';
+
+  @override
+  String get nfcWaitBody => '貼在手機背面靠近相機的位置，直到手機震動。';
+
+  @override
+  String get nfcTip => '任何 NTAG213、215 或 216 貼紙都可以。它們最常見，價格也很便宜。';
+
+  @override
+  String get nfcDoneTitle => '貼紙已就緒';
+
+  @override
+  String get nfcDoneBody => '貼在你抵達時看得到的地方：健身包、水瓶或置物櫃。';
+
+  @override
+  String get nfcOffTitle => 'NFC 已關閉';
+
+  @override
+  String get nfcOffBody => '請在手機設定中開啟 NFC 以寫入貼紙。';
+
+  @override
+  String get nfcOpenSettings => '開啟設定';
+
+  @override
+  String get nfcFailTitle => '無法寫入';
+
+  @override
+  String get nfcErrLocked => '這張貼紙已鎖定，無法寫入。';
+
+  @override
+  String get nfcErrSmall => '這張貼紙放不下。請使用 NTAG213 或更大的貼紙。';
+
+  @override
+  String get nfcErrLost => '貼紙在完成前移動了。請保持不動再試一次。';
+
+  @override
+  String get nfcErrUnsupported => '不支援這張貼紙。請使用 NTAG213、215 或 216。';
+
+  @override
+  String get nfcRetry => '再試一次';
+
+  @override
+  String get raceTitle => '與上次訓練相比';
+
+  @override
+  String raceSince(String date) {
+    return '與 $date 相比';
+  }
+
+  @override
+  String get raceAhead => '你領先了';
+
+  @override
+  String get raceBehind => '還在追趕';
+
+  @override
+  String get raceEven => '不相上下';
+
+  @override
+  String get raceToday => '今天';
+
+  @override
+  String get raceThen => '當時';
+
+  @override
+  String get raceHint => '只比較相同的組：如果你做了 2 組，就和那天的前 2 組比較。';
+
+  @override
   String get placeActiveNow => '你在這裡';
 
   @override
@@ -11011,7 +12930,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get suppVitaminD => '維生素 D';
 
   @override
-  String get suppOmega3 => '歐米伽-3';
+  String get suppOmega3 => 'Omega-3';
 
   @override
   String get suppMagnesium => '鎂';
@@ -11661,52 +13580,52 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get readyDishes => '菜品';
+  String get readyDishes => '料理';
 
   @override
   String weightLastLine(String weight) {
-    return '上次稱重 $weight';
+    return '上次量體重 $weight';
   }
 
   @override
-  String get proteinAnimalShort => '動物';
+  String get proteinAnimalShort => '動物性';
 
   @override
-  String get proteinPlantShort => '植物';
+  String get proteinPlantShort => '植物性';
 
   @override
   String kcalFromMacros(String value) {
-    return '這些宏量營養素合計約 $value';
+    return '這些巨量營養素約為 $value';
   }
 
   @override
   String get useValue => '使用';
 
   @override
-  String get suppRowHint => '輕點標記 · 長按檢視詳情';
+  String get suppRowHint => '點一下打勾 · 長按看詳細資訊';
 
   @override
-  String get suppPhoto => '照片';
+  String get suppPhoto => '相片';
 
   @override
   String get suppDose => '劑量';
 
   @override
-  String get suppDoseHint => '5 克、2 粒…';
+  String get suppDoseHint => '5 g、2 顆膠囊…';
 
   @override
   String get suppRemind => '提醒我';
 
   @override
   String mealPlanDefault(int n) {
-    return '計劃 $n';
+    return '計畫 $n';
   }
 
   @override
-  String get mealPlansTitle => '飲食計劃';
+  String get mealPlansTitle => '飲食計畫';
 
   @override
-  String get mealPlanNew => '新建計劃';
+  String get mealPlanNew => '新計畫';
 
   @override
   String fromPlan(String name) {
@@ -11720,29 +13639,29 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get planFromDay => '複製這一天';
 
   @override
-  String get planNewHint => '像排例程一樣安排每天的飲食，之後一鍵記錄一整餐。';
+  String get planNewHint => '像排課表一樣規劃每一天，再一鍵記錄整餐。';
 
   @override
   String get planLogDay => '記錄空著的餐';
 
   @override
   String planLogged(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已記錄 $n 種食物', one: '已記錄 1 種食物');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已記錄 $n 種食物');
     return '$_temp0';
   }
 
   @override
-  String get planNoPlan => '無計劃';
+  String get planNoPlan => '沒有計畫';
 
   @override
-  String get planWeekHint => '輕點某天為它設一個計劃。';
+  String get planWeekHint => '點一下某天，替它安排計畫。';
 
   @override
   String get planDuplicate => '複製';
 
   @override
   String planDeleteTitle(String name) {
-    return '刪除 $name？';
+    return '要刪除 $name 嗎？';
   }
 
   @override
@@ -11781,7 +13700,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nutritionAboutLocalTitle => '一切都在你的手機上';
 
   @override
-  String get nutritionAboutLocal => 'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 Kangtu 的其他部分一樣，一切都留在你的手機上。';
+  String get nutritionAboutLocal => 'App 內建 500 多種附照片的食物。你可以新增自己的食物、更換照片、編輯數值。和 康途 的其他部分一樣，一切都留在你的手機上。';
 
   @override
   String get nutritionAboutBetaTitle => '仍是測試版';
@@ -11800,16 +13719,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get planShare => '分享';
 
   @override
-  String get planImport => '匯入計劃';
+  String get planImport => '匯入計畫';
 
   @override
   String planImported(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已匯入 $n 個計劃', one: '已匯入 1 個計劃');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已匯入 $n 個計畫');
     return '$_temp0';
   }
 
   @override
-  String get planImportNone => '該檔案裡沒有飲食計劃。';
+  String get planImportNone => '這個檔案裡沒有飲食計畫。';
 
   @override
   String get planMoveUp => '上移';
@@ -11818,10 +13737,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get planMoveDown => '下移';
 
   @override
-  String get cutoutEdit => '修整摳圖';
+  String get cutoutEdit => '修整去背';
 
   @override
-  String get cutoutEditHint => '拖動可擦除或還原。輕點某區域整塊移除或還原。雙指縮放。';
+  String get cutoutEditHint => '拖曳來擦除或還原。點一下某個區域可整塊移除或還原。用兩指縮放。';
 
   @override
   String get cutoutErase => '擦除';
@@ -11830,21 +13749,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get cutoutRestore => '還原';
 
   @override
-  String get cutoutReset => '恢復自動';
+  String get cutoutReset => '回到自動';
 
   @override
-  String get cutoutByHand => '手動摳圖';
+  String get cutoutByHand => '手動去背';
 
   @override
   String notifSuppTitleFor(String names) {
-    return '該服用了：$names';
+    return '該吃了：$names';
   }
 
   @override
-  String get notifSuppTap => '服用後在康途裡勾掉。';
+  String get notifSuppTap => '吃完後在 康途 裡打勾。';
 
   @override
-  String get suppNoneToday => '今天沒有要服的。';
+  String get suppNoneToday => '今天沒有要吃的。';
 
   @override
   String get suppOtherDays => '其他日子';
@@ -11865,24 +13784,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String suppUntilDate(String date) {
-    return '到 $date 止';
+    return '到 $date 為止';
   }
 
   @override
-  String get suppSomeDays => '某些日子';
+  String get suppSomeDays => '部分日子';
 
   @override
   String get suppEveryShort => '每 X 天';
 
   @override
-  String get suppWhen => '何時';
+  String get suppWhen => '時間';
 
   @override
   String get suppEveryLead => '每';
 
   @override
   String suppEveryTail(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '天', one: '天');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '天');
     return '$_temp0';
   }
 
@@ -11899,101 +13818,101 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get suppPickDate => '選擇日期';
 
   @override
-  String get suppNever => '從不';
+  String get suppNever => '永不';
 
   @override
-  String get suppOneWeek => '1 周後';
+  String get suppOneWeek => '1 週後';
 
   @override
   String get suppOneMonth => '1 個月後';
 
   @override
-  String get planPickHint => '為這一天選擇計劃，或新建一個。';
+  String get planPickHint => '替這一天挑個計畫，或建立新的。';
 
   @override
   String planSetForDay(String day) {
-    return '已為 $day 設好計劃';
+    return '已替$day設定計畫';
   }
 
   @override
-  String get planSaved => '計劃已儲存';
+  String get planSaved => '計畫已儲存';
 
   @override
-  String get planDiscardTitle => '放棄修改？';
+  String get planDiscardTitle => '要捨棄變更嗎？';
 
   @override
-  String get planDiscardBody => '你的改動不會被儲存。';
+  String get planDiscardBody => '你做的變更不會儲存。';
 
   @override
-  String get planDiscard => '放棄';
+  String get planDiscard => '捨棄';
 
   @override
-  String get planEdit => '編輯計劃';
+  String get planEdit => '編輯計畫';
 
   @override
   String get planNameHint => '夏天、旅行…';
 
   @override
-  String get planDaysQuestion => '哪些天？';
+  String get planDaysQuestion => '哪幾天？';
 
   @override
-  String get planDaysHint => '這些天會出現在營養裡，方便一鍵記錄。';
+  String get planDaysHint => '這幾天它會出現在飲食裡，一鍵就能記錄。';
 
   @override
-  String get planDaysNone => '至少選一天，否則哪兒都不會顯示。';
+  String get planDaysNone => '至少選一天，不然它不會出現在任何地方。';
 
   @override
-  String get planNothingToLog => '這些餐都已經記錄過了';
+  String get planNothingToLog => '這些餐已經記錄過了';
 
   @override
-  String get planSave => '儲存計劃';
+  String get planSave => '儲存計畫';
 
   @override
-  String get planToday => '今天的計劃';
+  String get planToday => '今天的計畫';
 
   @override
-  String get planLogRest => '記錄剩餘';
+  String get planLogRest => '記錄其餘的';
 
   @override
-  String get dishNew => '建立我的菜品';
+  String get dishNew => '建立我的料理';
 
   @override
-  String get dishNewHint => '選食材和份量，儲存後一鍵記錄。';
+  String get dishNewHint => '選好食材和份量，儲存後一鍵記錄。';
 
   @override
-  String get dishEdit => '編輯菜品';
+  String get dishEdit => '編輯料理';
 
   @override
-  String get dishNameHint => '例如：媽媽的扁豆';
+  String get dishNameHint => '例如：媽媽煮的扁豆';
 
   @override
   String get dishIngredients => '食材';
 
   @override
-  String get dishEmptyHint => '按平時吃的量，把用料加進去。';
+  String get dishEmptyHint => '依你平常吃的份量，加入裡面的東西。';
 
   @override
-  String get dishSave => '儲存菜品';
+  String get dishSave => '儲存料理';
 
   @override
-  String get dishNeedsName => '起個名字';
+  String get dishNeedsName => '替它取個名字';
 
   @override
-  String get dishNeedsItems => '至少加一種食材';
+  String get dishNeedsItems => '至少加入一種食材';
 
   @override
   String get suppHistory => '最近 14 天';
 
   @override
   String suppTakenOf(int n, int total) {
-    return '已服 $n/$total';
+    return '已吃 $n/$total';
   }
 
   @override
   String get suppNoReminder => '不提醒';
 
   @override
-  String get suppMarkTaken => '標記為已服用';
+  String get suppMarkTaken => '標記為已吃';
 
   @override
   String get suppUnmark => '取消標記';
@@ -12005,19 +13924,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mealMoveTo => '移到';
 
   @override
-  String get mealClear => '清空這餐';
+  String get mealClear => '清空這一餐';
 
   @override
-  String get mealCleared => '已清空該餐';
+  String get mealCleared => '這一餐已清空';
 
   @override
   String movedMealToast(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已移動 $count 種食物',
-      one: '已移動 1 種食物',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '已移動 $count 種食物');
     return '$_temp0';
   }
 
@@ -12026,29 +13940,29 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String createFoodNamed(String name) {
-    return '新建“$name”';
+    return '建立「$name」';
   }
 
   @override
-  String get entryDay => '日';
+  String get entryDay => '日期';
 
   @override
   String get movedToDay => '已移動';
 
   @override
-  String get favFoodsHint => '輕點食物上的 ☆';
+  String get favFoodsHint => '點一下食物上的 ☆';
 
   @override
-  String get favFoodsEmpty => '輕點任意食物的星標就能把它留在這裡，一鍵可達。';
+  String get favFoodsEmpty => '點一下任何食物的星號，就能把它留在這裡，隨手可用。';
 
   @override
   String savedMealsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 餐', one: '1 餐');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 餐');
     return '$_temp0';
   }
 
   @override
-  String get savedMealsEmpty => '從某餐的 ••• 選單裡儲存，或自己建一個菜品。';
+  String get savedMealsEmpty => '從餐的 ••• 選單儲存，或自己組一道料理。';
 
   @override
   String get sugarLimitLabel => '糖上限';
@@ -12057,22 +13971,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sodiumLimitLabel => '鈉上限';
 
   @override
-  String get waterOptions => '飲水選項';
+  String get waterOptions => '喝水選項';
 
   @override
-  String get waterNone => '還沒記錄飲水。';
+  String get waterNone => '還沒有記錄喝水。';
 
   @override
-  String get waterDailyGoal => '每日飲水';
+  String get waterDailyGoal => '每日喝水';
 
   @override
   String get trackersScreen => '螢幕';
 
   @override
-  String get vesselMotion => '水面晃動與搖杯';
+  String get vesselMotion => '晃動的水和搖搖杯';
 
   @override
-  String get vesselMotionHint => '螢幕卡頓的話可以關掉：水杯照樣會裝滿，只是不再晃動。';
+  String get vesselMotionHint => '如果螢幕感覺卡卡的就關掉：杯子一樣會裝滿，只是不再晃動。';
 
   @override
   String get planFixedWeek => '固定每週';
@@ -12192,10 +14106,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get moveDown => '下移';
 
   @override
-  String get widgetNutritionOff => '在設定 › 測試版裡開啟營養就能用這個小元件。';
+  String get widgetNutritionOff => '在 設定 › 測試版 開啟飲食，才能使用這個小工具。';
 
   @override
-  String get widgetPickShake => '選擇你的搖杯飲品';
+  String get widgetPickShake => '選擇你的奶昔';
 
   @override
   String get heatRangeSetting => '活動日曆';
@@ -12222,22 +14136,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get pdfFooter => '免費、開源、離線可用';
 
   @override
-  String get shakeTag => '這是搖杯飲品';
+  String get shakeTag => '這是奶昔';
 
   @override
-  String get shakeTagHint => '它會出現在「你的搖杯」裡';
+  String get shakeTagHint => '會出現在「你的奶昔」';
 
   @override
-  String get shakeNone => '標記你的搖杯飲品，只有它們會顯示在這裡。';
+  String get shakeNone => '替你的奶昔加上標記，這裡就只顯示它們。';
 
   @override
-  String get shakeMarkLabel => '標記為搖杯飲品';
+  String get shakeMarkLabel => '標記為奶昔';
 
   @override
-  String get shakeNew => '新建搖杯飲品';
+  String get shakeNew => '新奶昔';
 
   @override
-  String get shakeUntag => '不是搖杯飲品';
+  String get shakeUntag => '不是奶昔';
 
   @override
   String get pdfKicker => '訓練計畫';
@@ -12472,17 +14386,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String fillDay(String amount) {
-    return '填滿這一天 · $amount';
+    return '補滿今天 · $amount';
   }
 
   @override
   String leftAfterKcal(String kcal) {
-    return '還能吃 $kcal';
+    return '還剩 $kcal';
   }
 
   @override
   String leftAfterBoth(String kcal, String grams) {
-    return '還能吃 $kcal 和 $grams 克蛋白質';
+    return '還剩 $kcal 和 $grams g 蛋白質';
   }
 
   @override
@@ -12503,6 +14417,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get importAsCopy => '新增為副本';
+
+  @override
+  String get routineExerciseNote => '訓練計畫備註';
+
+  @override
+  String get importRoutineNotes => '新增缺少的訓練計畫備註';
+
+  @override
+  String get routineNotesAdded => '已新增訓練計畫備註';
 
   @override
   String get importOwned => '已擁有';
@@ -12613,8 +14536,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get healthPickTitle => '健康資料';
 
   @override
-  String get healthPickHint =>
-      '選擇要從 Health Connect 讀取的項目。Android 會為每一項詢問一次。資料不會離開手機。開啟「健康資料」後，你的訓練也會作為運動記錄寫回 Health Connect。';
+  String get healthPickHint => '選擇要從 Health Connect 讀取的項目。Android 會為每一項詢問一次。資料只會讀取，永遠不會離開手機。';
 
   @override
   String get healthGroupHeart => '心臟';
@@ -12710,7 +14632,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sessionPhotosAdd => '新增照片';
 
   @override
-  String get sessionPhotosHint => '也會儲存在「你的照片」中。';
+  String get sessionPhotosHint => '也會保存在「你的照片」中。';
 
   @override
   String get ladderTitle => '進階';
@@ -12838,13 +14760,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get cardioNoSets => '有氧不計入每週各肌群組數';
 
   @override
-  String get countsAsWater => '計入飲水';
+  String get countsAsWater => '計入喝水';
 
   @override
-  String get countsAsWaterHint => '用水調的搖杯飲品：記錄它也會計入飲水';
+  String get countsAsWaterHint => '適用於用水沖泡的奶昔：記錄時也會計入喝水';
 
   @override
-  String get waterPerServing => '每份用水';
+  String get waterPerServing => '每份含水';
 
   @override
   String get estOneRm => '估算 1RM';
@@ -12867,10 +14789,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get allTimeLifted => '總舉重量';
 
   @override
-  String get pctBodyweight => '體重佔比';
+  String get pctBodyweight => '體重占比';
 
   @override
-  String get ofBodyweight => '佔你體重';
+  String get ofBodyweight => '占你體重';
 
   @override
   String get recoveryStateMid => '恢復中';
@@ -13021,7 +14943,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get weightStack => '配重片';
 
   @override
-  String get weightStackHint => '這臺器材真實的重量。+ 和 −、進階和減量只會落在這些值上。';
+  String get weightStackHint => '這台器材真實的重量。+ 和 −、進階和減量只會落在這些值上。';
 
   @override
   String get weightStackOff => '關閉:一般重量級距';
@@ -13279,30 +15201,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get circuitUpNext => '接下來';
 
   @override
-  String get foodGroupNew => '新建分類';
+  String get foodGroupNew => '新分類';
 
   @override
   String get foodGroupHint => '即食餐、冷凍…';
 
   @override
   String foodGroupCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n 種食物',
-      one: '1 種食物',
-      zero: '還沒有食物',
-    );
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 種食物', zero: '還沒有食物');
     return '$_temp0';
   }
 
   @override
   String foodGroupDeleteTitle(String name) {
-    return '刪除 $name？';
+    return '要刪除 $name 嗎？';
   }
 
   @override
-  String get foodGroupDeleteBody => '你的食物會保留，只是不再屬於這個分類。';
+  String get foodGroupDeleteBody => '你的食物都會保留，只是不再屬於這個分類。';
 
   @override
   String onbHello(String name) {
@@ -13515,6 +15431,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get reportShareCsv => '匯出 CSV';
 
   @override
+  String get reportChooseCsv => '選擇要分享的 CSV 檔案。';
+
+  @override
+  String get reportWeighIns => '體重紀錄';
+
+  @override
+  String get reportSessionDetails => '訓練詳情';
+
+  @override
   String get reportShareCsvBoth => '匯出 CSV（訓練與營養）';
 
   @override
@@ -13529,7 +15454,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String fastHoursMinutes(int h, int m) {
-    return '$h 小時 $m 分';
+    return '$h 小時 $m 分鐘';
   }
 
   @override
@@ -13541,19 +15466,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get fastOptions => '斷食設定';
+  String get fastOptions => '斷食選項';
 
   @override
-  String get fastWindowOpen => '進食視窗已開啟';
+  String get fastWindowOpen => '進食窗口已開啟';
 
   @override
   String get fastLeft => '剩餘';
 
   @override
-  String get fastDoneLabel => '已達標';
+  String get fastDoneLabel => '達成目標';
 
   @override
-  String get fastIdle => '在最後一餐後開始';
+  String get fastIdle => '在最後一餐之後開始';
 
   @override
   String fastLast(String time) {
@@ -13567,7 +15492,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String fastReached(String time) {
-    return '超出目標 $time';
+    return '超過目標 $time';
   }
 
   @override
@@ -13598,10 +15523,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get fastCancel => '取消這次斷食';
 
   @override
-  String get fastPlan => '斷食方案';
+  String get fastPlan => '斷食計畫';
 
   @override
-  String get fastPlanHint => '斷食小時 : 進食小時';
+  String get fastPlanHint => '斷食時數 : 進食時數';
 
   @override
   String get fastThisWeek => '最近 7 天';
@@ -13610,7 +15535,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get fastCount => '斷食次數';
 
   @override
-  String get fastReachedCount => '達標';
+  String get fastReachedCount => '達成';
 
   @override
   String get fastAverage => '平均';
@@ -13622,7 +15547,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notifFastLiveChannel => '斷食進行中';
 
   @override
-  String get notifFastLiveChannelWhy => '斷食期間安靜地倒計時。';
+  String get notifFastLiveChannelWhy => '斷食期間安靜的倒數計時。';
 
   @override
   String get notifFastChannel => '斷食';
@@ -13631,11 +15556,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notifFastChannelWhy => '斷食結束時通知你。';
 
   @override
-  String get notifFastLiveTitle => '斷食';
+  String get notifFastLiveTitle => '斷食中';
 
   @override
   String notifFastLiveBody(String time) {
-    return '你的進食視窗將在 $time 開啟';
+    return '進食窗口將在 $time 開啟';
   }
 
   @override
@@ -13643,7 +15568,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String notifFastDoneBody(int n) {
-    return '$n 小時。進食視窗已開啟。';
+    return '$n 小時。進食窗口已開啟。';
   }
 
   @override
@@ -13660,42 +15585,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get perfSetting => '效能';
 
   @override
-  String get perfSheetHint => '康途佔用手機資源的程度。下面各部分都可以單獨調整。';
+  String get perfSheetHint => '康途 要用掉手機多少效能。下面每一項都能分開調整。';
 
   @override
   String get perfLite => '省電';
 
   @override
-  String get perfLiteHint => '無模糊、動畫更剋制。適合吃力的手機。';
+  String get perfLiteHint => '沒有模糊，動態更平緩。適合跑不太動的手機。';
 
   @override
-  String get perfBalanced => '均衡';
+  String get perfBalanced => '平衡';
 
   @override
-  String get perfBalancedHint => '有模糊和動畫，但不太耗電。';
+  String get perfBalancedHint => '有模糊和動畫，又不耗電。';
 
   @override
-  String get perfMax => '最高';
+  String get perfMax => '極致';
 
   @override
   String perfMaxHint(int hz) {
-    return '更細膩的模糊，螢幕以 $hz Hz 運作。適合高階手機。';
+    return '更細緻的模糊，螢幕 $hz Hz。適合高階手機。';
   }
 
   @override
-  String get perfMaxHintNoHz => '全域性更細膩的模糊。適合高階手機。';
+  String get perfMaxHintNoHz => '處處更細緻的模糊。適合高階手機。';
 
   @override
-  String get perfCustom => '自定義';
+  String get perfCustom => '自訂';
 
   @override
   String get perfTweak => '微調';
 
   @override
-  String get perfFine => '精細模糊';
+  String get perfFine => '細緻模糊';
 
   @override
-  String get perfFineHint => '邊緣更柔和，彈層背後的背景更清晰';
+  String get perfFineHint => '面板後方邊緣更柔和、背景更清晰';
 
   @override
   String perfHz(int hz) {
@@ -13703,25 +15628,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get perfHzHint => '滾動更順滑，稍微更耗電';
+  String get perfHzHint => '捲動全都更順，只多耗一點電';
 
   @override
-  String get lowEndLiteBody => '省電模式（無模糊、動畫更剋制）在它上面會更順。可在 設定 → 通用 → 效能 裡更改。';
+  String get lowEndLiteBody => '省電模式（沒有模糊，動態更平緩）在這支手機上會更順。可以在 設定 → 一般 → 效能 更改。';
 
   @override
   String get lowEndLiteOn => '開啟省電';
 
   @override
-  String get dayOffHint => '連續記錄和提醒都會跳過這一天';
+  String get dayOffHint => '連續紀錄和提醒都不會打擾這一天';
 
   @override
-  String get dayOffTrained => '我訓練了，只是沒記錄';
+  String get dayOffTrained => '我有練，只是沒記錄';
 
   @override
   String get dayOffSick => '生病';
 
   @override
-  String get dayOffTravel => '出行';
+  String get dayOffTravel => '旅行';
 
   @override
   String get dayOffInjury => '受傷';
@@ -13730,21 +15655,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get dayOffRest => '休息';
 
   @override
-  String get altsTitle => '備選';
+  String get altsTitle => '替代動作';
 
   @override
-  String get altsHint => '以防器械被佔用';
+  String get altsHint => '以防器材有人在用';
 
   @override
   String altsPickHint(int count) {
-    return '最多選 $count 個。器械被佔了就一鍵替換。';
+    return '最多選 $count 個。器材有人在用時，一鍵換掉。';
   }
 
   @override
   String get placeDumbbells => '啞鈴';
 
   @override
-  String get dumbbellsHint => '單隻啞鈴的重量。進階和 + / − 按鈕只會落在這裡列出的重量上。';
+  String get dumbbellsHint => '單支啞鈴的重量。在這裡，漸進加重和 + − 按鈕只會落在這些數值上。';
 
   @override
   String get dumbbellOther => '其他重量';
@@ -13753,7 +15678,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tuneTitle => '今天的訓練量';
 
   @override
-  String get tuneHint => '告訴我每塊肌肉的感受，我來調整下次的組數。';
+  String get tuneHint => '告訴我每塊肌肉的感覺，我會替下次調整組數。';
 
   @override
   String get tuneLess => '太少';
@@ -13766,41 +15691,41 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String tuneNext(String sets, String name) {
-    return '下次：$name $sets 組';
+    return '下次：$name $sets';
   }
 
   @override
-  String get tuneSame => '下次保持不變';
+  String get tuneSame => '下次維持不變';
 
   @override
-  String get tuneSetting => '按肌肉微調組數';
+  String get tuneSetting => '依肌肉調整組數';
 
   @override
-  String get tuneSettingHint => '每次例程後給每塊肌肉打分，組數會自動調整';
+  String get tuneSettingHint => '練完一份課表後替每塊肌肉評分，組數會自動調整';
 
   @override
   String insightLoad(int pct) {
-    return '比平常一週多 $pct% 的組數。注意恢復。';
+    return '比你平常一週多 $pct % 的組數。注意恢復。';
   }
 
   @override
   String insightMuscle(String muscle, int days) {
-    return '$muscle：已 $days 天沒練。';
+    return '$muscle：已經 $days 天沒練了。';
   }
 
   @override
   String insightPushHeavy(int a, int b) {
-    return '推多於拉：四周內推 $a 組、拉 $b 組。';
+    return '你推多於拉：四週內 $a 組對 $b 組。';
   }
 
   @override
   String insightPullHeavy(int a, int b) {
-    return '拉多於推：四周內拉 $a 組、推 $b 組。';
+    return '你拉多於推：四週內 $a 組對 $b 組。';
   }
 
   @override
   String insightStronger(String name, int pct) {
-    return '$name：比上個月強 $pct%。';
+    return '$name：比上個月強了 $pct %。';
   }
 
   @override
@@ -13846,7 +15771,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String recapDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '分佈在$n天', one: '只在1天');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '分布在$n天', one: '只在1天');
     return '$_temp0';
   }
 
@@ -14099,67 +16024,67 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get recapFoodStarKicker => '本月食物';
 
   @override
-  String get onbSpeedTitle => '讓它更流暢';
+  String get onbSpeedTitle => '讓它跑得順';
 
   @override
-  String get onbSpeedWhy => '你的手機似乎有點吃力。關掉這些會更流暢：可先試試並看預覽。';
+  String get onbSpeedWhy => '你的手機好像有點吃力。把這些關掉，一切都會更順：試試看，再看看預覽。';
 
   @override
   String get onbSpeedMotion => '動畫';
 
   @override
-  String get onbSpeedBlurHint => '彈層和欄背後的磨砂玻璃';
+  String get onbSpeedBlurHint => '面板和列後方的毛玻璃';
 
   @override
-  String get onbSpeedMotionHint => '滑入的頁面和彈層';
+  String get onbSpeedMotionHint => '滑入的畫面和面板';
 
   @override
-  String get onbSpeedLater => '你隨時可以在 設定 › 通用 › 效能 裡更改。';
+  String get onbSpeedLater => '隨時都能在 設定 › 一般 › 效能 更改。';
 
   @override
-  String get notifSoundSetting => '通知音';
+  String get notifSoundSetting => '通知音效';
 
   @override
-  String get notifSoundRowHint => '每類提醒的提示音';
+  String get notifSoundRowHint => '每種提醒的音效';
 
   @override
-  String get notifSoundHint => '為每類提醒選一個提示音。「來自手機」會開啟系統鈴聲，多數手機可以在那裡新增自己的歌。';
+  String get notifSoundHint => '替每種提醒選一個音效。「手機音效」會開啟手機裡的音效，大多數手機還能在那裡加入你自己的歌。';
 
   @override
   String get notifSoundTrain => '訓練';
 
   @override
-  String get notifSoundFood => '飲食、補劑與斷食';
+  String get notifSoundFood => '飲食、補充品和斷食';
 
   @override
-  String get notifSoundOther => '照片與測量';
+  String get notifSoundOther => '相片和身體圍度';
 
   @override
-  String get notifSoundNormal => '普通';
+  String get notifSoundNormal => '預設';
 
   @override
-  String get notifSoundPhone => '來自手機';
+  String get notifSoundPhone => '手機音效';
 
   @override
   String get notifSoundSilent => '靜音';
 
   @override
-  String get notifSoundPhoneHint => '輕點可試聽。會自動儲存。';
+  String get notifSoundPhoneHint => '點一下試聽，會立即儲存。';
 
   @override
   String get notifSoundMore => '其他檔案…';
 
   @override
-  String get notifSoundChange => '更換';
+  String get notifSoundChange => '更改';
 
   @override
-  String get workoutNoteAdd => '固定備註：座椅、握法、器械…';
+  String get workoutNoteAdd => '置頂備註：座椅、握法、器材…';
 
   @override
-  String get autoProgressSetting => '自動進階';
+  String get autoProgressSetting => '自動漸進';
 
   @override
-  String get autoProgressRowHint => '下次建議什麼';
+  String get autoProgressRowHint => '它替下次給的建議';
 
   @override
   String get autoProgressOff => '關閉';
@@ -14171,46 +16096,47 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get autoProgressReps => '加次數';
 
   @override
-  String get autoProgressHint => '開始訓練時，康途會為你填好每個動作的下一步。選「加次數」時，每組加 1 次直到 12 次，然後加重並從 8 次重新開始。你仍可在動作頁裡單獨調整。';
+  String get autoProgressHint =>
+      '開始訓練時，康途 會替每個動作填好下一步。選「加次數」時，每組每次加一下，加到 12 下後加重量，再從 8 下重新開始。每個動作仍可在它自己的頁面調整。';
 
   @override
   String get noteFolders => '資料夾';
 
   @override
-  String get noteFolderNew => '新建資料夾';
+  String get noteFolderNew => '新資料夾';
 
   @override
   String get noteFolderEdit => '編輯資料夾';
 
   @override
-  String get noteFolderName => '資料夾名';
+  String get noteFolderName => '資料夾名稱';
 
   @override
   String get noteFolderLabel => '資料夾';
 
   @override
-  String get noteFolderNone => '無資料夾';
+  String get noteFolderNone => '不放進資料夾';
 
   @override
-  String get noteFolderDelete => '刪除該資料夾？';
+  String get noteFolderDelete => '要刪除資料夾嗎？';
 
   @override
-  String get noteFolderDeleteBody => '備忘會保留，只是移出資料夾。';
+  String get noteFolderDeleteBody => '筆記都會保留，只是移出這個資料夾。';
 
   @override
-  String get foodArchivedToast => '食物已歸檔';
+  String get foodArchivedToast => '食物已封存';
 
   @override
-  String get planArchivedToast => '計劃已歸檔';
+  String get planArchivedToast => '計畫已封存';
 
   @override
-  String get suppArchivedToast => '補劑已歸檔';
+  String get suppArchivedToast => '補充品已封存';
 
   @override
   String get voiceSetting => '訓練語音';
 
   @override
-  String get voiceSettingHint => '用手機語音播報下一組，並在休息結束時倒計時';
+  String get voiceSettingHint => '用手機的語音播報下一組，並替休息結束倒數';
 
   @override
   String get voiceHello => '語音已開啟';
@@ -14227,46 +16153,46 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String voiceLoad(int reps, String weight) {
-    return '$weight $reps 次';
+    return '$weight 做 $reps 下';
   }
 
   @override
   String voiceReps(int reps) {
-    return '$reps 次';
+    return '$reps 下';
   }
 
   @override
-  String get voiceGo => '開始吧！';
+  String get voiceGo => '開始！';
 
   @override
-  String get deloadSetting => '減載周';
+  String get deloadSetting => '減量週';
 
   @override
-  String get deloadOff => '從不';
+  String get deloadOff => '永不';
 
   @override
   String deloadEvery(int weeks) {
-    return '每 $weeks 周';
+    return '每 $weeks 週';
   }
 
   @override
-  String get deloadHint => '每隔幾周安排一個輕鬆周來恢復：組數減半、重量降 10%。這一週不計入進階。';
+  String get deloadHint => '每隔幾週安排輕鬆的一週來恢復：組數減半，重量減 10 %。這一週不計入漸進。';
 
   @override
-  String get deloadRowHint => '每隔幾周的一個輕鬆周';
+  String get deloadRowHint => '每隔幾週輕鬆一週';
 
   @override
-  String get deloadNow => '減載周';
+  String get deloadNow => '減量週';
 
   @override
-  String get deloadNowHint => '今天組數減半、重量降 10%';
+  String get deloadNowHint => '今天組數減半，重量減 10 %';
 
   @override
   String deloadIn(int weeks) {
     String _temp0 = intl.Intl.pluralLogic(
       weeks,
       locale: localeName,
-      other: '$weeks 周後',
+      other: '$weeks 週後',
       one: '下週',
       zero: '本週',
     );
@@ -14277,16 +16203,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get deloadSkip => '照常訓練';
 
   @override
-  String get voiceSheetTitle => '語音怎麼工作';
+  String get voiceSheetTitle => '語音怎麼運作';
 
   @override
-  String get voicePointRest => '勾掉一組後，它會告訴你休息多久以及下一個是什麼。';
+  String get voicePointRest => '勾選一組後，它會告訴你休息時間和接下來要做什麼。';
 
   @override
-  String get voicePointCount => '休息結束前的 3、2、1 會把你叫回來。';
+  String get voicePointCount => '休息快結束時它會數 3、2、1，叫你回來。';
 
   @override
-  String get voicePointPhone => '用手機的語音，並蓋在音樂上播放。';
+  String get voicePointPhone => '它使用手機的語音，在你的音樂上方播放。';
 
   @override
   String get voiceTry => '試聽語音';
@@ -14295,56 +16221,56 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get voiceNoEngine => '你的手機沒有開啟語音引擎。';
 
   @override
-  String get voiceNoLang => '缺少你語言的語音包。請在手機語音設定裡下載。';
+  String get voiceNoLang => '缺少你所用語言的語音。請在手機的語音設定裡下載。';
 
   @override
   String get voiceOpenSettings => '語音設定';
 
   @override
   String voiceMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 分鐘', one: '1 分鐘');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 分鐘');
     return '$_temp0';
   }
 
   @override
   String voiceSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 秒', one: '1 秒');
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count 秒');
     return '$_temp0';
   }
 
   @override
-  String get voiceAnd => '和';
+  String get voiceAnd => '';
 
   @override
   String get repRecordsTitle => '各次數的最佳重量';
 
   @override
   String suppUnitCapsule(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 粒');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '顆膠囊');
     return '$_temp0';
   }
 
   @override
   String suppUnitPill(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 錠');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '錠');
     return '$_temp0';
   }
 
   @override
   String suppUnitScoop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 匙');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '匙');
     return '$_temp0';
   }
 
   @override
   String suppUnitDrop(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 滴');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '滴');
     return '$_temp0';
   }
 
   @override
   String suppUnitServing(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 份');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '份');
     return '$_temp0';
   }
 
@@ -14352,14 +16278,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get suppUnitIu => 'IU';
 
   @override
-  String get suppLeft => '剩餘';
+  String get suppLeft => '剩餘量';
 
   @override
   String get suppLeftHint => '選填';
 
   @override
   String suppLeftFor(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '還剩 $n 天');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '還夠 $n 天');
     return '$_temp0';
   }
 
@@ -14376,7 +16302,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get lightSession => '輕量訓練';
 
   @override
-  String get lightSessionHint => '會記入歷史與統計，但不影響下次的目標。';
+  String get lightSessionHint => '會存到歷史和統計，但不會改變你接下來的目標。';
 
   @override
   String get lightSessionNote => '不計入漸進';
@@ -14385,13 +16311,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get lightSessionOff => '關閉';
 
   @override
-  String get eachSideRepsHint => '左右分開記錄次數，漸進以較弱的一側為準。';
+  String get eachSideRepsHint => '左右兩側的次數分開記錄。漸進以較弱的一側為準。';
 
   @override
-  String get repsLeftCol => '左次數';
+  String get repsLeftCol => '次數 左';
 
   @override
-  String get repsRightCol => '右次數';
+  String get repsRightCol => '次數 右';
 
   @override
   String get repsLeftTitle => '左側次數';
@@ -14405,25 +16331,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get progSchemeTitle => '重量進階';
+  String get progSchemeTitle => '重量漸進';
 
   @override
-  String get groupMoveUp => '上移群組';
+  String get groupMoveUp => '群組上移';
 
   @override
-  String get groupMoveDown => '下移群組';
+  String get groupMoveDown => '群組下移';
 
   @override
-  String get mealAiRow => '問 AI';
+  String get mealAiRow => '問問 AI';
 
   @override
   String get mealAiRowHint => '複製請求，貼上回答';
 
   @override
-  String get mealAiTitle => '用 AI 配餐';
+  String get mealAiTitle => '用 AI 安排飲食';
 
   @override
-  String get mealAiSubtitle => '適用於任何聊天機器人。應用始終保持離線。';
+  String get mealAiSubtitle => '適用於任何聊天機器人。App 始終離線。';
 
   @override
   String get mealAiStepAsk => '提問';
@@ -14439,7 +16365,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String mealAiLeft(String kcal, int protein) {
-    return '今天還可以攝入 $kcal 和 $protein 克蛋白質';
+    return '今天你還剩 $kcal 和 $protein g 蛋白質';
   }
 
   @override
@@ -14452,7 +16378,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mealAiTagVeggie => '素食';
 
   @override
-  String get mealAiTagVegan => '純素';
+  String get mealAiTagVegan => '全素';
 
   @override
   String get mealAiTagNoGluten => '無麩質';
@@ -14461,10 +16387,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mealAiTagNoLactose => '無乳糖';
 
   @override
-  String get mealAiTagQuick => '快手';
+  String get mealAiTagQuick => '快速';
 
   @override
-  String get mealAiTagNoCook => '免烹飪';
+  String get mealAiTagNoCook => '免開火';
 
   @override
   String get mealAiTagCheap => '省錢';
@@ -14473,86 +16399,86 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mealAiNotesHint => '家裡有… 我不喜歡… 過敏…';
 
   @override
-  String get mealAiOptions => '選項';
+  String get mealAiOptions => '方案';
 
   @override
   String get mealAiCopy => '複製請求';
 
   @override
-  String get mealAiCopied => '已複製請求';
+  String get mealAiCopied => '請求已複製';
 
   @override
-  String get mealAiCopiedHint => '貼上到你的 AI 裡，再帶回答回到這裡';
+  String get mealAiCopiedHint => '貼到你的 AI，再帶著回答回到這裡';
 
   @override
-  String get mealAiShowText => '檢視請求';
+  String get mealAiShowText => '查看請求';
 
   @override
-  String get mealAiHideText => '收起請求';
+  String get mealAiHideText => '隱藏請求';
 
   @override
-  String get mealAiPasteHint => '把 AI 的回答貼上到這裡';
+  String get mealAiPasteHint => '把 AI 的回答貼在這裡';
 
   @override
   String get mealAiReview => '檢查回答';
 
   @override
-  String get mealAiUnreadable => '這段文字裡沒找到食物';
+  String get mealAiUnreadable => '我在這段文字裡找不到任何食物';
 
   @override
-  String get mealAiUnreadableHint => '讓 AI 只發 JSON，放在一個程式碼塊裡，用請求裡的格式。';
+  String get mealAiUnreadableHint => '請 AI 只傳 JSON，放在一個程式碼區塊裡，並使用請求中的格式。';
 
   @override
   String get mealAiCopyFix => '複製這句話';
 
   @override
   String mealAiOption(int n) {
-    return '選項 $n';
+    return '方案 $n';
   }
 
   @override
   String mealAiAddTo(String meal) {
-    return '新增到$meal';
+    return '加到$meal';
   }
 
   @override
-  String get mealAiAddDay => '新增到今天';
+  String get mealAiAddDay => '加到今天';
 
   @override
-  String get mealAiAddPick => '新增';
+  String get mealAiAddPick => '加入';
 
   @override
   String mealAiAdded(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已新增 $n 種食物', one: '已新增 1 種食物');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已加入 $n 種食物');
     return '$_temp0';
   }
 
   @override
-  String get mealAiSaveRecipe => '存為食譜';
+  String get mealAiSaveRecipe => '存成食譜';
 
   @override
-  String get mealAiSavePlan => '存為計劃';
+  String get mealAiSavePlan => '存成計畫';
 
   @override
   String get mealAiRecipeSaved => '食譜已儲存';
 
   @override
-  String get mealAiPlanSaved => '計劃已儲存';
+  String get mealAiPlanSaved => '計畫已儲存';
 
   @override
   String get mealAiFlagEstimated => 'AI 估算';
 
   @override
-  String get mealAiFlagAdjusted => '熱量已按宏量營養素修正';
+  String get mealAiFlagAdjusted => '已依巨量營養素修正熱量';
 
   @override
-  String get mealAiFlagDoubtful => '對不上，請檢查';
+  String get mealAiFlagDoubtful => '數字對不起來，請檢查';
 
   @override
   String get mealAiFlagNoValues => '沒有營養數值';
 
   @override
-  String get mealAiFlagNoAmount => '沒給份量';
+  String get mealAiFlagNoAmount => '沒有提供份量';
 
   @override
   String get mealAiTruncated => '回答似乎被截斷了。我保留了完整的食物。';
@@ -14569,83 +16495,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mealAiNothingChosen => '至少開啟一種食物';
 
   @override
-  String updateAvailable(Object v) {
-    return '發現新版本 $v';
-  }
-
-  @override
-  String get updateChecking => '正在檢查更新…';
-
-  @override
-  String get updateDownloadFailed => '下載失敗，請稍後再試。';
-
-  @override
-  String get updateDownloading => '正在下載更新包…';
-
-  @override
-  String get updateFailed => '檢查更新失敗，請稍後再試。';
-
-  @override
-  String get updateInstallHint => '下載完成；若系統提示，請允許「安裝未知應用」以完成更新。';
-
-  @override
-  String get updateLater => '稍後';
-
-  @override
-  String updateLatest(Object v) {
-    return '已是最新版本（當前 $v）';
-  }
-
-  @override
-  String get updateNetNote => '檢查更新會聯網；除此之外，康途全程離線，資料只留在本機。';
-
-  @override
-  String get updateNow => '下載並安裝';
-
-  @override
-  String get updateOpenPage => '打開發布頁';
-
-  @override
-  String get updateTitle => '檢查更新';
-
-  @override
-  String get updateRetry => '重試';
-
-  @override
-  String get updateChecksumFailed => '下載檔案校驗未通過，已丟棄。請改用發布頁下載。';
-
-  @override
-  String get updateVerifyFailed => '下載包的簽名與當前應用不一致，已拒絕安裝。';
-
-  @override
-  String get updateAvailableShort => '有新版本';
-
-  @override
-  String get appName => '康途';
-
-  @override
-  String get updateVerifyUnavailable => '本機無法校驗下載包的簽名；請改用發布頁下載安裝。';
-
-  @override
-  String get amoledHint => '真黑在 OLED 螢幕上較省電；不建議長時間停留以減少烙印風險。';
-
-  @override
   String get cholesterolLabel => '膽固醇';
 
   @override
-  String get mealAiFlagMatched => '與你已保存的食物相同';
+  String get mealAiFlagMatched => '和你儲存的食物相同';
 
   @override
-  String get mealAiNotSame => '不完全一樣';
+  String get mealAiNotSame => '不一樣';
 
   @override
-  String get homeOrderRow => '板塊順序';
+  String get homeOrderRow => '區塊順序';
 
   @override
-  String get homeOrderHint => '長按拖動可調整首頁板塊順序';
+  String get homeOrderHint => '長按並拖曳，調整首頁的順序。';
 
   @override
-  String get homeOrderFolders => '快捷方式';
+  String get homeOrderFolders => '捷徑';
 
   @override
   String get equipNew => '新增';
@@ -14654,16 +16519,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get equipNewTitle => '新器材';
 
   @override
-  String get equipNewHint => '例如：負重腰帶';
+  String get equipNewHint => '例如：舉重腰帶';
 
   @override
-  String get homeOrderWeekdays => '每週檢查';
+  String get homeOrderWeekdays => '本週打勾';
 
   @override
   String get repsMaxTitle => '次數上限';
 
   @override
-  String get repsRangeHint => '長按次數可設置範圍，如 8-12';
+  String get repsRangeHint => '長按次數可設定範圍，例如 8-12。';
 
   @override
   String get repsRangeClear => '移除範圍';
@@ -14672,7 +16537,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get noteLinksLabel => '連結';
 
   @override
-  String get noteLinkAdd => '添加連結';
+  String get noteLinkAdd => '加入連結';
 
   @override
   String get noteLinkEdit => '編輯連結';
@@ -14685,4 +16550,1111 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get noteLinkInvalid => '這個網址看起來不對';
+
+  @override
+  String get changeRest => '動作之間休息';
+
+  @override
+  String get changeRestHint => '最後一組之後，下一個動作之前';
+
+  @override
+  String get notifSuppTake => '已吃';
+
+  @override
+  String get sideRest => '左右側之間休息';
+
+  @override
+  String get sideRestHint => '單側動作：第一個 ✓ 結束一側';
+
+  @override
+  String get gfxCompat => '相容圖形';
+
+  @override
+  String get gfxCompatHint => '適用於文字顯示錯亂的手機。模糊保留，部分效果會簡化';
+
+  @override
+  String get gfxRestartTitle => '要重新啟動 康途 嗎？';
+
+  @override
+  String get gfxRestartBody => '它會關閉再開啟，以改變繪製螢幕的方式。你儲存的內容都不會遺失。';
+
+  @override
+  String get gfxRestart => '重新啟動';
+
+  @override
+  String get webSynced => '已同步另一台裝置的變更';
+
+  @override
+  String get webSyncedPhone => '手機上的變更已同步';
+
+  @override
+  String get webWelcomeBlurb => '所有內容都留在你自己的伺服器上。沒有帳號，沒有雲端，不用付費。';
+
+  @override
+  String get webOwnServer => '你的伺服器，你說了算';
+
+  @override
+  String get webOwnServerWhy => '沒有帳號，也沒有第三方雲端。你的資料就在你執行它的地方。';
+
+  @override
+  String get webServerSaved => '已儲存到你的伺服器';
+
+  @override
+  String get webServerOffline => '無法連上你的伺服器';
+
+  @override
+  String get webServerLocal => '已儲存在這個瀏覽器';
+
+  @override
+  String get webServerTitle => '你的伺服器';
+
+  @override
+  String webPhoneLast(String date) {
+    return '手機最近一次的備份：$date';
+  }
+
+  @override
+  String get webPhoneNone => '還沒有來自手機的備份';
+
+  @override
+  String get webPhoneScan => '從手機取得';
+
+  @override
+  String get webPhoneExport => '傳送到手機';
+
+  @override
+  String get webPhoneExportDone => '已放進共用資料夾。手機同步時會取走';
+
+  @override
+  String get webPhoneImported => '手機上的變更已同步';
+
+  @override
+  String get webPhoneNothing => '手機沒有新內容';
+
+  @override
+  String get webPhoneHow => '在手機上把自動備份開到一個用 Syncthing 同步的資料夾。伺服器和手機會自動取回彼此的變更，合併時絕不會刪除任何東西。';
+
+  @override
+  String get webPhoneGuide => '如何設定';
+
+  @override
+  String get webSignOut => '登出';
+
+  @override
+  String get wearSyncTitle => '手機';
+
+  @override
+  String get wearSyncNever => '尚未同步';
+
+  @override
+  String wearSyncLast(String when) {
+    return '已於 $when 同步';
+  }
+
+  @override
+  String wearSyncWaiting(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次訓練等待傳到手機');
+    return '$_temp0';
+  }
+
+  @override
+  String get wearSyncNow => '立即同步';
+
+  @override
+  String get wearSyncHow => '在手機上開啟 設定 › Wear OS 手錶，並在兩邊都開啟 康途。';
+
+  @override
+  String get routinesOrder => '調整課表順序';
+
+  @override
+  String get routinesOrderHint => '拖曳以變更顯示順序。';
+
+  @override
+  String get webPhoneOff => '這台伺服器關閉了手機同步';
+
+  @override
+  String get toolGroupBody => '身體';
+
+  @override
+  String get toolNameProtein => '蛋白質';
+
+  @override
+  String get toolTitleProtein => '每日蛋白質';
+
+  @override
+  String get toolDescProtein => '每天該吃多少蛋白質';
+
+  @override
+  String get toolHintProtein => '每天的公克數，分到各餐';
+
+  @override
+  String get proteinGoalLabel => '目標';
+
+  @override
+  String get proteinExplain => '依據大多數研究對訓練族群一致認同的範圍：減重時多吃一些，以保住肌肉。超過也很安全，只是額外好處不大。';
+
+  @override
+  String get toolNameWater => '喝水';
+
+  @override
+  String get toolTitleWater => '每日喝水';
+
+  @override
+  String get toolDescWater => '每天該喝多少';
+
+  @override
+  String get toolHintWater => '每天的公升數，包含食物';
+
+  @override
+  String get waterTrainingLabel => '每天訓練時間';
+
+  @override
+  String get waterExplain => '每公斤體重約 35 ml，每訓練一分鐘再多喝一點。天氣熱時多喝。';
+
+  @override
+  String get autoBackupSync => '立即同步';
+
+  @override
+  String get autoBackupMerged => '其他裝置上的變更已同步';
+
+  @override
+  String get autoBackupSyncHint => '用 Syncthing 共用這個資料夾，每台裝置都會取回其他裝置留在這裡的內容。合併時絕不會刪除任何東西。';
+
+  @override
+  String get webPhoneFolder => '共用資料夾';
+
+  @override
+  String get webPhoneFolderHow => '在安裝伺服器時選定。要更改，請在伺服器的 .env 檔案中設定 GYMMANE_SYNC 並重新啟動。';
+
+  @override
+  String get webPhoneOffHow => '要開啟，請從伺服器的 .env 檔案中刪除 GYMMANE_SYNC=off 並重新啟動。';
+
+  @override
+  String webPhoneDevices(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '已同步 $n 支手機', zero: '還沒有手機同步過');
+    return '$_temp0';
+  }
+
+  @override
+  String webPhoneError(String error) {
+    return '無法讀取資料夾：$error';
+  }
+
+  @override
+  String get duplicateExercise => '複製';
+
+  @override
+  String exerciseCopyName(String name) {
+    return '$name（副本）';
+  }
+
+  @override
+  String get keepCounting => '繼續計時';
+
+  @override
+  String get keepCountingHint => '時間到會響，一直走到你停下';
+
+  @override
+  String get holdOvertime => '超時';
+
+  @override
+  String get pairSetting => '一對啞鈴';
+
+  @override
+  String get pairSettingHint => '記錄一支的重量，訓練量算兩支。';
+
+  @override
+  String get helpCommon => '常見問題';
+
+  @override
+  String get helpQuestions => '問題';
+
+  @override
+  String get helpNoResults => '沒有符合的內容，換個詞試試';
+
+  @override
+  String get helpLbQ => '可以只讓一個動作用 lb 嗎？';
+
+  @override
+  String helpLbA(String option) {
+    return '可以。訓練時打開該動作的 ⋯ 選單，選擇「$option」。';
+  }
+
+  @override
+  String get helpSupersetQ => '怎麼做超級組？';
+
+  @override
+  String get helpSupersetA => '在課表編輯器裡，點兩個動作之間的連結把它們串起來。';
+
+  @override
+  String get helpRangeQ => '怎麼設定 8-12 這種次數範圍？';
+
+  @override
+  String get helpRangeA => '在課表編輯器裡長按次數。';
+
+  @override
+  String get helpRestQ => '每個動作可以有自己的休息時間嗎？';
+
+  @override
+  String helpRestA(String settings, String rest, String section) {
+    return '可以：打開動作 › $settings › $rest。預設休息在 設定 › $section。';
+  }
+
+  @override
+  String get helpSidesQ => '怎麼分開記錄左右兩邊？';
+
+  @override
+  String helpSidesA(String settings, String sides) {
+    return '打開動作 › $settings › $sides。';
+  }
+
+  @override
+  String get helpPairQ => '啞鈴：記一支還是兩支？';
+
+  @override
+  String helpPairA(String pair) {
+    return '記一支。在動作設定裡開啟「$pair」，訓練量會算兩支。';
+  }
+
+  @override
+  String get helpKeepQ => '計時組可以超過設定時間嗎？';
+
+  @override
+  String helpKeepA(String keep) {
+    return '可以：在動作設定裡開啟「$keep」。時間到會響，並繼續計時直到你停下。';
+  }
+
+  @override
+  String get helpDayOffQ => '怎麼標記休息日、生病或旅行的日子？';
+
+  @override
+  String get helpDayOffA => '在首頁長按本週的那一天。連續紀錄和提醒都不會受影響。';
+
+  @override
+  String get helpImportQ => '能從 Hevy、Strong 或其他 App 匯入訓練嗎？';
+
+  @override
+  String helpImportA(String section, String row) {
+    return '可以：設定 › $section › $row。也能讀取 FitNotes、Fitbod、JEFIT、StrongLifts、Liftosaur 和 Lyfta。';
+  }
+
+  @override
+  String get helpPhoneQ => '怎麼把資料搬到新手機？';
+
+  @override
+  String helpPhoneA(String section, String import) {
+    return '在 設定 › $section 匯出一份副本，在新手機上用「$import」打開。';
+  }
+
+  @override
+  String get helpSlowQ => 'App 在我的手機上很卡';
+
+  @override
+  String helpSlowA(String section, String perf, String lite) {
+    return '設定 › $section › $perf › $lite。會關掉最吃效能的模糊效果。';
+  }
+
+  @override
+  String get helpPlatesQ => '槓上要放幾片槓片？';
+
+  @override
+  String helpPlatesA(String tool, String places) {
+    return '用工具裡的「$tool」。你健身房的槓片和槓在「$places」裡設定。';
+  }
+
+  @override
+  String get helpRaceQ => '怎麼跟上次訓練比較？';
+
+  @override
+  String helpRaceA(String race) {
+    return '訓練時點上方的膠囊：「$race」。';
+  }
+
+  @override
+  String get helpFastQ => '我忘了結束斷食';
+
+  @override
+  String helpFastA(String adjust) {
+    return '結束它並點通知上的「$adjust」，或在斷食面板裡點那次斷食來修改時間。';
+  }
+
+  @override
+  String get helpGo => '帶我去';
+
+  @override
+  String get helpHomeOrderQ => '可以調整首頁的順序嗎？';
+
+  @override
+  String helpHomeOrderA(String section, String row) {
+    return '可以：設定 › $section › 「$row」。按住拖曳各區塊，或關掉不用的。';
+  }
+
+  @override
+  String get helpCustomQ => '可以建立自己的動作嗎？';
+
+  @override
+  String helpCustomA(String button) {
+    return '可以：在動作裡點「$button」。選好名稱、肌肉和器材，用起來跟其他動作一樣。';
+  }
+
+  @override
+  String get helpWarmupQ => 'App 能幫我加熱身組嗎？';
+
+  @override
+  String helpWarmupA(String settings, String warm, String tool) {
+    return '可以：打開動作 › $settings › 「$warm」。想自己算，用工具裡的「$tool」。';
+  }
+
+  @override
+  String get helpPassQ => '能把健身房會員卡放進 App 嗎？';
+
+  @override
+  String helpPassA(String row, String section) {
+    return '可以：設定 › $section 裡的「$row」。會顯示門口掃描用的條碼或 QR 碼。';
+  }
+
+  @override
+  String get helpStepsQ => '為什麼看不到我的步數？';
+
+  @override
+  String helpStepsA(String row, String section) {
+    return '步數來自 Health Connect，Android 14 以上內建。較舊的手機沒有。如果你有，在 設定 › $section 裡開啟「$row」。';
+  }
+
+  @override
+  String get helpNfcQ => '能用手機碰一下開始訓練嗎？';
+
+  @override
+  String helpNfcA(String row, String section) {
+    return '可以，用 NFC 貼紙：設定 › $section 裡的「$row」。貼在健身房，碰一下就打開今天的訓練。';
+  }
+
+  @override
+  String get helpCleanQ => '怎麼讓營養頁面更簡潔？';
+
+  @override
+  String helpCleanA(String button) {
+    return '在營養頁面點上方的滑桿按鈕（「$button」），關掉你不記錄的項目。';
+  }
+
+  @override
+  String alsoWorksMuscles(String muscles) {
+    return '也練到 $muscles';
+  }
+
+  @override
+  String get wearSyncAllow => '允許藍牙';
+
+  @override
+  String get wearSyncSearching => '正在尋找手機…';
+
+  @override
+  String get wearSyncNotFound => '找不到手機';
+
+  @override
+  String get wearSyncBluetoothOff => '藍牙已關閉';
+
+  @override
+  String get watchRow => 'Wear OS 手錶';
+
+  @override
+  String get watchTitle => 'Wear OS 手錶';
+
+  @override
+  String get watchSubtitle => '課表戴在手腕上，訓練紀錄回到手機裡';
+
+  @override
+  String get watchPoint1 => '在手錶上安裝 康途';
+
+  @override
+  String get watchPoint1Body => '跟手機上是同一個 App。點一下查看安裝指南。';
+
+  @override
+  String get watchPoint2 => '在兩邊都開啟 康途';
+
+  @override
+  String get watchPoint2Body => '它們透過手機和手錶之間既有的藍牙自動同步。不需要網路。';
+
+  @override
+  String get watchPoint3 => '用手錶訓練';
+
+  @override
+  String get watchPoint3Body => '你在手錶上的訓練，會在下次兩邊都開啟時傳到手機。';
+
+  @override
+  String get watchUse => '與手錶同步';
+
+  @override
+  String get watchUseHint => '有手錶才需要。會要求藍牙權限';
+
+  @override
+  String get watchTurnOnBluetooth => '開啟藍牙';
+
+  @override
+  String get watchSyncNow => '立即同步';
+
+  @override
+  String get watchSearching => '正在尋找手錶…';
+
+  @override
+  String get watchSearchingHint => '如果還沒開，請在手錶上開啟 康途。';
+
+  @override
+  String get watchBluetoothOff => '藍牙已關閉。';
+
+  @override
+  String get watchNotFound => '找不到手錶。請在手錶上開啟 康途 後再試一次。';
+
+  @override
+  String get watchNever => '尚未同步。';
+
+  @override
+  String watchLast(String when) {
+    return '已於 $when 同步。';
+  }
+
+  @override
+  String watchLastWith(String name, String when) {
+    return '已於 $when 與 $name 同步。';
+  }
+
+  @override
+  String get watchTip => '測試版：還沒在所有手錶上試過。如有問題，請在 GitHub 上告訴我們。';
+
+  @override
+  String get qsRow => '快速設定圖塊';
+
+  @override
+  String get qsRowHint => '從上方面板開啟今天的訓練或健身房會員卡';
+
+  @override
+  String get qsTitle => '快速設定圖塊';
+
+  @override
+  String get qsSubtitle => '下拉快速設定，一點就到，不用找 App';
+
+  @override
+  String get qsToday => '今天的訓練';
+
+  @override
+  String get qsTodayHint => '和 NFC 貼紙一樣：開啟今天的安排';
+
+  @override
+  String get qsPass => '健身房會員卡';
+
+  @override
+  String qsPassHint(String name) {
+    return '開啟 $name，方便在門口刷卡';
+  }
+
+  @override
+  String get qsPassNone => '請先新增健身房會員卡';
+
+  @override
+  String get qsRest => '休息日';
+
+  @override
+  String get qsAdd => '新增';
+
+  @override
+  String get qsAdded => '已新增';
+
+  @override
+  String get qsManual => '下拉快速設定，點鉛筆，把 康途 圖塊拖到你的圖塊裡。';
+
+  @override
+  String get qsPassUse => '從快速設定開啟';
+
+  @override
+  String get qsPassUseHint => '快速設定圖塊會開啟這張卡';
+
+  @override
+  String get measureAbdomen => '腹圍';
+
+  @override
+  String get bfNeckBelow => '頸圍（喉結下方）';
+
+  @override
+  String get bfAbdomen => '腹圍（肚臍高度）';
+
+  @override
+  String get bfWaistNarrow => '腰圍（最細處）';
+
+  @override
+  String get bfHipWide => '臀圍（最寬處）';
+
+  @override
+  String get measureBp => '血壓';
+
+  @override
+  String get measureLeft => '左';
+
+  @override
+  String get measureRight => '右';
+
+  @override
+  String get measureLeftShort => '左';
+
+  @override
+  String get measureRightShort => '右';
+
+  @override
+  String get measureOneValue => '單一數值';
+
+  @override
+  String get measureNoteHint => '備註（可選）';
+
+  @override
+  String get bpHigh => '收縮壓';
+
+  @override
+  String get bpLow => '舒張壓';
+
+  @override
+  String get bpPulse => '脈搏';
+
+  @override
+  String get bpPulseAdd => '+ 脈搏';
+
+  @override
+  String get autoHold => '計時組連續進行';
+
+  @override
+  String get autoHoldHint => '休息結束後，下一個計時組自動開始';
+
+  @override
+  String get recoveryTitle => '恢復';
+
+  @override
+  String get recoverySettingHint => '桑拿、冷水和呼吸，與重量訓練分開';
+
+  @override
+  String get recoveryKindSauna => '桑拿';
+
+  @override
+  String get recoveryKindCold => '冷水浴';
+
+  @override
+  String get recoveryKindContrast => '冷熱交替';
+
+  @override
+  String get recoveryKindBreath => '呼吸';
+
+  @override
+  String get recoveryDescSauna => '時間、溫度和輪數';
+
+  @override
+  String get recoveryDescCold => '冰浴或冷水淋浴';
+
+  @override
+  String get recoveryDescContrast => '冷熱交替，一輪接一輪';
+
+  @override
+  String get recoveryDescBreath => '有引導，讓一切慢下來';
+
+  @override
+  String get recoveryThisWeek => '本週';
+
+  @override
+  String get recoveryHeat => '熱';
+
+  @override
+  String get recoveryCold => '冷';
+
+  @override
+  String get recoveryLog => '記錄';
+
+  @override
+  String get recoveryRecent => '最近';
+
+  @override
+  String get recoveryEmpty => '還沒有記錄。記錄一次桑拿、冷水浴或幾分鐘呼吸練習：它與訓練分開保存。';
+
+  @override
+  String get recoveryMinutes => '分鐘';
+
+  @override
+  String get recoveryTemp => '溫度';
+
+  @override
+  String get recoveryRounds => '輪數';
+
+  @override
+  String get recoveryAdd => '新增';
+
+  @override
+  String get recoveryNoteHint => '感覺如何？（選填）';
+
+  @override
+  String get recoveryTimer => '計時';
+
+  @override
+  String get recoveryTimerStop => '停止';
+
+  @override
+  String get recoveryDeleteTitle => '刪除這筆記錄？';
+
+  @override
+  String recoveryRoundsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 輪', one: '1 輪');
+    return '$_temp0';
+  }
+
+  @override
+  String recoveryHomeDetail(int min) {
+    return '本週 $min 分鐘';
+  }
+
+  @override
+  String get breathIn => '吸氣';
+
+  @override
+  String get breathHold => '屏住';
+
+  @override
+  String get breathOut => '呼氣';
+
+  @override
+  String get breathRest => '休息';
+
+  @override
+  String get breathBox => '方塊';
+
+  @override
+  String get breathRelax => '放鬆';
+
+  @override
+  String get breathEven => '均勻';
+
+  @override
+  String get breathStart => '開始';
+
+  @override
+  String get breathAgain => '再來';
+
+  @override
+  String get breathDone => '完成';
+
+  @override
+  String get recoveryGoal => '目標';
+
+  @override
+  String get recoveryRest => '休息';
+
+  @override
+  String get recoveryStart => '開始計時';
+
+  @override
+  String get recoveryJustLog => '不計時直接記錄';
+
+  @override
+  String recoveryRoundOf(int n, int total) {
+    return '第 $n 輪，共 $total 輪';
+  }
+
+  @override
+  String get recoveryPause => '暫停';
+
+  @override
+  String get recoveryResume => '繼續';
+
+  @override
+  String get recoveryNext => '下一步';
+
+  @override
+  String get recoveryFinish => '結束';
+
+  @override
+  String get recoveryOvertime => '超時';
+
+  @override
+  String get recoveryFeel => '感覺如何？';
+
+  @override
+  String get recoveryFeelLow => '更差';
+
+  @override
+  String get recoveryFeelHigh => '更好';
+
+  @override
+  String get recoveryGoalHeat => '熱的目標（每週分鐘）';
+
+  @override
+  String get recoveryGoalCold => '冷的目標（每週分鐘）';
+
+  @override
+  String recoveryOfGoal(int min) {
+    return '本週目標 $min 分鐘';
+  }
+
+  @override
+  String recoveryBestCold(String time) {
+    return '最長冷水：$time';
+  }
+
+  @override
+  String recoveryBestHold(String time) {
+    return '最長屏息：$time';
+  }
+
+  @override
+  String get recoveryMobility => '活動度與伸展';
+
+  @override
+  String get recoveryMobilityHint => '在動作庫中開啟伸展';
+
+  @override
+  String get recoveryTipTitle => '開始之前';
+
+  @override
+  String get recoveryTipBody => '多喝水，感到頭暈就出來，不要獨自進行高強度冷水。如果有心臟或血壓問題，請先諮詢醫師。';
+
+  @override
+  String get recoveryTipOk => '知道了';
+
+  @override
+  String get breathRetention => '屏息';
+
+  @override
+  String breathRetentionHow(int breaths, int rounds) {
+    return '深呼吸 $breaths 次，然後呼氣並在舒適的範圍內屏住。$rounds 輪。';
+  }
+
+  @override
+  String get breathRetentionSafe => '坐著或躺著進行，絕不要在水中或開車時進行。';
+
+  @override
+  String get breathFast => '深呼吸';
+
+  @override
+  String get breathHoldOut => '呼氣並屏住';
+
+  @override
+  String get breathRelease => '呼吸';
+
+  @override
+  String get breathRecover => '吸氣並屏住';
+
+  @override
+  String get bodyLoadSetting => '計入體重';
+
+  @override
+  String get bodyLoadSettingHint => '訓練量使用你當天的體重加上額外負重（輔助動作減去輔助）。紀錄仍按額外負重計算。';
+
+  @override
+  String get lengthUnitsLabel => '身體圍度';
+
+  @override
+  String get workoutFullView => '完整檢視';
+
+  @override
+  String routineRepeatTag(int n, int total) {
+    return '第 $n 塊，共 $total 塊';
+  }
+
+  @override
+  String get routineAddAgain => '再次新增';
+
+  @override
+  String get routineAddAgainHint => '在本次訓練稍後再做一次，有自己的組';
+
+  @override
+  String get routineAddedAgain => '已再次新增到最後';
+
+  @override
+  String get routineAddedAgainHint => '拖到你做它的位置';
+
+  @override
+  String get restGlowSetting => '休息結束時亮光';
+
+  @override
+  String get restGlowHint => '休息結束時螢幕邊緣會發光，即使聽不到提示音也能注意到';
+
+  @override
+  String bodyweightRatio(String x) {
+    return '你的預估 1RM 是體重的 $x×';
+  }
+
+  @override
+  String get healthAddReading => '新增讀數';
+
+  @override
+  String get healthFromYours => '來自 Health Connect 和你自己的讀數 · 最近 30 天';
+
+  @override
+  String get reportKindSummary => '概覽';
+
+  @override
+  String get reportKindSummaryHint => '一眼看清這段時間：總計、紀錄和平均值';
+
+  @override
+  String get reportKindTraining => '訓練';
+
+  @override
+  String get reportKindTrainingHint => '給教練：每次訓練及其組數、RPE 和備註';
+
+  @override
+  String get reportKindNutrition => '營養';
+
+  @override
+  String get reportKindNutritionHint => '給營養師：目標、每日總計和每一餐';
+
+  @override
+  String get reportKindFull => '全部';
+
+  @override
+  String get reportKindFullHint => '訓練、營養、身體和健康，逐日記錄';
+
+  @override
+  String get reportKindFullNoFoodHint => '訓練、身體和健康，逐日記錄';
+
+  @override
+  String get reportKickerTraining => '詳細訓練報告';
+
+  @override
+  String get reportKickerNutrition => '營養報告';
+
+  @override
+  String get reportKickerFull => '完整報告';
+
+  @override
+  String get reportWorkoutLog => '訓練日誌';
+
+  @override
+  String get reportFoodLog => '飲食日誌';
+
+  @override
+  String get reportDayByDay => '逐日';
+
+  @override
+  String get reportGoalsLabel => '每日目標';
+
+  @override
+  String get reportGoalsRest => '休息日目標';
+
+  @override
+  String get reportKcalOnTarget => '熱量在目標 10 % 以內的天數';
+
+  @override
+  String get reportProteinMet => '達到蛋白質目標的天數';
+
+  @override
+  String get reportDailyTotals => '每日總計';
+
+  @override
+  String get reportDateCol => '日期';
+
+  @override
+  String reportReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 次讀數', one: '1 次讀數');
+    return '$_temp0';
+  }
+
+  @override
+  String get reportHealthAvg => '健康 · 每日平均';
+
+  @override
+  String get reportBodyHealth => '身體與健康';
+
+  @override
+  String get reportCopyMarkdown => '複製為 Markdown';
+
+  @override
+  String reportDetailCap(int n) {
+    return '詳細報告最多涵蓋 $n 天，截至你選擇的最後一天。';
+  }
+
+  @override
+  String get nutritionCopyDay => '複製這一天';
+
+  @override
+  String get nutritionCopyFood => '僅飲食';
+
+  @override
+  String get nutritionCopyFoodHint => '餐次、食物、熱量和巨量營養素';
+
+  @override
+  String get nutritionCopyAll => '整天';
+
+  @override
+  String get nutritionCopyAllHint => '還包括訓練、體重和健康資料';
+
+  @override
+  String get routineGroupHint => '分組是整理訓練計畫的資料夾。動作仍保留在計畫中。';
+
+  @override
+  String get trendFullView => '完整檢視';
+
+  @override
+  String get trendTop => '最重的一組';
+
+  @override
+  String get trendTopAssisted => '輔助最少';
+
+  @override
+  String get trendReps => '次數最多';
+
+  @override
+  String get trendVolume => '訓練量';
+
+  @override
+  String get trendTotalReps => '總次數';
+
+  @override
+  String get trendSlope => '趨勢';
+
+  @override
+  String get trendFlat => '平穩';
+
+  @override
+  String trendUpMonth(String v) {
+    return '每月約增加 $v';
+  }
+
+  @override
+  String trendDownMonth(String v) {
+    return '每月約減少 $v';
+  }
+
+  @override
+  String trendUpWeek(String v) {
+    return '每週約增加 $v';
+  }
+
+  @override
+  String trendDownWeek(String v) {
+    return '每週約減少 $v';
+  }
+
+  @override
+  String get trendFlatLine => '這段時間保持平穩';
+
+  @override
+  String trendPerMonth(String v) {
+    return '$v/月';
+  }
+
+  @override
+  String trendPerWeek(String v) {
+    return '$v/週';
+  }
+
+  @override
+  String get trendLineHint => '虛線是你的趨勢。在圖表上滑動可查看每一天。';
+
+  @override
+  String get trendNeedMore => '在這段時間再多記錄幾次才能看到趨勢。';
+
+  @override
+  String get muscleGoalsHint => '你希望每塊肌肉做多少個高強度組。先為所有肌肉選一個等級，再逐一微調。';
+
+  @override
+  String get muscleGoalsAll => '所有肌肉';
+
+  @override
+  String get muscleLevelKeep => '維持';
+
+  @override
+  String get muscleLevelLight => '輕量';
+
+  @override
+  String get muscleLevelStandard => '標準';
+
+  @override
+  String get muscleLevelHigh => '較高';
+
+  @override
+  String get muscleLevelMax => '很高';
+
+  @override
+  String get muscleGoalsWeek => '每週';
+
+  @override
+  String get muscleGoalsMonth => '每月';
+
+  @override
+  String get muscleGoalOff => '不練';
+
+  @override
+  String get muscleGoalReset => '與全部相同';
+
+  @override
+  String get muscleGoalsEdit => '目標';
+
+  @override
+  String muscleOfGoal(String done, String goal) {
+    return '$done/$goal';
+  }
+
+  @override
+  String muscleGoalsMet(int n, int total) {
+    return '$total 塊肌肉中 $n 塊達標';
+  }
+
+  @override
+  String get addMusclesWidget => '新增各肌肉組數小工具';
+
+  @override
+  String get widgetHintMuscles => '本週每塊肌肉的組數，以清單顯示';
+
+  @override
+  String get bodyShareSetting => '體重占比';
+
+  @override
+  String get bodyShareHint => '你移動了多少體重。伏地挺身約 65 %，引體向上和深蹲 100 %。';
+
+  @override
+  String bodyShareCustom(int percent) {
+    return '自訂值 · 點按恢復為 $percent %';
+  }
+
+  @override
+  String get recoveryAdjust => '調整';
+
+  @override
+  String get recoverySpeedTitle => '你的恢復';
+
+  @override
+  String get recoverySpeedHint => '如果圖上顯示肌肉已恢復但仍然痠痛，請選擇慢。';
+
+  @override
+  String get recoverySpeedLabel => '你恢復得多快';
+
+  @override
+  String get recoverySpeedFast => '快';
+
+  @override
+  String get recoverySpeedNormal => '正常';
+
+  @override
+  String get recoverySpeedSlow => '慢';
+
+  @override
+  String get recoveryHowItWorks =>
+      '它會計算每組的次數、這組對你有多重（與你該動作的最佳成績相比）以及你記錄的用力程度：做到力竭的一組比保留 3 次餘力的一組更累，長時間的訓練也需要更久才能恢復。';
+
+  @override
+  String get trendChange => '這段時間的變化';
+
+  @override
+  String get trendCount => '記錄數';
+
+  @override
+  String get trendLow => '最低';
+
+  @override
+  String get dayTapHint => '點按動作或時間即可修改。';
+
+  @override
+  String get forgotEndTitle => '忘記結束了？';
+
+  @override
+  String forgotEndBody(String time) {
+    return '你的最後一組在 $time。如果你在那時就停了，請在那個時間結束訓練，這樣時長才正確。';
+  }
+
+  @override
+  String forgotEndAction(String time) {
+    return '在 $time 結束';
+  }
 }

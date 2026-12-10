@@ -7,16 +7,17 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../l10n/l10n.dart';
 import '../models/exercise.dart';
+import '../models/report_doc.dart';
 import '../models/workout.dart';
 import '../state/fit_state.dart';
 import '../widgets/exercise_art.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/ui_kit.dart';
+import 'file_share.dart';
+import 'report_content.dart';
 
 part 'report_pdf.dart';
 
@@ -42,15 +43,9 @@ Future<void> sharePlanPdf(List<Routine> routines, {bool week = false}) async {
   if (routines.isEmpty) return;
   try {
     final bytes = await buildPlanPdf(routines, week: week);
-    final dir = await getTemporaryDirectory();
     final name = week ? 'plan' : _slug(fit.routineTitle(routines.first));
-    final file = File('${dir.path}/gymmane-${name.isEmpty ? 'plan' : name}.pdf');
-    await file.writeAsBytes(bytes);
     final title = week ? sentenceCase(t.weeklyPlan) : fit.routineTitle(routines.first);
-    await SharePlus.instance.share(ShareParams(
-      files: [XFile(file.path, mimeType: 'application/pdf')],
-      subject: title,
-    ));
+    await shareFile('gymmane-${name.isEmpty ? 'plan' : name}.pdf', bytes, mime: 'application/pdf', subject: title);
   } catch (_) {}
 }
 
@@ -58,18 +53,18 @@ String _slug(String s) =>
     s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
 
 Future<Uint8List> buildPlanPdf(List<Routine> routines, {bool week = false, DateTime? now}) async {
-  final runner = await _loadImage('assets/img/brand_full.png');
+  final runner = await _loadImage('assets/img/runner.png');
   final arts = <String, ExerciseArtData>{};
   for (final r in routines) {
     for (final id in r.exerciseIds) {
-      final slug = fit.exerciseById(id)?.art ?? '';
+      final slug = fit.exerciseById(slotExercise(id))?.art ?? '';
       if (slug.isEmpty || arts.containsKey(slug)) continue;
       try {
         arts[slug] = await loadExerciseArt(slug, still: true);
       } catch (_) {}
     }
   }
-  final doc = _PlanDoc(runner, arts, rtl: const {'ar', 'fa'}.contains(appLanguage));
+  final doc = _PlanDoc(runner, arts, rtl: kRtlLanguages.contains(appLanguage));
   doc.lay(routines, week: week, now: now ?? DateTime.now());
   final pages = await _rasterize(doc);
   runner.dispose();
@@ -197,7 +192,7 @@ class _PlanDoc {
   void _header(List<Routine> routines, {required bool week, required DateTime now}) {
     final logo = Rect.fromLTWH(_x(_margin, 26), _y, 26, 26);
     _add((c) => _logo(c, logo));
-    _text('Kangtu', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
+    _text('康途', _st(14, weight: FontWeight.w900), _margin + 34, _y + 4, 140);
     final who = [if (fit.profile.name.trim().isNotEmpty) fit.profile.name.trim(), t.shortDateYear(now)].join(' · ');
     _text(who, _st(9, color: _faint), _pageW - _margin - 220, _y + 8, 220, align: TextAlign.end);
     _y += 50;
@@ -246,7 +241,9 @@ class _PlanDoc {
       final planned = fit.plannedSets(r, id).where((p) => p.kind != SetKind.warmup);
       final work = planned.map((p) => p.sec ?? 0).fold<int>(0, math.max);
       sec += sets * (work > 0 ? work : 40);
-      if (!fit.chainsToNext(r, id)) sec += math.max(0, sets - 1) * (fit.routineRest(r.id, id) ?? fit.restFor(id)) + 90;
+      if (!fit.chainsToNext(r, id)) {
+        sec += math.max(0, sets - 1) * (fit.routineRest(r.id, id) ?? fit.restFor(slotExercise(id))) + 90;
+      }
     }
     return ((sec / 60) / 5).round() * 5;
   }
@@ -308,7 +305,7 @@ class _PlanDoc {
     var x = 0.0;
     const h = 26.0;
     for (var i = 0; i < list.length; i++) {
-      final routine = fit.routineById(list[i]);
+      final routine = fit.rotationStepRoutine(list[i]);
       final label = '${i + 1}  ${routine == null ? t.restDayShort : fit.routineTitle(routine)}';
       final w = math.min(160.0, _textWidth(label, _st(10, weight: FontWeight.w800))) + 24;
       final arrow = i < list.length - 1 ? 18.0 : 0.0;
@@ -361,14 +358,14 @@ class _PlanDoc {
     _tableHead();
     final ids = r.exerciseIds;
     for (var i = 0; i < ids.length; i++) {
-      final ex = fit.exerciseById(ids[i]);
+      final ex = fit.exerciseById(slotExercise(ids[i]));
       if (ex == null) continue;
-      final row = _rowHeight(r, ex);
+      final row = _rowHeight(r, ex, ids[i]);
       _room(row, onBreak: () {
         _routineHead(r, days, again: true);
         _tableHead();
       });
-      _row(r, ex, i, row);
+      _row(r, ex, ids[i], i, row);
     }
     _chainFrom = null;
     _y += 24;
@@ -414,8 +411,8 @@ class _PlanDoc {
     _y += 1;
   }
 
-  String _detail(Routine r, Exercise ex) {
-    final warm = fit.plannedSets(r, ex.id).where((p) => p.kind == SetKind.warmup).length;
+  String _detail(Routine r, Exercise ex, String slot) {
+    final warm = fit.plannedSets(r, slot).where((p) => p.kind == SetKind.warmup).length;
     return [
       t.muscle(ex.primary),
       if (fit.isEachSide(ex.id)) t.eachSide,
@@ -423,14 +420,14 @@ class _PlanDoc {
     ].join(' · ');
   }
 
-  double _rowHeight(Routine r, Exercise ex) {
+  double _rowHeight(Routine r, Exercise ex, String slot) {
     final name = _measure(exerciseName(ex), _st(11.5, weight: FontWeight.w800), _cSets - _cName - 8, maxLines: 2);
-    final detail = _measure(_detail(r, ex), _st(9, color: _sub), _cSets - _cName - 8);
+    final detail = _measure(_detail(r, ex, slot), _st(9, color: _sub), _cSets - _cName - 8);
     return math.max(46.0, name.height + detail.height + 18);
   }
 
-  (String, String) _amounts(Routine r, Exercise ex) {
-    final planned = fit.plannedSets(r, ex.id).where((p) => p.kind != SetKind.warmup).toList();
+  (String, String) _amounts(Routine r, Exercise ex, String slot) {
+    final planned = fit.plannedSets(r, slot).where((p) => p.kind != SetKind.warmup).toList();
     String spread(List<String> v) {
       if (v.isEmpty) return '—';
       final unique = v.toSet();
@@ -460,7 +457,7 @@ class _PlanDoc {
     return (reps, weight);
   }
 
-  void _row(Routine r, Exercise ex, int index, double height) {
+  void _row(Routine r, Exercise ex, String slot, int index, double height) {
     final top = _y;
     final mid = top + height / 2;
     if (index.isOdd) _rect(_margin + _cName - 8, top, _contentW - _cName + 8, height, _zebra, radius: 8);
@@ -475,18 +472,18 @@ class _PlanDoc {
     }
     final nameW = _cSets - _cName - 8;
     final name = _measure(exerciseName(ex), _st(11.5, weight: FontWeight.w800), nameW, maxLines: 2);
-    final detail = _measure(_detail(r, ex), _st(9, color: _sub), nameW);
+    final detail = _measure(_detail(r, ex, slot), _st(9, color: _sub), nameW);
     final ny = mid - (name.height + detail.height + 2) / 2;
     final nx = _x(_margin + _cName, nameW);
     _add((c) {
       name.paint(c, Offset(nx, ny));
       detail.paint(c, Offset(nx, ny + name.height + 2));
     });
-    final (reps, weight) = _amounts(r, ex);
-    final chained = fit.chainsToNext(r, ex.id);
-    final rest = fit.routineRest(r.id, ex.id) ?? fit.restFor(ex.id);
+    final (reps, weight) = _amounts(r, ex, slot);
+    final chained = fit.chainsToNext(r, slot);
+    final rest = fit.routineRest(r.id, slot) ?? fit.restFor(ex.id);
     final value = _st(11, weight: FontWeight.w800);
-    final count = fit.routineSets(r, ex.id);
+    final count = fit.routineSets(r, slot);
     _text('$count', _st(13, weight: FontWeight.w900), _margin + _cSets, mid - 13, _wSets, align: TextAlign.center);
     final dots = math.min(count, 6);
     const dot = 4.6, step = 6.4;
@@ -590,7 +587,7 @@ class _PlanDoc {
     _logo(c, Rect.fromLTWH(_x(_margin, 12), y - 1, 12, 12));
     final brand = TextPainter(
       text: TextSpan(children: [
-        TextSpan(text: 'Kangtu', style: _st(8.5, weight: FontWeight.w900)),
+        TextSpan(text: '康途', style: _st(8.5, weight: FontWeight.w900)),
         TextSpan(text: '  ·  ${t.pdfFooter}', style: _st(8, color: _faint)),
       ]),
       textDirection: _dir,
@@ -616,7 +613,7 @@ class _PlanDoc {
 }
 
 const _author = 'InlitX';
-const _app = 'Kangtu';
+const _app = '康途';
 const _site = 'https://github.com/InlitX/GymMane';
 
 String _two(int n) => n.toString().padLeft(2, '0');

@@ -4,7 +4,6 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:home_widget/home_widget.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -14,16 +13,12 @@ import 'nutrition_widgets.dart';
 class HomeWidgetBridge {
   HomeWidgetBridge._();
 
-  /// 包名一律**动态取**：写死会让「改包名」静默打断桌面小组件刷新
-  /// （updateWidget 指向不存在的类，而 _paint() 外层 try/catch 只 debugPrint）。
-  static String? _pkgCache;
-  static Future<String> _pkg() async => _pkgCache ??= (await PackageInfo.fromPlatform()).packageName;
-
-  /// iOS 的 App Group（本仓库无 ios/ 目录，Android 走不到；保留以备将来）
-  static Future<String> _appGroup() async => 'group.${await _pkg()}';
+  static const _pkg = 'com.gymmane.app';
+  static const appGroup = 'group.com.gymmane.app';
   static const heatmapKey = 'heatmap_img';
   static const statsKey = 'stats_img';
   static const bodyKey = 'body_img';
+  static const musclesKey = 'muscles_img';
   static const todayKey = 'today_img';
   static const todayPlanKey = 'today_plan_img';
   static const todayRestKey = 'today_rest_img';
@@ -69,29 +64,43 @@ class HomeWidgetBridge {
     try {
       final today = _stamp(DateTime.now());
       final everyone = _allPainted != today;
-      final installed = _ios || everyone
+      final placed = _ios
           ? null
           : {
               ..._forced,
               for (final w in await HomeWidget.getInstalledWidgets()) w.androidClassName?.split('.').last,
             };
       _forced.clear();
-      if (installed != null && installed.isEmpty) return;
+      if (placed != null && placed.isEmpty) return;
+      final installed = everyone ? null : placed;
       bool wants(String provider) => installed == null || installed.contains(provider);
       if (_ios && !_groupReady) {
-        await HomeWidget.setAppGroupId(await _appGroup());
+        await HomeWidget.setAppGroupId(appGroup);
         _groupReady = true;
       }
       final pref = fit.themePref;
       final darkColors = pref == 'amoled' ? GymColors.amoled : GymColors.dark;
-      final day = pref == 'dark' || pref == 'amoled' ? darkColors : GymColors.light;
-      final night = pref == 'light' ? GymColors.light : darkColors;
+      final glass = fit.widgetGlass && !_ios;
+      GymColors ink(GymColors c) => glass ? glassWidgetColors(c) : c;
+      GymColors look(GymColors c) => _ios ? ink(c) : ink(c).copyWith(bgRaised: const Color(0x00000000));
+      Color card(GymColors c) => glass ? c.bgRaised.withValues(alpha: fit.widgetOpacity / 100) : c.bgRaised;
+      final dayBase = pref == 'dark' || pref == 'amoled' ? darkColors : GymColors.light;
+      final nightBase = pref == 'light' ? GymColors.light : darkColors;
+      final day = look(dayBase);
+      final night = identical(dayBase, nightBase) ? day : look(nightBase);
+      final nutritionDay = ink(dayBase);
+      final nutritionNight = identical(dayBase, nightBase) ? nutritionDay : ink(nightBase);
+      if (!_ios) {
+        await HomeWidget.saveWidgetData<String>('widget_card', _hex(card(dayBase)));
+        await HomeWidget.saveWidgetData<String>('widget_card_night', _hex(card(nightBase)));
+      }
       final framed = !_ios;
       const heatmapSize = Size(320, 150);
       const statsSize = Size(155, 155);
       final bodySize = _ios ? const Size(320, 336) : const Size(320, 220);
       final todaySize = _ios ? const Size(155, 155) : const Size(120, 120);
       const weekSize = Size(320, 150);
+      const musclesSize = Size(320, 220);
       final week = [for (var i = 0; i < 7; i++) fit.isDayDone(i) && !fit.isDayPartial(i)];
       final levels = fit.heatmapWeeksFor(26);
       final heat = fit.muscleHeatOver(bodyDays);
@@ -135,6 +144,13 @@ class HomeWidgetBridge {
                 framed: framed,
               ),
         ),
+        if (!_ios)
+          (
+            'MusclesWidgetProvider',
+            musclesKey,
+            musclesSize,
+            (gc) => MusclesWidgetView(gc: gc, rows: fit.muscleProgress(7), size: musclesSize, framed: framed),
+          ),
         (
           'TodayWidgetProvider',
           todayKey,
@@ -197,7 +213,7 @@ class HomeWidgetBridge {
         }
       }
       if (NutritionWidgets.providers.any(wants)) {
-        await NutritionWidgets.paint(render: _render, wants: wants, day: day, night: night, framed: framed);
+        await NutritionWidgets.paint(render: _render, wants: wants, day: nutritionDay, night: nutritionNight, framed: framed);
       }
       final now = DateTime.now();
       if (everyone) _allPainted = today;
@@ -228,6 +244,7 @@ class HomeWidgetBridge {
         if (wants(android)) await _reload(android, ios);
       }
       if (!_ios) {
+        if (wants('MusclesWidgetProvider')) await _reload('MusclesWidgetProvider', 'MusclesWidgetProvider');
         for (final android in NutritionWidgets.providers) {
           if (wants(android)) await _reload(android, android);
         }
@@ -245,8 +262,8 @@ class HomeWidgetBridge {
   static Future<void> _render(Widget view, String key, Size size) =>
       HomeWidget.renderFlutterWidget(view, key: key, logicalSize: size, pixelRatio: 3);
 
-  static Future<void> _reload(String android, String ios) async => HomeWidget.updateWidget(
-        qualifiedAndroidName: '${await _pkg()}.$android',
+  static Future<void> _reload(String android, String ios) => HomeWidget.updateWidget(
+        qualifiedAndroidName: '$_pkg.$android',
         iOSName: ios,
       );
 }

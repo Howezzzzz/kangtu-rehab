@@ -61,7 +61,8 @@ void main() {
 
     test('con historia de más de un año llega hasta el primer entreno', () {
       fit.setHeatmapRange('year');
-      final old = DateTime.now().subtract(const Duration(days: 500));
+      final now = DateTime.now();
+      final old = DateTime(now.year, now.month, now.day - 500, 12);
       fit.sessions.add(LoggedSession(old, 1800, [
         LoggedExercise('x', 'X', 'chest', [LoggedSet(8, 50)]),
       ]));
@@ -144,7 +145,7 @@ void main() {
     });
 
     test('un entreno de hoy se pinta en la casilla de hoy', () {
-      fit.sessions.add(logged(DateTime.now(), [LoggedSet(8, 60)]));
+      fit.sessions.add(logged(DateTime.now().copyWith(hour: 12), [LoggedSet(8, 60)]));
       final cells = fit.heatmapWeeks;
       expect(cells[cells.length - 7 + fit.todayIndex], greaterThan(0));
     });

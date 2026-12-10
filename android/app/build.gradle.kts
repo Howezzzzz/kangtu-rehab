@@ -15,7 +15,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.kangtu.app"
+    namespace = "com.gymmane.app"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -29,14 +29,8 @@ android {
         jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
-    // AGP 8 起 BuildConfig 默认不生成；Kotlin 里用 BuildConfig.APPLICATION_ID 派生
-    // 广播 action 前缀（改包名自动跟随），故显式开启。
-    buildFeatures {
-        buildConfig = true
-    }
-
     defaultConfig {
-        applicationId = "com.kangtu.app"
+        applicationId = "com.gymmane.app"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode
@@ -83,6 +77,12 @@ android.applicationVariants.configureEach {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation("androidx.wear.tiles:tiles:1.4.1")
+    implementation("androidx.wear:wear-ongoing:1.0.0")
+    implementation("androidx.wear.protolayout:protolayout:1.2.1")
+    implementation("androidx.wear.watchface:watchface-complications-data-source:1.2.1")
+    implementation("androidx.concurrent:concurrent-futures:1.2.0")
+    implementation("com.google.guava:guava:33.3.1-android")
 }
 
 flutter {

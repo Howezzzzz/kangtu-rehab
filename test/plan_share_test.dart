@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
 import 'package:gymmane/services/plan_share.dart';
 import 'package:gymmane/state/fit_state.dart';
@@ -120,12 +119,50 @@ void main() {
       expect(again.single.items.first.plan.first.repsMax, 12);
     });
 
+    test('el tipo de serie puesto en el ejercicio llega a sus series de trabajo', () {
+      fit.importPlan('{"name":"X","exercises":[{"name":"Barbell Bench Press","sets":3,"reps":10,"weight":60,"type":"drop"}]}');
+      final routine = fit.routines.single;
+      final sets = fit.plannedSets(routine, routine.exerciseIds.single);
+      expect(sets.map((s) => s.kind).toList(), [SetKind.drop, SetKind.drop, SetKind.drop]);
+      expect(sets.map((s) => s.weightKg).toList(), [60, 60, 60]);
+      final again = parsePlan(fit.exportPlanJson(fit.routines));
+      expect(again.single.items.single.plan.map((p) => p.kind).toList(), [2, 2, 2]);
+    });
+
+    test('una serie del plan conserva su propio tipo y el resto toma el del ejercicio', () {
+      fit.importPlan('{"name":"X","exercises":[{"name":"Barbell Bench Press","sets":3,"reps":8,"type":"restpause",'
+          '"plan":[{"reps":12,"weight":30,"type":"warmup"},{"reps":8}]}]}');
+      final routine = fit.routines.single;
+      final sets = fit.plannedSets(routine, routine.exerciseIds.single);
+      expect(sets.map((s) => s.kind).toList(), [SetKind.warmup, SetKind.normal, SetKind.restPause, SetKind.restPause]);
+      expect(sets.map((s) => s.reps).toList(), [12, 8, 8, 8]);
+    });
+
+    test('jumpset encadena con descanso y hace ida y vuelta', () {
+      fit.importPlan('{"name":"X","exercises":[{"name":"Barbell Bench Press","jumpset":true},{"name":"Barbell Bent Over Row"}]}');
+      final r = fit.routines.single;
+      expect(fit.chainsToNext(r, r.exerciseIds[0]), isTrue);
+      expect(fit.jumpsToNext(r, r.exerciseIds[0]), isTrue);
+      final again = parsePlan(fit.exportPlanJson(fit.routines));
+      expect(again.single.items.first.jump, isTrue);
+      expect(again.single.items.first.superset, isTrue);
+      expect(fit.chainsToNext(r, r.exerciseIds[1]), isFalse, reason: 'el último no enlaza con nada');
+    });
+
     test('un ejercicio solo con tiempo no se pierde como si no tuviera datos', () {
       fit.importPlan('{"name":"X","exercises":[{"name":"Treadmill Run","time":600}]}');
       final routine = fit.routines.single;
       final sets = fit.plannedSets(routine, routine.exerciseIds.single);
-      expect(sets, isNotEmpty);
+      expect(sets, hasLength(1));
       expect(sets.first.sec, 600);
+    });
+
+    test('a timed hold without "sets" still gets three sets', () {
+      fit.importPlan('{"name":"X","exercises":[{"name":"Hollow Body Hold","time":45}]}');
+      final routine = fit.routines.single;
+      final sets = fit.plannedSets(routine, routine.exerciseIds.single);
+      expect(sets, hasLength(kDefaultRoutineSets));
+      expect(sets.every((s) => s.sec == 45), isTrue);
     });
 
     test('el CSV acepta columnas de tiempo y distancia', () {
@@ -151,8 +188,7 @@ void main() {
 
   test('la lista para la IA lleva cabecera y ejercicios', () {
     final text = fit.planRequestText();
-    // 品牌走 arb（本用例的语言下取对应品牌名）
-    expect(text.contains(t.appName), isTrue);
+    expect(text.contains('GymMane'), isTrue);
     expect(text.contains('Barbell Bench Press'), isTrue);
     expect(text.split('\n').length, greaterThan(50));
   });

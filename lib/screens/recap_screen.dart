@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -6,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../catalog/awards.dart';
 import '../l10n/l10n.dart';
@@ -29,6 +26,8 @@ import '../widgets/name_ticker.dart';
 import '../widgets/nutrition_art.dart';
 import '../widgets/profile_avatar.dart';
 import '../widgets/ui_kit.dart';
+
+import '../services/file_share.dart';
 
 const double kRecapAvatar = 150;
 
@@ -296,7 +295,7 @@ class _RecapScreenState extends State<RecapScreen> {
         _Page.sleep => t.recapTickSleep,
         _Page.food => t.recapTickFood,
         _Page.habit => t.weekday(_recap.favDay ?? 1),
-        _Page.share => t.appName,
+        _Page.share => '康途',
       };
 
   Future<void> _share() async {
@@ -309,11 +308,9 @@ class _RecapScreenState extends State<RecapScreen> {
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       image.dispose();
       if (data == null) return;
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/gymmane-${_recap.month.year}-${_recap.month.month}-$_variant.png');
-      await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
       if (!mounted) return;
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: t.appName));
+      await shareFile('gymmane-${_recap.month.year}-${_recap.month.month}-$_variant.png', data.buffer.asUint8List(),
+          mime: 'image/png', subject: '康途');
     } catch (_) {
       if (mounted) {
         showNotchToast(context, t.shareFailed, icon: PhosphorIconsFill.warningCircle, accent: context.gc.warn);
@@ -1994,10 +1991,10 @@ class RecapCard extends StatelessWidget {
   Widget _mark(GymColors gc) => Row(mainAxisSize: MainAxisSize.min, children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(5),
-          child: Image.asset('assets/img/brand_full.png', width: 20, height: 20),
+          child: Image.asset('assets/img/app_icon.png', width: 20, height: 20),
         ),
         const SizedBox(width: 7),
-        Text(t.appName, style: AppTheme.f(14, weight: FontWeight.w900, color: gc.text, letterSpacing: -0.2, height: 1)),
+        Text('康途', style: AppTheme.f(14, weight: FontWeight.w900, color: gc.text, letterSpacing: -0.2, height: 1)),
       ]);
 
   Widget _stat(GymColors gc, String value, String unit, String label, {double size = 28, bool soft = false}) => Column(

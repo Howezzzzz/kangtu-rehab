@@ -1,4 +1,4 @@
-Kangtu 1.9.0
+GymMane 1.9.0
 
 • Timed circuits
 • Notes on each set

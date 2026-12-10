@@ -5,6 +5,9 @@ analyzer:
     - lib/l10n/app_localizations*.dart
     - build/**
     - android/**
+    - server/**
+    - packages/**
+    - mcp/**
 
 formatter:
   page_width: 110
